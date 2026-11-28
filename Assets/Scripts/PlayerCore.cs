@@ -14,6 +14,10 @@ public class PlayerCore : Core
         Debug.Log("start executed on playermovement : core");
     }
 
+    protected override void OnUpdate()
+    {
+        Grounded = groundCheckCollider.IsTouchingLayers(groundLayer);
+    }
    
 
     public void OnInput(InputAction.CallbackContext inputContext)

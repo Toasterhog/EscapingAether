@@ -1,10 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class State : MonoBehaviour
 {
     // private Core core;
-    protected State ActiveChildState;
-    protected State NextState;
+    private State ActiveChildState;
+    private State NextState;
     protected State Parent;
 
     public virtual State GetInitialState() => null;
@@ -24,6 +25,8 @@ public abstract class State : MonoBehaviour
 
     public void Enter()
     {
+        Debug.LogWarning(" >> Enter " + this.GetType().Name);
+        if(Parent != null) Parent.ActiveChildState = this;
         OnEnter();
         ActiveChildState = GetInitialState();
         ActiveChildState?.Enter();
@@ -31,7 +34,9 @@ public abstract class State : MonoBehaviour
 
     public void Exit()
     {
+        Debug.LogWarning("<<Exit " + this.GetType().Name);
         ActiveChildState?.Exit();
+        ActiveChildState = null;
         OnExit();
         
     }
@@ -40,7 +45,7 @@ public abstract class State : MonoBehaviour
     {
         if (NextState != null)
         {
-            Debug.Log(ActiveChildState + " change state to " + NextState );
+            //Debug.Log(ActiveChildState + " change state to " + NextState );
             ActiveChildState?.Exit();
             ActiveChildState = NextState;
             NextState = null;
@@ -60,5 +65,31 @@ public abstract class State : MonoBehaviour
     protected virtual void OnEnter(){}
     protected virtual void OnExit(){}
     protected virtual void OnProcess(){ }
+
+    public void ChangeStateVertical(State to)
+    {
+        State root = this;
+        while (root.Parent != null) root = root.Parent;
+        State from = root;
+        while (from.ActiveChildState != null) from = from.ActiveChildState;
+        
+        if (from == to || from == null || to == null) Debug.LogError("Invalid state transision from: "+from+" to: "+to);
+
+        State lowestCommonAncestor = null;
+        HashSet<State> FromsAncestors = new();
+        for(State s = from; s != null; s = s.Parent) FromsAncestors.Add(s);
+        for(State s = to; s != null; s = s.Parent)
+            if (FromsAncestors.Contains(s))
+            {
+                lowestCommonAncestor = s;
+                break;
+            }
+        if (lowestCommonAncestor == null)  Debug.LogError("Invalid state transision LCA from: "+from+" to: "+to);
+        
+        for(State s = from; s != lowestCommonAncestor; s = s.Parent) s.Exit();
+        Stack<State> stack = new();
+        for(State s = to; s != lowestCommonAncestor; s = s.Parent) stack.Push(s);
+        while (stack.Count > 0) stack.Pop().Enter();
+    }
     
 }

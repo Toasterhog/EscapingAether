@@ -9,25 +9,35 @@ namespace PlayerStates
         public PlayerStateJump jump;
         public PlayerStateUpwardsFall upwardsFall;
         public PlayerStateFall fall;
+
+        void Awake()
+        {
+            jump = GetComponent<PlayerStateJump>();
+            upwardsFall = GetComponent<PlayerStateUpwardsFall>();
+            fall = GetComponent<PlayerStateFall>();
+        }
         protected override void OnProcess()
         {
-            if( Time.time % 1.2f < 0.6f)
+            if (core.Grounded)
             {
-                if(ActiveChildState != jump){
-                    ChangeState(jump);
-                }
+                ChangeStateVertical(( ((PlayerStateRoot)core.Root).grounded ));
             }
-            else
-            {
-                if(ActiveChildState != fall){
-                    ChangeState(fall);
-                }
-            }
+            // if( Time.time % 1.2f < 0.6f)
+            // {
+            //     if(ActiveChildState != jump){
+            //         ChangeState(jump);
+            //     }
+            // }
+            // else
+            // {
+            //     if(ActiveChildState != fall){
+            //         ChangeState(fall);
+            //     }
+            // }
             
         }
         protected override void OnEnter()
         {
-            Debug.Log("onenter root");
             core.gameObject.GetComponent<SpriteRenderer>().color = Color.gray;
         }
 

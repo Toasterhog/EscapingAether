@@ -8,12 +8,19 @@ namespace PlayerStates
         public PlayerStateIdle idle;
         protected override void OnProcess()
         {
-            
+            if (core.JumpInput)
+            {
+                ChangeStateVertical(( ((PlayerStateRoot)core.Root).airborne.jump ));
+            }
+
+            if (!core.Grounded)
+            {
+                ChangeStateVertical( ((PlayerStateRoot)core.Root).airborne.fall);
+            }
             
         }
         protected override void OnEnter()
         {
-            Debug.Log("onenter root");
             core.gameObject.GetComponent<SpriteRenderer>().color = Color.gray;
         }
 

@@ -4,7 +4,7 @@ namespace PlayerStates
 {
     public class PlayerStateJump : PlayerState
     {
-        private float jumpForce = 3f;
+        private float jumpForce = 10f;
         protected override void OnProcess()
         {
             
@@ -16,10 +16,7 @@ namespace PlayerStates
             {
                 Parent.ChangeState(((PlayerStateAirborne)Parent).fall);
             }
-            // if (c.Grounded)
-            // {
-            //     c.StateMachine.ChangeState(new PlayerStateIdle());
-            // }
+            
             
             
         }
@@ -27,7 +24,7 @@ namespace PlayerStates
         protected override void OnEnter()
         {
             
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1.5f;
+            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 0.8f;
             core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = jumpForce;
             core.gameObject.GetComponent<SpriteRenderer>().color = Color.darkSeaGreen;
             

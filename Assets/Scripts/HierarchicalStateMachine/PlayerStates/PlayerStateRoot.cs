@@ -10,23 +10,22 @@ namespace PlayerStates
         public PlayerStateAirborne airborne;
         protected override void OnProcess()
         {
-            if( Time.time % 2f < 1f)
-            {
-                if(ActiveChildState != airborne){
-                    ChangeState(airborne);
-                }
-            }
-            else
-            {
-                if(ActiveChildState != grounded){
-                    ChangeState(grounded);
-                }
-            }
+            // if( Time.time % 2f < 1f)
+            // {
+            //     if(ActiveChildState != airborne){
+            //         ChangeState(airborne);
+            //     }
+            // }
+            // else
+            // {
+            //     if(ActiveChildState != grounded){
+            //         ChangeState(grounded);
+            //     }
+            // }
             
         }
         protected override void OnEnter()
         {
-            Debug.Log("onenter root");
             core.gameObject.GetComponent<SpriteRenderer>().color = Color.gray;
         }
 
