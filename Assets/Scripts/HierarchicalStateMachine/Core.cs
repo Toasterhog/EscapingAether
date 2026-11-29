@@ -16,8 +16,8 @@ public abstract class Core : MonoBehaviour
     protected abstract void OnUpdate();
     void Update()
     {
-        Root.Process();
         OnUpdate();
+        Root.Process();
     }
 }
 

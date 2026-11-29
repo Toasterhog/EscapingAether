@@ -2,12 +2,12 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    [RequireComponent(typeof(PlayerStateGrounded),typeof(PlayerStateAirborne))]
+    [RequireComponent(typeof(PlayerStateGrounded),typeof(Airborne))]
     public class PlayerStateRoot : PlayerState
     {
         
         public PlayerStateGrounded grounded;
-        public PlayerStateAirborne airborne;
+        public Airborne airborne;
         protected override void OnProcess()
         {
             // if( Time.time % 2f < 1f)
@@ -26,7 +26,7 @@ namespace PlayerStates
         }
         protected override void OnEnter()
         {
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.gray;
+            core.spriteRenderer.color = Color.gray;
         }
 
         public override State GetInitialState() => grounded;

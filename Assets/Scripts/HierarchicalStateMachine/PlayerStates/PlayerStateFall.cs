@@ -3,14 +3,15 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    public class PlayerStateFall : PlayerState
+    public class Fall : PlayerState
     {
-        private float MaxFallSpeed = 30f;
+        [SerializeField] private float MaxFallSpeed = 30f;
+        [SerializeField] private float GravityScale = 1f;
         protected override void OnProcess()
         {
-            if (core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY < -MaxFallSpeed)
+            if (core.Velocity.y < -MaxFallSpeed)
             {
-                core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = -MaxFallSpeed;
+                core.Velocity.y = -MaxFallSpeed;
             }
 
             
@@ -18,12 +19,11 @@ namespace PlayerStates
         }
         protected override void OnEnter()
         {
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 2f;
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.forestGreen;
+            core.body.gravityScale = GravityScale;
+            core.spriteRenderer.color = Color.forestGreen;
         }
         protected override void OnExit()
         {
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1f;
         }
 
         public override State GetInitialState() => null;

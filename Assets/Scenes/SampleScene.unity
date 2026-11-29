@@ -507,6 +507,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1da6731eba349e3b067c5fc832e0797, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.PlayerStateJump
+  JumpForce: 6.14
+  GravityScale: 1
 --- !u!114 &1281902743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,6 +524,8 @@ MonoBehaviour:
   jump: {fileID: 1281902742}
   upwardsFall: {fileID: 1281902745}
   fall: {fileID: 1281902744}
+  moveSpeed: 6
+  moveAcceleration: 100
 --- !u!114 &1281902744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -534,6 +538,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e45fadff387a4356abbdb39034767f44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.PlayerStateFall
+  MaxFallSpeed: 30
+  GravityScale: 1
 --- !u!114 &1281902745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -546,6 +552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce9cb4f6d9704b14a41a4412b8b36d28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.PlayerStateUpwardsFall
+  GravityScale: 1
 --- !u!114 &1281902746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -559,6 +566,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.PlayerStateGrounded
   idle: {fileID: 1281902740}
+  moveSpeed: 8
+  moveAcceleration: 60
 --- !u!1 &1766533913
 GameObject:
   m_ObjectHideFlags: 0
@@ -720,7 +729,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -2, z: 0}
-  m_LocalScale: {x: 9.29, y: 1, z: 1}
+  m_LocalScale: {x: 38.8322, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -763,7 +772,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: baef8d25e9904244e9931c9881f8a7e0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -946,8 +955,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   Root: {fileID: 1281902739}
   groundCheckCollider: {fileID: 1896751212}
+  body: {fileID: 1896751205}
+  spriteRenderer: {fileID: 1896751211}
   JumpInput: 0
   Grounded: 0
+  LookingRight: 0
+  MoveInput: {x: 0, y: 0}
+  Xinput: 0
+  Velocity: {x: 0, y: 0}
 --- !u!212 &1896751211
 SpriteRenderer:
   serializedVersion: 2

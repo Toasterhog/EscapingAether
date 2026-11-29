@@ -2,19 +2,21 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    public class PlayerStateJump : PlayerState
+    public class Jump : PlayerState
     {
-        private float jumpForce = 10f;
+        [SerializeField] private float JumpForce = 5f;
+        [SerializeField] private float GravityScale = 1f;
         protected override void OnProcess()
         {
             
             if ( !core.JumpInput)
             {
-                Parent.ChangeState(((PlayerStateAirborne)Parent).upwardsFall);
+                Parent.ChangeState(((Airborne)Parent).upwardsFall);
             }
-            if (core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY < 0f)
+            if (core.Velocity.y < 0f)
             {
-                Parent.ChangeState(((PlayerStateAirborne)Parent).fall);
+                Debug.Log("jump -> fall  därför velocity y < 0");
+                Parent.ChangeState(((Airborne)Parent).fall);
             }
             
             
@@ -24,14 +26,13 @@ namespace PlayerStates
         protected override void OnEnter()
         {
             
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 0.8f;
-            core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = jumpForce;
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.darkSeaGreen;
+            core.body.gravityScale = GravityScale;
+            core.Velocity.y = JumpForce;
+            core.spriteRenderer.color = Color.darkSeaGreen;
             
         }
         protected override void OnExit()
         {
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1f;
         }
         public override State[] GetCildStates()
         {

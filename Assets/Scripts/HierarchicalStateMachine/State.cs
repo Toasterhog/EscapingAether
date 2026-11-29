@@ -10,9 +10,9 @@ public abstract class State : MonoBehaviour
 
     public virtual State GetInitialState() => null;
     public abstract State[] GetCildStates();
-    public abstract void SetCore(Core _core);
+    public abstract void SetCore(MonoBehaviour _core);
     
-    public void Init(Core _core, State parent = null)
+    public void Init(MonoBehaviour _core, State parent = null)
     {
         SetCore(_core);
         Parent = parent; //?? GetComponentInParent<State>(); // ?
@@ -25,39 +25,53 @@ public abstract class State : MonoBehaviour
 
     public void Enter()
     {
-        Debug.LogWarning(" >> Enter " + this.GetType().Name);
+        Debug.LogWarning("              >>Enter " + this.GetType().Name);
         if(Parent != null) Parent.ActiveChildState = this;
         OnEnter();
-        ActiveChildState = GetInitialState();
-        ActiveChildState?.Enter();
+        //ActiveChildState ??= GetInitialState();
+        //ActiveChildState?.Enter();
     }
 
     public void Exit()
     {
         Debug.LogWarning("<<Exit " + this.GetType().Name);
-        ActiveChildState?.Exit();
-        ActiveChildState = null;
+        //ActiveChildState?.Exit();
+        //ActiveChildState = null; behövs ej
+        NextState = null; //kanske onädig
+        if (Parent.ActiveChildState == this) Parent.ActiveChildState = null; //null ref error för root med det ok
+        else Debug.LogError("state exit(), parent.activechild not set to me, weird!");
         OnExit();
         
     }
 
     public void Process()
     {
-        if (NextState != null)
-        {
-            //Debug.Log(ActiveChildState + " change state to " + NextState );
-            ActiveChildState?.Exit();
-            ActiveChildState = NextState;
-            NextState = null;
-            ActiveChildState.Enter();
-        }
-
         OnProcess();
         ActiveChildState?.Process();
+        
+        // if (NextState != null)
+        // {
+        //     ChangeStateVertical(NextState);
+        //     //Debug.Log(ActiveChildState + " change state to " + NextState );
+        //     //ActiveChildState?.Exit();
+        //     //ActiveChildState = NextState;
+        //     NextState = null;
+        //     //ActiveChildState.Enter();
+        // }
     }
 
+    public void TransitionChainFunc()
+    {
+        if(NextState != null)
+        {
+            ChangeStateVertical(NextState);
+            NextState = null;
+        }
+        else if(ActiveChildState != null) ActiveChildState.TransitionChainFunc();
+    }
     public void ChangeState(State newState)
     {
+        Debug.Log("ChangeState() " + newState.GetType().Name);
         NextState = newState; 
     }
     
@@ -66,12 +80,15 @@ public abstract class State : MonoBehaviour
     protected virtual void OnExit(){}
     protected virtual void OnProcess(){ }
 
-    public void ChangeStateVertical(State to)
+    private void ChangeStateVertical(State to)
     {
+        Debug.Log("Vertical to: "+to.GetType().Name);
+        
         State root = this;
         while (root.Parent != null) root = root.Parent;
         State from = root;
         while (from.ActiveChildState != null) from = from.ActiveChildState;
+        while (to.GetInitialState() != null) to = to.GetInitialState(); //ny
         
         if (from == to || from == null || to == null) Debug.LogError("Invalid state transision from: "+from+" to: "+to);
 
@@ -86,7 +103,11 @@ public abstract class State : MonoBehaviour
             }
         if (lowestCommonAncestor == null)  Debug.LogError("Invalid state transision LCA from: "+from+" to: "+to);
         
-        for(State s = from; s != lowestCommonAncestor; s = s.Parent) s.Exit();
+        for(State s = from; s != lowestCommonAncestor; s = s.Parent)
+        {
+            s.Exit();
+            s.ActiveChildState = null;
+        }
         Stack<State> stack = new();
         for(State s = to; s != lowestCommonAncestor; s = s.Parent) stack.Push(s);
         while (stack.Count > 0) stack.Pop().Enter();

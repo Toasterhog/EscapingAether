@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    public class PlayerStateIdle : PlayerState
+    public class Idle : PlayerState
     {
         protected override void OnProcess()
         {

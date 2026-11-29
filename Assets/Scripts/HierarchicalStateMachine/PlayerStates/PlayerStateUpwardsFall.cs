@@ -2,13 +2,14 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    public class PlayerStateUpwardsFall : PlayerState
+    public class UpwardsFall : PlayerState
     {
+        [SerializeField] private float GravityScale = 1f;
         protected override void OnProcess()
         {
-            if (core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY < 0f)
+            if (core.Velocity.y < 0f)
             {
-                Parent.ChangeState(((PlayerStateAirborne)Parent).fall);
+                Parent.ChangeState(((Airborne)Parent).fall);
             }
         
             // if (core.Grounded)
@@ -20,8 +21,8 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1.5f;
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.limeGreen;
+            core.body.gravityScale = GravityScale;
+            core.spriteRenderer.color = Color.limeGreen;
         }
         // public override void Exit(Context ctx)
         // {
@@ -32,7 +33,6 @@ namespace PlayerStates
         // }
         protected override void OnExit()
         {
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1f;
         }
         public override State[] GetCildStates()
         {

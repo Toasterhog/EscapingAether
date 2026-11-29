@@ -3,42 +3,39 @@ using UnityEngine;
 namespace PlayerStates
 {
     
-    [RequireComponent(typeof(PlayerStateJump),typeof(PlayerStateUpwardsFall),typeof(PlayerStateFall))]
-    public class PlayerStateAirborne : PlayerState
+    [RequireComponent(typeof(Jump),typeof(UpwardsFall),typeof(Fall))]
+    public class Airborne : PlayerState
     {
-        public PlayerStateJump jump;
-        public PlayerStateUpwardsFall upwardsFall;
-        public PlayerStateFall fall;
+        public Jump jump;
+        public UpwardsFall upwardsFall;
+        public Fall fall;
 
+        public float moveSpeed = 6f;
+        public float moveAcceleration = 60f;
         void Awake()
         {
-            jump = GetComponent<PlayerStateJump>();
-            upwardsFall = GetComponent<PlayerStateUpwardsFall>();
-            fall = GetComponent<PlayerStateFall>();
+            jump = GetComponent<Jump>();
+            upwardsFall = GetComponent<UpwardsFall>();
+            fall = GetComponent<Fall>();
         }
         protected override void OnProcess()
         {
             if (core.Grounded)
             {
-                ChangeStateVertical(( ((PlayerStateRoot)core.Root).grounded ));
+                ChangeState(( ((PlayerStateRoot)core.Root).grounded ));
             }
-            // if( Time.time % 1.2f < 0.6f)
-            // {
-            //     if(ActiveChildState != jump){
-            //         ChangeState(jump);
-            //     }
-            // }
-            // else
-            // {
-            //     if(ActiveChildState != fall){
-            //         ChangeState(fall);
-            //     }
-            // }
-            
+
+            core.Velocity.x = Mathf.MoveTowards(core.Velocity.x, core.Xinput * moveSpeed, Time.deltaTime * moveAcceleration);
+
+
         }
         protected override void OnEnter()
         {
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.gray;
+            core.spriteRenderer.color = Color.gray;
+        }
+        protected override void OnExit()
+        {
+            core.body.gravityScale = 1f;
         }
 
         public override State GetInitialState() => fall;
