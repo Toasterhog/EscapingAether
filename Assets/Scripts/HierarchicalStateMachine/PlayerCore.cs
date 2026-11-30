@@ -12,6 +12,7 @@ public class PlayerCore : MonoBehaviour
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
     public Animator animator;
+    public AudioSource audioSource;
     
     public bool JumpInput;
     public bool Grounded;
