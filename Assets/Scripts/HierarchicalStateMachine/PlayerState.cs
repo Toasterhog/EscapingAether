@@ -1,6 +1,16 @@
+using PlayerStates;
+using UnityEngine;
+
 public abstract class PlayerState : State
 {
-    protected PlayerCore core;
-    public override void SetCore(Core _core) => core ??= (PlayerCore)_core;
-    //protected float time;
+    protected PlayerCore ctx;
+    public override void SetContext(MonoBehaviour context) => ctx ??= (PlayerCore)context;
+    protected PlayerStateGrounded GroundedState => ctx.Root.grounded;
+    protected Idle IdleState => ctx.Root.grounded.idle;
+    protected Airborne AirborneState => ctx.Root.airborne;
+    protected Fall FallState => ctx.Root.airborne.fall;
+    protected Jump JumpState => ctx.Root.airborne.jump;
+    protected UpwardsFall UpwardsFallState => ctx.Root.airborne.upwardsFall;
+    
+
 }

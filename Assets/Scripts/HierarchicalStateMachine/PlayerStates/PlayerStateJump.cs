@@ -2,44 +2,31 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    public class PlayerStateJump : PlayerState
+    public class Jump : PlayerState
     {
-        private float jumpForce = 3f;
+        [SerializeField] private float JumpForce = 5f;
+        [SerializeField] private float GravityScale = 1f;
         protected override void OnProcess()
         {
-            
-            if ( !core.JumpInput)
+            if ( !ctx.JumpInput)
             {
-                Parent.ChangeState(((PlayerStateAirborne)Parent).upwardsFall);
+                Parent.ChangeState(((Airborne)Parent).upwardsFall);
             }
-            if (core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY < 0f)
+            if (ctx.Velocity.y < 0f)
             {
-                Parent.ChangeState(((PlayerStateAirborne)Parent).fall);
+                Debug.Log("jump -> fall  därför velocity y < 0");
+                Parent.ChangeState(((Airborne)Parent).fall);
             }
-            // if (c.Grounded)
-            // {
-            //     c.StateMachine.ChangeState(new PlayerStateIdle());
-            // }
-            
-            
         }
 
         protected override void OnEnter()
         {
-            
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1.5f;
-            core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = jumpForce;
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.darkSeaGreen;
-            
+            ctx.body.gravityScale = GravityScale;
+            ctx.Velocity.y = JumpForce;
+            ctx.spriteRenderer.color = Color.darkSeaGreen;
         }
-        protected override void OnExit()
-        {
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1f;
-        }
-        public override State[] GetCildStates()
-        {
-            return new State[] {};
-        }
+        
+        public override State[] GetCildStates() => new State[] {};
     }
 
 }

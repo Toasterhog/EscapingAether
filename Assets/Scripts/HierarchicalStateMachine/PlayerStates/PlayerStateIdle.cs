@@ -1,28 +1,16 @@
-using System;
 using UnityEngine;
 
 namespace PlayerStates
 {
-    public class PlayerStateIdle : PlayerState
+    public class Idle : PlayerState
     {
-        protected override void OnProcess()
-        {
-            if (core.JumpInput)
-            {
-               // Parent.ChangeState( ((PlayerStateRoot(PlayerStateGrounded)Parent).Parent).idle);
-            }
-            
-        }
         protected override void OnEnter()
         {
-            Debug.Log("onenter idle");
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.dodgerBlue;
+            ctx.spriteRenderer.color = Color.dodgerBlue;
+            ctx.animator.Play("PlayerIdle");
         }
 
-        public override State[] GetCildStates()
-        {
-            return Array.Empty<State>();
-        }
+        public override State[] GetCildStates() => new State[] {};
     }
 }
 

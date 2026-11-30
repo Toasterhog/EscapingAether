@@ -1,39 +1,38 @@
-using PlayerStates;
 using UnityEngine;
 
 namespace PlayerStates
 {
-    public class PlayerStateFall : PlayerState
+    public class Fall : PlayerState
     {
-        private float MaxFallSpeed = 20f;
+        [SerializeField] private float MaxFallSpeed = 30f;
+        [SerializeField] private float GravityScale = 1f;
+        [SerializeField] [Range(0,1)]private float coyoteDuration = 0.175f;
+        public float coyoteTimer;
+
+        public void EnableCoyote()
+        {
+            coyoteTimer = Time.time + coyoteDuration;
+        }
         protected override void OnProcess()
         {
-            if (core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY < -MaxFallSpeed)
+            if (ctx.Velocity.y < -MaxFallSpeed)
             {
-                core.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = -MaxFallSpeed;
+                ctx.Velocity.y = -MaxFallSpeed;
             }
 
-            if (core.Grounded)
+            if (ctx.JumpInput)
             {
-                //Parent.ChangeState((Parent.Parent));
+                if(Time.time < coyoteTimer) ChangeState(JumpState);
             }
-            
         }
+        
         protected override void OnEnter()
         {
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 5f;
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.forestGreen;
+            ctx.body.gravityScale = GravityScale;
+            ctx.spriteRenderer.color = Color.forestGreen;
         }
-        protected override void OnExit()
-        {
-            core.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1f;
-        }
-
-        public override State GetInitialState() => null;
-        public override State[] GetCildStates()
-        {
-            return new State[] {};
-        }
+        
+        public override State[] GetCildStates() => new State[] {};
     }
 }
 

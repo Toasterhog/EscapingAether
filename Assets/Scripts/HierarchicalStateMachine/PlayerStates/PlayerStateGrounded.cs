@@ -2,19 +2,31 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    [RequireComponent(typeof(PlayerStateIdle))]
+    [RequireComponent(typeof(Idle))]
     public class PlayerStateGrounded : PlayerState
     {
-        public PlayerStateIdle idle;
+        public Idle idle;
+        public float moveSpeed = 7f;
+        public float moveAcceleration = 50f;
+        public float moveTurnAroundAccleration = 90f;
+        public float moveFriction = 40f;
         protected override void OnProcess()
         {
-            
-            
+            if (ctx.JumpInput)
+            {
+                ChangeState(JumpState);
+            }
+            else if (!ctx.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
+            {
+                FallState.EnableCoyote();
+                ChangeState(FallState);
+            }
+            ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveFriction);
+            ctx.FaceTowardMoveInput();
         }
         protected override void OnEnter()
         {
-            Debug.Log("onenter root");
-            core.gameObject.GetComponent<SpriteRenderer>().color = Color.gray;
+            ctx.spriteRenderer.color = Color.gray;
         }
 
         public override State GetInitialState() => idle;
