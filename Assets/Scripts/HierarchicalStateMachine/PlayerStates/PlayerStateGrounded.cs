@@ -23,6 +23,8 @@ namespace PlayerStates
             }
             ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveFriction);
             ctx.FaceTowardMoveInput();
+            if(ctx.Xinput != 0) ctx.audioSource.Play(); //////////-- FOOTSTEPS SFX HÄR --///////
+            else ctx.audioSource.Stop();
         }
         protected override void OnEnter()
         {
