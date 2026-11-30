@@ -78,7 +78,7 @@ public abstract class State : MonoBehaviour
         while (from.ActiveChildState != null) from = from.ActiveChildState;
         while (to.GetInitialState() != null) to = to.GetInitialState(); //ny
         
-        if (from == to || from == null || to == null) Debug.LogError("Invalid state transision from: "+from+" to: "+to);
+        if (from == to || from == null || to == null) Debug.LogWarning("Strange state transision detected from: "+from+" to: "+to);
 
         State lowestCommonAncestor = null;
         HashSet<State> FromsAncestors = new();
@@ -89,7 +89,7 @@ public abstract class State : MonoBehaviour
                 lowestCommonAncestor = s;
                 break;
             }
-        if (lowestCommonAncestor == null)  Debug.LogError("Invalid state transision LCA from: "+from+" to: "+to);
+        if (lowestCommonAncestor == null)  Debug.LogWarning("Strange state transision detected LCA from: "+from+" to: "+to);
         
         for(State s = from; s != lowestCommonAncestor; s = s.Parent)
         {

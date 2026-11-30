@@ -21,7 +21,13 @@ namespace PlayerStates
         protected override void OnEnter()
         {
             ctx.spriteRenderer.color = Color.lightSlateBlue;
-            ctx.animator.Play("PlayerIdle");
+            //ctx.animator.Play("PlayerIdle");
+            ctx.audioSource.Play();
+        }
+
+        protected override void OnExit()
+        {
+            ctx.audioSource.Stop();
         }
 
         public override State[] GetCildStates() => new State[] {};

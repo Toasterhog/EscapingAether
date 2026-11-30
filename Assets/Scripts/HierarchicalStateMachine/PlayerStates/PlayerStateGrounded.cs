@@ -26,10 +26,10 @@ namespace PlayerStates
             ctx.spriteRenderer.color = Color.gray;
         }
 
-        public override State GetInitialState() => idle;
+        public override State GetInitialState() => ctx.Velocity.x == 0 ? idle : walk;
         public override State[] GetCildStates()
         {
-            return new State[] {idle};
+            return new State[] {idle, walk};
         }
     }
 }

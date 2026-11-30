@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace EnemyStates
@@ -7,10 +8,7 @@ namespace EnemyStates
         public EnemyState idle;
         public EnemyState walk;
         public EnemyState fall;
-        public float moveSpeed = 7f;
-        public float moveAcceleration = 50f;
-        public float moveTurnAroundAccleration = 90f;
-        public float moveFriction = 40f;
+        
         protected override void OnProcess()
         {
             
@@ -27,7 +25,11 @@ namespace EnemyStates
         public override State GetInitialState() => idle;
         public override State[] GetCildStates()
         {
-            return new State[] {idle};
+            List<State> res = new();
+            if(idle != null) res.Add(idle);
+            if(walk != null) res.Add(walk);
+            if(fall != null) res.Add(fall);
+            return res.ToArray();
         }
     }
 }
