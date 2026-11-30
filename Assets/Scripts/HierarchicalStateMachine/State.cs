@@ -3,29 +3,27 @@ using UnityEngine;
 
 public abstract class State : MonoBehaviour
 {
-    // private Core core;
     private State ActiveChildState;
     private State NextState;
     protected State Parent;
 
     public virtual State GetInitialState() => null;
     public abstract State[] GetCildStates();
-    public abstract void SetCore(MonoBehaviour _core);
+    public abstract void SetContext(MonoBehaviour context);
     
-    public void Init(MonoBehaviour _core, State parent = null)
+    public void Init(MonoBehaviour context, State parent = null)
     {
-        SetCore(_core);
-        Parent = parent; //?? GetComponentInParent<State>(); // ?
+        SetContext(context);
+        Parent = parent; 
         foreach (State child in GetCildStates())
         {
-            if(child == null) Debug.Log("Child State Not Set for " + this.GetType().Name);
-            child.Init(_core, this);
+            child.Init(context, this);
         }
     }
 
     public void Enter()
     {
-        Debug.LogWarning("              >>Enter " + this.GetType().Name);
+        //Debug.LogWarning("              >>Enter " + this.GetType().Name);
         if(Parent != null) Parent.ActiveChildState = this;
         OnEnter();
         //ActiveChildState ??= GetInitialState();
@@ -34,7 +32,7 @@ public abstract class State : MonoBehaviour
 
     public void Exit()
     {
-        Debug.LogWarning("<<Exit " + this.GetType().Name);
+        //Debug.LogWarning("<<Exit " + this.GetType().Name);
         //ActiveChildState?.Exit();
         //ActiveChildState = null; behövs ej
         NextState = null; //kanske onädig
@@ -48,16 +46,6 @@ public abstract class State : MonoBehaviour
     {
         OnProcess();
         ActiveChildState?.Process();
-        
-        // if (NextState != null)
-        // {
-        //     ChangeStateVertical(NextState);
-        //     //Debug.Log(ActiveChildState + " change state to " + NextState );
-        //     //ActiveChildState?.Exit();
-        //     //ActiveChildState = NextState;
-        //     NextState = null;
-        //     //ActiveChildState.Enter();
-        // }
     }
 
     public void TransitionChainFunc()
@@ -71,7 +59,7 @@ public abstract class State : MonoBehaviour
     }
     public void ChangeState(State newState)
     {
-        Debug.Log("ChangeState() " + newState.GetType().Name);
+        //Debug.Log("ChangeState() " + newState.GetType().Name);
         NextState = newState; 
     }
     
@@ -82,7 +70,7 @@ public abstract class State : MonoBehaviour
 
     private void ChangeStateVertical(State to)
     {
-        Debug.Log("Vertical to: "+to.GetType().Name);
+        //Debug.Log("Vertical to: "+to.GetType().Name);
         
         State root = this;
         while (root.Parent != null) root = root.Parent;

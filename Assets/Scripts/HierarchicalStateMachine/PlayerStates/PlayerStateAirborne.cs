@@ -11,7 +11,9 @@ namespace PlayerStates
         public Fall fall;
 
         public float moveSpeed = 6f;
-        public float moveAcceleration = 60f;
+        public float moveAcceleration = 40f;
+        public float moveTurnAroundAccleration = 50f;
+        public float moveAirFriction = 10f;
         void Awake()
         {
             jump = GetComponent<Jump>();
@@ -20,22 +22,21 @@ namespace PlayerStates
         }
         protected override void OnProcess()
         {
-            if (core.Grounded)
+            if (ctx.Grounded)
             {
-                ChangeState(( ((PlayerStateRoot)core.Root).grounded ));
+                ChangeState(GroundedState);
             }
-
-            core.Velocity.x = Mathf.MoveTowards(core.Velocity.x, core.Xinput * moveSpeed, Time.deltaTime * moveAcceleration);
-
+            
+            ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveAirFriction);
 
         }
         protected override void OnEnter()
         {
-            core.spriteRenderer.color = Color.gray;
+            ctx.spriteRenderer.color = Color.gray;
         }
         protected override void OnExit()
         {
-            core.body.gravityScale = 1f;
+            ctx.body.gravityScale = 1f;
         }
 
         public override State GetInitialState() => fall;

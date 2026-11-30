@@ -1,5 +1,3 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace PlayerStates
@@ -9,27 +7,25 @@ namespace PlayerStates
     {
         public Idle idle;
         public float moveSpeed = 7f;
-        public float moveAcceleration = 120f;
+        public float moveAcceleration = 50f;
+        public float moveTurnAroundAccleration = 90f;
+        public float moveFriction = 40f;
         protected override void OnProcess()
         {
-            if (core.JumpInput)
+            if (ctx.JumpInput)
             {
-                Debug.Log("grounded if jump");
-                ChangeState(( ((PlayerStateRoot)core.Root).airborne.jump ));
+                ChangeState(JumpState);
             }
-            else if (!core.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
+            else if (!ctx.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
             {
-                Debug.Log("grounded if not grounded");
-                ChangeState( ((PlayerStateRoot)core.Root).airborne.fall);
+                FallState.EnableCoyote();
+                ChangeState(FallState);
             }
-            
-
-            core.Velocity.x = Mathf.MoveTowards(core.Velocity.x, core.Xinput * moveSpeed, Time.deltaTime * moveAcceleration);
-
+            ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveFriction);
         }
         protected override void OnEnter()
         {
-            core.spriteRenderer.color = Color.gray;
+            ctx.spriteRenderer.color = Color.gray;
         }
 
         public override State GetInitialState() => idle;

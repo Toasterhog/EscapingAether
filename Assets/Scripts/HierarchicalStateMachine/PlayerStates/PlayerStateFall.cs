@@ -1,4 +1,3 @@
-using PlayerStates;
 using UnityEngine;
 
 namespace PlayerStates
@@ -7,30 +6,33 @@ namespace PlayerStates
     {
         [SerializeField] private float MaxFallSpeed = 30f;
         [SerializeField] private float GravityScale = 1f;
+        [SerializeField] [Range(0,1)]private float coyoteDuration = 0.175f;
+        public float coyoteTimer;
+
+        public void EnableCoyote()
+        {
+            coyoteTimer = Time.time + coyoteDuration;
+        }
         protected override void OnProcess()
         {
-            if (core.Velocity.y < -MaxFallSpeed)
+            if (ctx.Velocity.y < -MaxFallSpeed)
             {
-                core.Velocity.y = -MaxFallSpeed;
+                ctx.Velocity.y = -MaxFallSpeed;
             }
 
-            
-            
+            if (ctx.JumpInput)
+            {
+                if(Time.time < coyoteTimer) ChangeState(JumpState);
+            }
         }
+        
         protected override void OnEnter()
         {
-            core.body.gravityScale = GravityScale;
-            core.spriteRenderer.color = Color.forestGreen;
+            ctx.body.gravityScale = GravityScale;
+            ctx.spriteRenderer.color = Color.forestGreen;
         }
-        protected override void OnExit()
-        {
-        }
-
-        public override State GetInitialState() => null;
-        public override State[] GetCildStates()
-        {
-            return new State[] {};
-        }
+        
+        public override State[] GetCildStates() => new State[] {};
     }
 }
 
