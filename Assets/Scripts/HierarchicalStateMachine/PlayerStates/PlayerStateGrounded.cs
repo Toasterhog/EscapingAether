@@ -2,14 +2,12 @@ using UnityEngine;
 
 namespace PlayerStates
 {
-    [RequireComponent(typeof(Idle))]
+    [RequireComponent(typeof(Idle),typeof(Walk))]
     public class PlayerStateGrounded : PlayerState
     {
         public Idle idle;
-        public float moveSpeed = 7f;
-        public float moveAcceleration = 50f;
-        public float moveTurnAroundAccleration = 90f;
-        public float moveFriction = 40f;
+        public Walk walk;
+        
         protected override void OnProcess()
         {
             if (ctx.JumpInput)
@@ -21,8 +19,7 @@ namespace PlayerStates
                 FallState.EnableCoyote();
                 ChangeState(FallState);
             }
-            ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveFriction);
-            ctx.FaceTowardMoveInput();
+            
         }
         protected override void OnEnter()
         {

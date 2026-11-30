@@ -7,6 +7,7 @@ public abstract class PlayerState : State
     public override void SetContext(MonoBehaviour context) => ctx ??= (PlayerCore)context;
     protected PlayerStateGrounded GroundedState => ctx.Root.grounded;
     protected Idle IdleState => ctx.Root.grounded.idle;
+    protected Walk WalkState => ctx.Root.grounded.walk;
     protected Airborne AirborneState => ctx.Root.airborne;
     protected Fall FallState => ctx.Root.airborne.fall;
     protected Jump JumpState => ctx.Root.airborne.jump;
