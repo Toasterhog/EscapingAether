@@ -7,7 +7,7 @@ namespace EnemyStates
 {
     public EnemyState Root;
     [SerializeField] private Collider2D groundCheckCollider;
-    private LayerMask groundLayer;
+    [SerializeField] private LayerMask groundLayer;
     
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
@@ -19,7 +19,7 @@ namespace EnemyStates
     
     void Start()
     {
-        groundLayer = LayerMask.GetMask("Ground");
+        //groundLayer = LayerMask.GetMask("Ground");
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);

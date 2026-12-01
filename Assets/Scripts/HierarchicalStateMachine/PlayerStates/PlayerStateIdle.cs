@@ -13,6 +13,7 @@ namespace PlayerStates
         {
             ctx.spriteRenderer.color = Color.dodgerBlue;
             ctx.animator.Play("PlayerIdle");
+            ctx.Velocity = Vector2.zero;
         }
 
         public override State[] GetCildStates() => new State[] {};

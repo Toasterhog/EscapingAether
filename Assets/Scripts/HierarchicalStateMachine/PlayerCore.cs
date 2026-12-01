@@ -7,8 +7,8 @@ public class PlayerCore : MonoBehaviour
     [Header("assignement/internal use")]
     public PlayerStateRoot Root;
     [SerializeField] private Collider2D groundCheckCollider;
-    private LayerMask groundLayer;
-    
+    [SerializeField] private LayerMask groundLayer;
+
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
     public Animator animator;
@@ -23,7 +23,7 @@ public class PlayerCore : MonoBehaviour
     
     void Start()
     {
-        groundLayer = LayerMask.GetMask("Ground");
+        //groundLayer = LayerMask.GetMask("Ground");
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);
