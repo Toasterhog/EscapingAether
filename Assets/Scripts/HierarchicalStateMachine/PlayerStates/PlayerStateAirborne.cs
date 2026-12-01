@@ -40,7 +40,6 @@ namespace PlayerStates
         protected override void OnEnter()
         {
             ctx.spriteRenderer.color = Color.gray;
-            ctx.animator.Play("PlayerJump");
         }
         protected override void OnExit()
         {

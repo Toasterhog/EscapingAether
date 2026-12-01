@@ -27,6 +27,7 @@ namespace PlayerStates
             ctx.spriteRenderer.color = Color.lightSlateBlue;
             //ctx.animator.Play("PlayerIdle");
             ctx.audioSource.Play();
+            ctx.animator.Play("walk");
         }
 
         protected override void OnExit()

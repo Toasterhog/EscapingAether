@@ -25,6 +25,7 @@ namespace PlayerStates
             ctx.body.gravityScale = GravityScale;
             ctx.Velocity.y = JumpForce;
             ctx.spriteRenderer.color = Color.darkSeaGreen;
+            ctx.animator.Play("jump");
         }
         
     }

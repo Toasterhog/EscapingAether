@@ -32,6 +32,7 @@ namespace PlayerStates
             enterTime = Time.time;
             enterPosition = ctx.transform.position;
             direction = ctx.spriteRenderer.flipX ? -1 : 1;
+            ctx.animator.Play("dash");
             
         }
 

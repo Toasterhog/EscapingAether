@@ -32,9 +32,9 @@ namespace PlayerStates
         {
             ctx.body.gravityScale = GravityScale;
             ctx.spriteRenderer.color = Color.forestGreen;
+            ctx.animator.Play("fall");
         }
         
-        public override State[] GetCildStates() => new State[] {};
     }
 }
 

@@ -16,7 +16,6 @@ public class PlayerCore : MonoBehaviour
     
     public bool JumpInput;
     public bool Grounded;
-    public bool LookingRight;
     public Vector2 Velocity;
     public Vector2 MoveInput;
     public float Xinput;
@@ -53,7 +52,6 @@ public class PlayerCore : MonoBehaviour
                  Xinput = MoveInput.x;
                  break;
              case "Dash":
-                 Debug.Log("dash input!");
                  if(inputContext.performed) DashInpt = true;
                  if(inputContext.canceled) DashInpt = false;
                  break;
