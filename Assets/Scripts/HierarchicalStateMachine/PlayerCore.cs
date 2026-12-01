@@ -17,9 +17,10 @@ public class PlayerCore : MonoBehaviour
     public bool JumpInput;
     public bool Grounded;
     public bool LookingRight;
+    public Vector2 Velocity;
     public Vector2 MoveInput;
     public float Xinput;
-    public Vector2 Velocity;
+    public bool DashInpt;
     
     void Start()
     {
@@ -34,7 +35,7 @@ public class PlayerCore : MonoBehaviour
         Grounded = groundCheckCollider.IsTouchingLayers(groundLayer);
         Velocity = body.linearVelocity;
         Root.Process();
-        Root.TransitionChainFunc();
+        Root.Transition();
         body.linearVelocity = Velocity;
     }
    
@@ -50,6 +51,11 @@ public class PlayerCore : MonoBehaviour
              case "Move":
                  MoveInput = inputContext.ReadValue<Vector2>();
                  Xinput = MoveInput.x;
+                 break;
+             case "Dash":
+                 Debug.Log("dash input!");
+                 if(inputContext.performed) DashInpt = true;
+                 if(inputContext.canceled) DashInpt = false;
                  break;
 
          }

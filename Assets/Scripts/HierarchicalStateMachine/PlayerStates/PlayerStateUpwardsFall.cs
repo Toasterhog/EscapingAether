@@ -4,6 +4,7 @@ namespace PlayerStates
 {
     public class UpwardsFall : PlayerState
     {
+        [Tooltip("Multiplicerare med den globala fysik gravitation inställningen. 0 = ingen gravitation, 1 = samma som default, >1 = mer gravitation.")]
         [SerializeField] private float GravityScale = 1f;
         protected override void OnProcess()
         {

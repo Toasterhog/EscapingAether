@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 4035125608997224111}
   - component: {fileID: 1597797738508534992}
   - component: {fileID: 2893220393972691507}
+  - component: {fileID: 1936693584917305472}
+  - component: {fileID: 4089547627209543495}
   m_Layer: 0
   m_Name: PlayerStates
   m_TagString: Untagged
@@ -31,8 +33,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 952666299097923008}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.61833, y: 4.57812, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -52,6 +54,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.PlayerStateRoot
   grounded: {fileID: 9035901967938390821}
   airborne: {fileID: 2893220393972691507}
+  dash: {fileID: 4089547627209543495}
 --- !u!114 &8824245078633802882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91,10 +94,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.PlayerStateGrounded
   idle: {fileID: 8824245078633802882}
-  moveSpeed: 8
-  moveAcceleration: 50
-  moveTurnAroundAccleration: 90
-  moveFriction: 40
+  walk: {fileID: 1936693584917305472}
 --- !u!114 &4035125608997224111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,6 +143,38 @@ MonoBehaviour:
   moveAcceleration: 40
   moveTurnAroundAccleration: 50
   moveAirFriction: 10
+--- !u!114 &1936693584917305472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952666299097923008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9c6b3d0a5284ea2826e3f76be249f34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Walk
+  moveSpeed: 7
+  moveAcceleration: 50
+  moveTurnAroundAccleration: 90
+  moveFriction: 40
+--- !u!114 &4089547627209543495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952666299097923008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16af78e9c6304346b7d610e1ee274551, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Dash
+  Distance: 6
+  Duration: 0.3
+  Speed: 9
+  StopOnExit: 1
 --- !u!1 &6337329770245820393
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,12 +186,13 @@ GameObject:
   - component: {fileID: 9039870156867067488}
   - component: {fileID: 7582206555079364537}
   - component: {fileID: 6061054089042075689}
-  - component: {fileID: 7464343408620924548}
+  - component: {fileID: 8877927148719266674}
   - component: {fileID: 8450141087813161317}
   - component: {fileID: 2570222093768629599}
   - component: {fileID: 4472688797228450333}
   - component: {fileID: 8962763089649877309}
   - component: {fileID: 4313060150152496918}
+  - component: {fileID: 5819263399514018695}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -254,11 +287,11 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 0.1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 6200000, guid: baef8d25e9904244e9931c9881f8a7e0, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -269,8 +302,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &7464343408620924548
-BoxCollider2D:
+--- !u!70 &8877927148719266674
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -279,7 +312,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: b7d6afaf62e8f0b4a937f7ba12666799, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -304,17 +337,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!61 &8450141087813161317
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -573,6 +597,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4313060150152496918}
+        m_TargetAssemblyTypeName: PlayerCore, Assembly-CSharp
+        m_MethodName: OnInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 6c9d2d19-7777-4332-a316-ec48d3187932
+    m_ActionName: 'Player/Dash[/Mouse/rightButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -592,12 +632,114 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   Root: {fileID: 985380588520453028}
   groundCheckCollider: {fileID: 8450141087813161317}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 9
   body: {fileID: 6061054089042075689}
   spriteRenderer: {fileID: 7582206555079364537}
   animator: {fileID: 2570222093768629599}
+  audioSource: {fileID: 5819263399514018695}
   JumpInput: 0
   Grounded: 0
   LookingRight: 0
+  Velocity: {x: 0, y: 0}
   MoveInput: {x: 0, y: 0}
   Xinput: 0
-  Velocity: {x: 0, y: 0}
+  DashInpt: 0
+--- !u!82 &5819263399514018695
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6337329770245820393}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 6418180475301049370, guid: 0a22e1746a8a5be44b573604571b503d, type: 2}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

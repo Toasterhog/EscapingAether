@@ -8,7 +8,7 @@ public abstract class State : MonoBehaviour
     protected State Parent;
 
     public virtual State GetInitialState() => null;
-    public abstract State[] GetCildStates();
+    public virtual State[] GetCildStates() => new State[0];
     public abstract void SetContext(MonoBehaviour context);
     
     public void Init(MonoBehaviour context, State parent = null)
@@ -48,14 +48,14 @@ public abstract class State : MonoBehaviour
         ActiveChildState?.Process();
     }
 
-    public void TransitionChainFunc()
+    public void Transition()
     {
         if(NextState != null)
         {
             ChangeStateVertical(NextState);
             NextState = null;
         }
-        else if(ActiveChildState != null) ActiveChildState.TransitionChainFunc();
+        else ActiveChildState?.Transition();
     }
     public void ChangeState(State newState)
     {
@@ -78,7 +78,12 @@ public abstract class State : MonoBehaviour
         while (from.ActiveChildState != null) from = from.ActiveChildState;
         while (to.GetInitialState() != null) to = to.GetInitialState(); //ny
         
-        if (from == to || from == null || to == null) Debug.LogWarning("Strange state transision detected from: "+from+" to: "+to);
+        if (from == to || from == null || to == null)
+        {
+            if (from == to && from.Parent == null) return; //använder bara ett state vilket är fine (goomba)
+            Debug.LogWarning("Strange state transision detected from: " + from + " to: " + to);
+            return;
+        }
 
         State lowestCommonAncestor = null;
         HashSet<State> FromsAncestors = new();
@@ -89,7 +94,11 @@ public abstract class State : MonoBehaviour
                 lowestCommonAncestor = s;
                 break;
             }
-        if (lowestCommonAncestor == null)  Debug.LogWarning("Strange state transision detected LCA from: "+from+" to: "+to);
+        if (lowestCommonAncestor == null)
+        {
+            Debug.LogWarning("Strange state transision detected LCA from: " + from + " to: " + to);
+            return;
+        }
         
         for(State s = from; s != lowestCommonAncestor; s = s.Parent)
         {

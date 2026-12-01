@@ -12,10 +12,10 @@ namespace EnemyStates
         protected override void OnProcess()
         {
             
-            if (!ctx.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
-            {
-                ChangeState(fall);
-            }
+            // if (!ctx.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
+            // {
+            //     ChangeState(fall);
+            // }
         }
         protected override void OnEnter()
         {

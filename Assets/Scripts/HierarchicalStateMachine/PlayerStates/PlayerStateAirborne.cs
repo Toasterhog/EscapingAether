@@ -9,10 +9,14 @@ namespace PlayerStates
         public Jump jump;
         public UpwardsFall upwardsFall;
         public Fall fall;
-
+        
+        [Tooltip("Topphastighet / målhastighet för höger och vänster. Går att få högre hastighet genom att bli puttad.")]
         public float moveSpeed = 6f;
+        [Tooltip("Acceleration från 0 hastighet till movespeed. Bara i x-led")]
         public float moveAcceleration = 40f;
+        [Tooltip("Acceleration från om man rör sig i fel riktning jämfört movespeed till 0 hastighet. Bara i x-led")]
         public float moveTurnAroundAccleration = 50f;
+        [Tooltip("Acceleration från godtyckligt till stillastående (när man slutar trycka A eller D. Obs: påverkar bara i X-led")]
         public float moveAirFriction = 10f;
         void Awake()
         {
@@ -26,7 +30,10 @@ namespace PlayerStates
             {
                 ChangeState(GroundedState);
             }
-            
+            else if (ctx.DashInpt)
+            {
+                ChangeState(DashState);
+            }
             ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveAirFriction);
             ctx.FaceTowardMoveInput();
         }

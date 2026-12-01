@@ -4,7 +4,9 @@ namespace PlayerStates
 {
     public class Jump : PlayerState
     {
+        [Tooltip("Hastighet som sätts en gång när man trycker space")]
         [SerializeField] private float JumpForce = 5f;
+        [Tooltip("Multiplicerare med den globala fysik gravitation inställningen. 0 = ingen gravitation, 1 = samma som default, >1 = mer gravitation.")]
         [SerializeField] private float GravityScale = 1f;
         protected override void OnProcess()
         {
@@ -14,7 +16,6 @@ namespace PlayerStates
             }
             if (ctx.Velocity.y < 0f)
             {
-                Debug.Log("jump -> fall  därför velocity y < 0");
                 Parent.ChangeState(((Airborne)Parent).fall);
             }
         }
@@ -26,7 +27,6 @@ namespace PlayerStates
             ctx.spriteRenderer.color = Color.darkSeaGreen;
         }
         
-        public override State[] GetCildStates() => new State[] {};
     }
 
 }

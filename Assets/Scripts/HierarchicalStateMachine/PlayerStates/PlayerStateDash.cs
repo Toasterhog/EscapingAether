@@ -1,0 +1,45 @@
+using UnityEngine;
+
+namespace PlayerStates
+{
+    public class Dash : PlayerState
+    {
+        [Tooltip("Man går tilbaka till idle/fall etc när antingen man har färdats längre än DISTANCE ELLER det har gått längre än DURATION sekunder från att dashen började.")]
+        public float Distance = 5f;
+        [Tooltip("Man går tilbaka till idle/fall etc när antingen man har färdats längre än DISTANCE ELLER det har gått längre än DURATION sekunder från att dashen började.")]
+        public float Duration = 2f;
+        [Tooltip("Den (nuvarande konstanta) hastigheten")]
+        public float Speed = 15f;
+        [Tooltip("Om hastigheten ska nollställas när dashen slutar")]
+        public bool StopOnExit = false;
+        
+        private float enterTime;
+        private Vector3 enterPosition;
+        private float direction;
+        protected override void OnProcess()
+        {
+            ctx.Velocity = new Vector2(direction * Speed, 0);
+            
+            if (Time.time - enterTime > Duration || Mathf.Abs(ctx.transform.position.x - enterPosition.x) > Distance)
+            {
+                ChangeState((PlayerStateRoot)Parent);
+            }
+        }
+
+        protected override void OnEnter()
+        {
+            ctx.spriteRenderer.color = Color.orange;
+            enterTime = Time.time;
+            enterPosition = ctx.transform.position;
+            direction = ctx.spriteRenderer.flipX ? -1 : 1;
+            
+        }
+
+        protected override void OnExit()
+        {
+            if(StopOnExit) ctx.Velocity = Vector2.zero;
+        }
+
+    }
+}
+

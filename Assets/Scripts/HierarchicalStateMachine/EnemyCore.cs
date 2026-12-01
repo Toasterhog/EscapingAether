@@ -6,36 +6,28 @@ namespace EnemyStates
     public class EnemyCore : MonoBehaviour
 {
     public EnemyState Root;
-    [SerializeField] private Collider2D groundCheckCollider;
-    [SerializeField] private LayerMask groundLayer;
     
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
     public Animator animator;
     
-    [HideInInspector] public bool Grounded;
-    [HideInInspector] public bool LookingRight;
     [HideInInspector] public Vector2 Velocity;
     
-    void Start()
+    public virtual void Start()
     {
-        //groundLayer = LayerMask.GetMask("Ground");
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);
     }
 
-    void Update()
+    public virtual void Update()
     {
-        Grounded = groundCheckCollider.IsTouchingLayers(groundLayer);
         Velocity = body.linearVelocity;
         Root.Process();
-        Root.TransitionChainFunc();
+        Root.Transition();
         body.linearVelocity = Velocity;
     }
    
-
-    
 
     public void ApplyMoeveX(float velocityTarget, float acceleration = 60f) =>
         ApplyMoeveX(velocityTarget, acceleration, acceleration, acceleration);
@@ -59,11 +51,7 @@ namespace EnemyStates
             else if(Velocity.x < 0) Velocity.x = Mathf.Min(0,  Velocity.x + friction * Time.deltaTime);
         }
     }
-
-    public void FaceTowardMoveInput()
-    {
-        //if(Xinput != 0) spriteRenderer.flipX = Xinput < 0;
-    }
+    
 }
 }
 
