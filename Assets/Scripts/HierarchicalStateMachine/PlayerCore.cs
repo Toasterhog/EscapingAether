@@ -13,6 +13,8 @@ public class PlayerCore : MonoBehaviour
     public SpriteRenderer spriteRenderer;
     public Animator animator;
     public AudioSource audioSource;
+    public AttackScript attackScript;
+    public Health healthScript;
     
     public bool JumpInput;
     public bool Grounded;

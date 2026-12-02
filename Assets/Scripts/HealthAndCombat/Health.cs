@@ -26,6 +26,7 @@ public class Health : MonoBehaviour
     {
         if (CanTakeDamage())
         {
+            Debug.Log("taking damage");
             health -= damage;
             if (health <= 0)
             {

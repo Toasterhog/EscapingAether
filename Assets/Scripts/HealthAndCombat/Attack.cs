@@ -3,10 +3,44 @@ using UnityEngine;
 public class AttackScript : MonoBehaviour
 {
     public int Damage = 1;
+    public Transform HitPos;
+    public LayerMask HitLayers;
+    private Health playerheathscript;
+    [SerializeField] private string TagToAtack;
+    private TagHandle tagHandle;
 
     public void Attack()
     {
-        //Physics2D.OverlapCircleAll()
+        Collider2D[] hits = Physics2D.OverlapCircleAll(HitPos.position, 1, HitLayers);
+        foreach (Collider2D hit in hits)
+        {
+            if (hit.gameObject.CompareTag(TagToAtack))
+            {
+                if(playerheathscript == null)  playerheathscript = hit.gameObject.GetComponent<Health>();
+                playerheathscript.TakeDamage(Damage);
+            }
+        }
+    }
+    
+    void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log("on Coll enter");
+        if (collision.gameObject.CompareTag(TagToAtack))
+        {
+            Debug.Log("on Coll enter comparetag true");
+            if(playerheathscript == null)  playerheathscript = collision.gameObject.GetComponent<Health>();
+            playerheathscript.TakeDamage(Damage);
+        }
+    }
+    void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("on Trigg enter");
+        if (other.gameObject.CompareTag(TagToAtack))
+        {
+            Debug.Log("on Coll enter comparetag true");
+            if(playerheathscript == null)  playerheathscript = other.gameObject.GetComponent<Health>();
+            playerheathscript.TakeDamage(Damage);
+        }
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
