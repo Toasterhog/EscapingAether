@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class Health : MonoBehaviour
+public class Health : MonoBehaviour, IHealth
 {
     public int MaxHealth = 3;
     public float ImmuneDuration = 0.25f;
@@ -26,7 +26,7 @@ public class Health : MonoBehaviour
     {
         if (CanTakeDamage())
         {
-            Debug.Log("taking damage");
+            if(damage <= 0) Debug.LogWarning("taking negative or zero damage?!");
             health -= damage;
             if (health <= 0)
             {
@@ -39,6 +39,15 @@ public class Health : MonoBehaviour
                 HurtEvent?.Invoke();
             }
         }
+    }
+
+    public void Heal(int heal)
+    {
+        if (heal > 0)
+        {
+            health = Mathf.Min(MaxHealth, health + heal);
+        }
+        else Debug.LogWarning("healing negative or zero amount?!");
     }
     void Start()
     {

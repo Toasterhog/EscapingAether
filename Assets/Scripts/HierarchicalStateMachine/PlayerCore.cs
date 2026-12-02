@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerCore : MonoBehaviour
 {
-    [Header("assignement/internal use")]
     public PlayerStateRoot Root;
     [SerializeField] private Collider2D groundCheckCollider;
     [SerializeField] private LayerMask groundLayer;
@@ -14,7 +13,7 @@ public class PlayerCore : MonoBehaviour
     public Animator animator;
     public AudioSource audioSource;
     public AttackScript attackScript;
-    public Health healthScript;
+    public HealthPlayerTemp healthScript;
     
     public bool JumpInput;
     public bool Grounded;
@@ -29,6 +28,7 @@ public class PlayerCore : MonoBehaviour
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);
+        healthScript.HurtEvent.AddListener( () => { Root.ChangeState(Root.hurt); Debug.Log("hurtEvent invoked"); });
     }
 
     void Update()

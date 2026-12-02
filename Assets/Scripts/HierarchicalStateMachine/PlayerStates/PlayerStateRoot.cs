@@ -8,6 +8,7 @@ namespace PlayerStates
         public PlayerStateGrounded grounded;
         public Airborne airborne;
         public Dash dash;
+        public Hurt hurt;
         
         protected override void OnEnter()
         {
@@ -17,7 +18,7 @@ namespace PlayerStates
         public override State GetInitialState() => ctx.Grounded? grounded : airborne;
         public override State[] GetCildStates()
         {
-            return new State[] {grounded, airborne, dash};
+            return new State[] {grounded, airborne, dash, hurt};
         }
     }
 }
