@@ -6,6 +6,7 @@ public class PlayerCore : MonoBehaviour
 {
     public PlayerStateRoot Root;
     [SerializeField] private Collider2D groundCheckCollider;
+    [SerializeField] public Collider2D bodyCheckCollider;
     [SerializeField] private LayerMask groundLayer;
 
     public Rigidbody2D body;
