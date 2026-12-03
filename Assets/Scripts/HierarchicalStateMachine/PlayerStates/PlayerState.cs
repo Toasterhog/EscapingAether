@@ -15,6 +15,7 @@ namespace PlayerStates
         protected Fall FallState => ctx.Root.airborne.fall;
         protected Jump JumpState => ctx.Root.airborne.jump;
         protected UpwardsFall UpwardsFallState => ctx.Root.airborne.upwardsFall;
+        protected Climb ClimbState => ctx.Root.AirborneState.climb;
         //root
         protected Dash DashState => ctx.Root.dash;
         protected Attack AttackState => ctx.Root.attack;

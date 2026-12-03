@@ -6,7 +6,9 @@ public class PlayerCore : MonoBehaviour
 {
     public PlayerStateRoot Root;
     [SerializeField] private Collider2D groundCheckCollider;
+    [SerializeField] public Collider2D bodyCheckCollider;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask LadderLayer;
 
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
@@ -17,6 +19,7 @@ public class PlayerCore : MonoBehaviour
     
     [HideInInspector] public bool JumpInput;
     [HideInInspector] public bool Grounded;
+    [HideInInspector] public bool LadderConnect;
     [HideInInspector] public Vector2 Velocity;
     [HideInInspector] public Vector2 MoveInput;
     [HideInInspector] public float Xinput;
@@ -25,18 +28,18 @@ public class PlayerCore : MonoBehaviour
     
     void Start()
     {
-        //groundLayer = LayerMask.GetMask("Ground");
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);
-        playerHealthScript.HurtEvent.AddListener( () => { Root.ChangeState(Root.hurt); Debug.Log("hurtEvent invoked"); });
-        playerHealthScript.DieEvent.AddListener( () => { Root.ChangeState(Root.die); Debug.Log("dieevent invoked"); });
-
+        Debug.Log("playerHealthScript" + playerHealthScript);
+        playerHealthScript.DieAction += () => { Root.ChangeState(Root.die); };
+        playerHealthScript.HurtAction += () => { Root.ChangeState(Root.hurt); };
     }
-
+    
     void Update()
     {
         Grounded = groundCheckCollider.IsTouchingLayers(groundLayer);
+        LadderConnect = bodyCheckCollider.IsTouchingLayers(LadderLayer);
         Velocity = body.linearVelocity;
         Root.Process();
         Root.Transition();

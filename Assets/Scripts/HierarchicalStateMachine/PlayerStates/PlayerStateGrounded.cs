@@ -12,7 +12,14 @@ namespace PlayerStates
         {
             if (ctx.JumpInput)
             {
-                ChangeState(JumpState);
+                if (ClimbState.IntersectsLadder())
+                {
+                    ChangeState(ClimbState);
+                }
+                else
+                {
+                    ChangeState(JumpState);
+                }
             }
             else if (ctx.DashInpt)
             {

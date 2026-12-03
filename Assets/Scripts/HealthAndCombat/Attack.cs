@@ -24,15 +24,15 @@ public class EnemyAttack : MonoBehaviour
     
     void OnCollisionEnter2D(Collision2D collision)
     {
-        //Debug.Log("on Coll enter");
         if (collision.gameObject.CompareTag(TagToAtack))
         {
-            //Debug.Log("on Coll enter comparetag true");
-            if(playerheathscript == null || true)  playerheathscript = collision.gameObject.GetComponent<PlayerHealth>();
+            playerheathscript = collision.gameObject.GetComponent<PlayerHealth>();
+            if (playerheathscript == null)
+            {
+                Debug.LogWarning("canf find component health on health-tagged obj");
+                return;
+            }
             playerheathscript.TakeDamage(Damage);
-            Debug.Log("player health script: " + playerheathscript);
-            Debug.Log(collision);
-            Debug.Log(collision.gameObject);
         }
     }
     // void OnTriggerEnter2D(Collider2D other)

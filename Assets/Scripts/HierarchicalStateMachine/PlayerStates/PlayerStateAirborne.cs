@@ -9,6 +9,7 @@ namespace PlayerStates
         public Jump jump;
         public UpwardsFall upwardsFall;
         public Fall fall;
+        public Climb climb;
         
         [Tooltip("Topphastighet / målhastighet för höger och vänster. Går att få högre hastighet genom att bli puttad.")]
         public float moveSpeed = 6f;
@@ -23,6 +24,7 @@ namespace PlayerStates
             jump = GetComponent<Jump>();
             upwardsFall = GetComponent<UpwardsFall>();
             fall = GetComponent<Fall>();
+            climb = GetComponent<Climb>();
         }
         protected override void OnProcess()
         {
@@ -37,6 +39,10 @@ namespace PlayerStates
             else if (ctx.AttackInput)
             {
                 ChangeState(AttackState);
+            }
+            else if ( ctx.JumpInput && ClimbState.IntersectsLadder())
+            {
+                ChangeState(ClimbState);
             }
             ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveAirFriction);
             ctx.FaceTowardMoveInput();
@@ -53,7 +59,7 @@ namespace PlayerStates
         public override State GetInitialState() => fall;
         public override State[] GetCildStates()
         {
-            return new State[] {jump, upwardsFall, fall};
+            return new State[] {jump, upwardsFall, fall, climb};
         }
     }
 }

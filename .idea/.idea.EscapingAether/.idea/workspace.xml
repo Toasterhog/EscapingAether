@@ -10,26 +10,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAttack.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAttack.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/Attack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/Attack.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/AttackPlayer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/PlayerAttack.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/AttackPlayer.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/PlayerAttack.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/HealthPlayerTest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/PlayerHealth.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/HealthPlayerTest.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/PlayerHealth.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/EnemyCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/EnemyCore.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/GoombaStates/GoombaStateWalk.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/GoombaStates/GoombaStateWalk.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerState.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAirborne.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAirborne.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDie.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDie.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateGrounded.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateGrounded.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateHurt.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateHurt.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateRoot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateRoot.cs" afterDir="false" />
-    </list>
+    <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -48,61 +29,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000499059" />
-      <entry key="S2" value="1.0026578953178225" />
-      <entry key="S5" value="1.0932857159134357" />
-      <entry key="S10" value="1.3054271040910352" />
-      <entry key="S30" value="1.6734598084695311" />
-      <entry key="S60" value="1.8270348814464357" />
-      <entry key="M2" value="2.144742636446442" />
-      <entry key="M5" value="6.201978433944103" />
-      <entry key="M10" value="15.00093623250934" />
-      <entry key="M15" value="21.299703352878204" />
-      <entry key="M30" value="31.53257387151668" />
-      <entry key="H1" value="49.14051648796543" />
-      <entry key="H2" value="98.40097593430015" />
-      <entry key="H4" value="178.81533666546483" />
-      <entry key="D1" value="340.79210345454607" />
-      <entry key="W1" value="385.7929143352547" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.807258426449002E-114" />
+      <entry key="S2" value="3.666565488412594E-29" />
+      <entry key="S5" value="4.398506645170247E-12" />
+      <entry key="S10" value="3.625675898831504E-6" />
+      <entry key="S30" value="0.10046542439267346" />
+      <entry key="S60" value="1.7745733146749247" />
+      <entry key="M2" value="8.495444292338103" />
+      <entry key="M5" value="24.852879829042294" />
+      <entry key="M10" value="41.46364920978518" />
+      <entry key="M15" value="54.7428968726257" />
+      <entry key="M30" value="87.19488500201466" />
+      <entry key="H1" value="130.81081056536092" />
+      <entry key="H2" value="195.31857986012417" />
+      <entry key="H4" value="289.31922139352935" />
+      <entry key="D1" value="490.86448055832335" />
+      <entry key="W1" value="550.0668518121661" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.2535224676262528E-99" />
-      <entry key="S5" value="4.073009628727539E-40" />
-      <entry key="S10" value="2.842780728500219E-20" />
-      <entry key="S30" value="4.846148266304928E-7" />
-      <entry key="S60" value="0.00100848788809153" />
-      <entry key="M2" value="0.05069748164458475" />
-      <entry key="M5" value="0.6961265613105588" />
-      <entry key="M10" value="1.9293194955231736" />
-      <entry key="M15" value="2.7785308224055303" />
-      <entry key="M30" value="4.111079816993136" />
-      <entry key="H1" value="5.968231641867042" />
-      <entry key="H2" value="10.676877223571237" />
-      <entry key="H4" value="18.845428341012752" />
-      <entry key="D1" value="36.80455367317194" />
-      <entry key="W1" value="42.03694453477414" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000040280136417" />
+      <entry key="S5" value="1.006950825299485" />
+      <entry key="S10" value="1.0833728858819918" />
+      <entry key="S30" value="1.4487352326965706" />
+      <entry key="S60" value="1.8007983704646189" />
+      <entry key="M2" value="2.3894376906657744" />
+      <entry key="M5" value="3.5884004659195727" />
+      <entry key="M10" value="4.845928645670511" />
+      <entry key="M15" value="6.038512192143747" />
+      <entry key="M30" value="9.32795601454507" />
+      <entry key="H1" value="13.921822402437051" />
+      <entry key="H2" value="20.447446537095548" />
+      <entry key="H4" value="30.047643298025992" />
+      <entry key="D1" value="52.013272256515776" />
+      <entry key="W1" value="58.74568334201441" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.230837645297434E-5" />
-      <entry key="MS500" value="0.10424138047823196" />
-      <entry key="S2" value="0.5687893823250224" />
-      <entry key="S5" value="0.8483019999927514" />
-      <entry key="S10" value="1.118198021938584" />
-      <entry key="S30" value="1.5713359632963626" />
-      <entry key="S60" value="1.7685050985446773" />
-      <entry key="M2" value="2.1602496813270937" />
-      <entry key="M5" value="6.863147763836095" />
-      <entry key="M10" value="16.89092582538199" />
-      <entry key="M15" value="24.041863071629056" />
-      <entry key="M30" value="35.617683645913274" />
-      <entry key="H1" value="55.09153696683388" />
-      <entry key="H2" value="109.06495678293511" />
-      <entry key="H4" value="197.65078365333326" />
-      <entry key="D1" value="377.59371122824535" />
-      <entry key="W1" value="427.82938458317665" />
+      <entry key="MS100" value="4.807959551943107E-8" />
+      <entry key="MS500" value="0.03438683154269179" />
+      <entry key="S2" value="0.4306252011351989" />
+      <entry key="S5" value="0.7184445635066407" />
+      <entry key="S10" value="0.9123231790294959" />
+      <entry key="S30" value="1.4628231333892459" />
+      <entry key="S60" value="3.511372664726348" />
+      <entry key="M2" value="10.826219779048746" />
+      <entry key="M5" value="28.39386514587358" />
+      <entry key="M10" value="46.2723002606142" />
+      <entry key="M15" value="60.7459228692102" />
+      <entry key="M30" value="96.48701569536858" />
+      <entry key="H1" value="144.70105165666067" />
+      <entry key="H2" value="215.7418803656199" />
+      <entry key="H4" value="319.349738254762" />
+      <entry key="D1" value="542.8731744972458" />
+      <entry key="W1" value="608.8118081402854" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -140,9 +121,9 @@
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="C:\Program Files\UnityEditors\6000.3.9f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-projectPath C:\Users\Ruben\Desktop\Documents\GitHub\EscapingAether -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Ruben\Desktop\Documents\GitHub\EscapingAether" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath C:\Users\anton\Documents\GitHub\EscapingAether -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\anton\Documents\GitHub\EscapingAether" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -150,9 +131,9 @@
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="C:\Program Files\UnityEditors\6000.3.9f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath C:\Users\Ruben\Desktop\Documents\GitHub\EscapingAether -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Ruben\Desktop\Documents\GitHub\EscapingAether" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath C:\Users\anton\Documents\GitHub\EscapingAether -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\anton\Documents\GitHub\EscapingAether" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -161,12 +142,10 @@
     </configuration>
     <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
       <option name="allowRunningInParallel" value="false" />
+      <option name="coreClr" value="false" />
       <option name="listenPortForConnections" value="false" />
       <option name="pid" />
       <option name="projectPathOnTarget" />
-      <option name="runtimes">
-        <list />
-      </option>
       <option name="selectedOptions">
         <list />
       </option>

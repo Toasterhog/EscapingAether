@@ -9,15 +9,18 @@ public class PlayerAttack : MonoBehaviour
 
     public void Attack()
     {
-        Gizmos.DrawSphere(HitPos.position, 1f);
+        Debug.DrawLine(HitPos.position, HitPos.position+ new Vector3(0,1,0), Color.red);
         Collider2D[] hits = Physics2D.OverlapCircleAll(HitPos.position, 1, HitLayers);
+        Debug.Log("player attack run hits: "+ hits.Length);
         foreach (Collider2D hit in hits)
         {
-            if (hit.gameObject.CompareTag(TagToAtack))
-            {
-                IHealth healthScript = hit.gameObject.GetComponent<Health>();
-                healthScript.TakeDamage(Damage);
-            }
+            IHealth healthScript = hit.gameObject.GetComponent<Health>();
+            Debug.Log("player attack run healthScript "+healthScript);
+            healthScript?.TakeDamage(Damage);
+            // if (hit.gameObject.CompareTag(TagToAtack))
+            // {
+            //     
+            // }
         }
     }
     
