@@ -25,7 +25,7 @@ namespace PlayerStates
 
         protected override void OnExit()
         {
-            ctx.healthScript.Immune = false;
+            ctx.playerHealthScript.Immune = false;
         }
 
     }

@@ -18,6 +18,10 @@ namespace PlayerStates
             {
                 ChangeState(DashState);
             }
+            else if (ctx.AttackInput)
+            {
+                ChangeState(AttackState);
+            }
             else if (!ctx.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
             {
                 FallState.EnableCoyote();

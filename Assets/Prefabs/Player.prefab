@@ -19,6 +19,8 @@ GameObject:
   - component: {fileID: 1936693584917305472}
   - component: {fileID: 4089547627209543495}
   - component: {fileID: 8240840954816021715}
+  - component: {fileID: 5890129316258865892}
+  - component: {fileID: 4289053308004425144}
   m_Layer: 0
   m_Name: PlayerStates
   m_TagString: Untagged
@@ -57,6 +59,8 @@ MonoBehaviour:
   airborne: {fileID: 2893220393972691507}
   dash: {fileID: 4089547627209543495}
   hurt: {fileID: 8240840954816021715}
+  die: {fileID: 5890129316258865892}
+  attack: {fileID: 4289053308004425144}
 --- !u!114 &8824245078633802882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,6 +194,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Hurt
   cooldownDuration: 1
+--- !u!114 &5890129316258865892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952666299097923008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fe5ae01d27b43b4916ad790252121df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Die
+  cooldownDuration: 1
+--- !u!114 &4289053308004425144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952666299097923008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 276320378fc74be38922c4f60046c4ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Attack
+  ForwardJumpForce: 1
+  GravityScale: 1
+  duration: 0.3
 --- !u!1 &6337329770245820393
 GameObject:
   m_ObjectHideFlags: 0
@@ -208,8 +240,7 @@ GameObject:
   - component: {fileID: 8962763089649877309}
   - component: {fileID: 4313060150152496918}
   - component: {fileID: 5819263399514018695}
-  - component: {fileID: 5057771289208490517}
-  - component: {fileID: 1957770951213755930}
+  - component: {fileID: 5823268559040814246}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -656,14 +687,15 @@ MonoBehaviour:
   spriteRenderer: {fileID: 7582206555079364537}
   animator: {fileID: 2570222093768629599}
   audioSource: {fileID: 5819263399514018695}
-  attackScript: {fileID: 5057771289208490517}
-  healthScript: {fileID: 1957770951213755930}
+  attackScript: {fileID: 0}
+  healthScript: {fileID: 0}
   JumpInput: 0
   Grounded: 0
   Velocity: {x: 0, y: 0}
   MoveInput: {x: 0, y: 0}
   Xinput: 0
   DashInpt: 0
+  AttackInput: 0
 --- !u!82 &5819263399514018695
 AudioSource:
   m_ObjectHideFlags: 0
@@ -761,7 +793,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &5057771289208490517
+--- !u!114 &5823268559040814246
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -770,31 +802,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6337329770245820393}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b06c84a68de42a14b8a62409ec96f38b, type: 3}
+  m_Script: {fileID: 11500000, guid: 40d53c2afbf04d22a34dbee98fa4c74d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttackScript
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   Damage: 1
   HitPos: {fileID: 8684415889312482572}
   HitLayers:
     serializedVersion: 2
     m_Bits: 1
   TagToAtack: Enemy
---- !u!114 &1957770951213755930
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6337329770245820393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c17d5f7c7d941188b088f664e804208, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthPlayerTemp
-  MaxHealth: 10
-  DieEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  HurtEvent:
-    m_PersistentCalls:
-      m_Calls: []

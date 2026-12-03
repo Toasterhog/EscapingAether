@@ -1,21 +1,21 @@
 using UnityEngine;
 
-public class AttackScriptPlayer : MonoBehaviour
+public class PlayerAttack : MonoBehaviour
 {
     public int Damage = 1;
     public Transform HitPos;
     public LayerMask HitLayers;
     [SerializeField] private string TagToAtack;
-    private TagHandle tagHandle;
 
     public void Attack()
     {
+        Gizmos.DrawSphere(HitPos.position, 1f);
         Collider2D[] hits = Physics2D.OverlapCircleAll(HitPos.position, 1, HitLayers);
         foreach (Collider2D hit in hits)
         {
             if (hit.gameObject.CompareTag(TagToAtack))
             {
-                IHealth healthScript = hit.gameObject.GetComponent<HealthPlayerTemp>();
+                IHealth healthScript = hit.gameObject.GetComponent<Health>();
                 healthScript.TakeDamage(Damage);
             }
         }

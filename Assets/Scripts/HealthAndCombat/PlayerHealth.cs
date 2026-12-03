@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class HealthPlayerTemp : MonoBehaviour, IHealth
+public class PlayerHealth : MonoBehaviour, IHealth
 {
     public int MaxHealth = 3;
     private int health;

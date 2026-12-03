@@ -10,7 +10,7 @@ namespace EnemyStates
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
     public Animator animator;
-    public AttackScript attackScript;
+    public EnemyAttack attackScript;
     public Health healthScript;
     
     [HideInInspector] public Vector2 Velocity;
