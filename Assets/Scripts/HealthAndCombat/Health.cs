@@ -32,7 +32,7 @@ public class Health : MonoBehaviour, IHealth
             {
                 health = 0;
                 DieEvent?.Invoke();
-                Debug.Log("enemy hurt");
+                Debug.Log("enemy die");
             }
             else
             {

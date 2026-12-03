@@ -15,25 +15,25 @@ namespace EnemyStates
         public AudioSource BladeSpinnAudioSource;
         private float initialVolume = 1f;
         
+        private int direction = 1;
         //temp
         private float immuneDur = 0.25f;
-
-        private int direction = 1;
-        //private float bladeRotation;
+        
         protected override void OnProcess()
         {
-            if (wallDetectCollider.IsTouchingLayers(wallDetectLayer))
+            if (wallDetectCollider.IsTouchingLayers(wallDetectLayer) )
             {
                 direction = -direction;
-                ctx.spriteRenderer.flipX = direction < 0;
-                wallDetectCollider.offset = new Vector2(wallDetectCollider.offset.x * direction, wallDetectCollider.offset.y);
+                //ctx.spriteRenderer.flipX = direction < 0;
+                wallDetectCollider.offset = new Vector2(Mathf.Abs(wallDetectCollider.offset.x) * direction, wallDetectCollider.offset.y);
             }
             ctx.ApplyMoeveX(direction * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveFriction);
-            ctx.animator.speed = Mathf.Max(0,ctx.Velocity.x * animSpeedMultiplier/ moveSpeed * direction);
+            //ctx.animator.speed = Mathf.Max(0,ctx.Velocity.x * animSpeedMultiplier/ moveSpeed * direction);
             float bladeRotationDelta = ctx.Velocity.x * animSpeedMultiplier;
             spinnyBlades.transform.Rotate(Vector3.forward, -bladeRotationDelta);
-            BladeSpinnAudioSource.volume = VelocityToVolume(ctx.Velocity.x);
-            BladeSpinnAudioSource.pitch = VelocityToVolume(ctx.Velocity.x);
+            float volumeAndPitch = VelocityToVolume(ctx.Velocity.x);
+            BladeSpinnAudioSource.volume = volumeAndPitch;
+            BladeSpinnAudioSource.pitch = volumeAndPitch;
 
             if (immuneDur > 0)
             {
@@ -45,7 +45,6 @@ namespace EnemyStates
                 }
             }
             
-
         }
         protected override void OnEnter()
         {
