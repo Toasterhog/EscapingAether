@@ -12,15 +12,16 @@ public class PlayerCore : MonoBehaviour
     public SpriteRenderer spriteRenderer;
     public Animator animator;
     public AudioSource audioSource;
-    public AttackScript attackScript;
-    public HealthPlayerTemp healthScript;
+    public PlayerAttack attackScript;
+    public PlayerHealth playerHealthScript;
     
-    public bool JumpInput;
-    public bool Grounded;
-    public Vector2 Velocity;
-    public Vector2 MoveInput;
-    public float Xinput;
-    public bool DashInpt;
+    [HideInInspector] public bool JumpInput;
+    [HideInInspector] public bool Grounded;
+    [HideInInspector] public Vector2 Velocity;
+    [HideInInspector] public Vector2 MoveInput;
+    [HideInInspector] public float Xinput;
+    [HideInInspector] public bool DashInpt;
+    [HideInInspector] public bool AttackInput;
     
     void Start()
     {
@@ -28,7 +29,9 @@ public class PlayerCore : MonoBehaviour
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);
-        healthScript.HurtEvent.AddListener( () => { Root.ChangeState(Root.hurt); Debug.Log("hurtEvent invoked"); });
+        playerHealthScript.HurtEvent.AddListener( () => { Root.ChangeState(Root.hurt); Debug.Log("hurtEvent invoked"); });
+        playerHealthScript.DieEvent.AddListener( () => { Root.ChangeState(Root.die); Debug.Log("dieevent invoked"); });
+
     }
 
     void Update()
@@ -56,6 +59,10 @@ public class PlayerCore : MonoBehaviour
              case "Dash":
                  if(inputContext.performed) DashInpt = true;
                  if(inputContext.canceled) DashInpt = false;
+                 break;
+             case "Attack":
+                 if(inputContext.performed) AttackInput = true;
+                 if(inputContext.canceled) AttackInput = false;
                  break;
 
          }

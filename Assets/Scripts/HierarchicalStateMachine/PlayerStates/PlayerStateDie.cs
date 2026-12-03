@@ -17,6 +17,7 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
+            Debug.Log("DIE STATE ENTER");
             ctx.spriteRenderer.color = Color.black;
             ctx.animator.Play("idle");
             ctx.Velocity = Vector2.zero;
@@ -26,8 +27,8 @@ namespace PlayerStates
 
         protected override void OnExit()
         {
-            ctx.healthScript.Immune = false;
-            ctx.healthScript.Heal(100);
+            ctx.playerHealthScript.Immune = false;
+            ctx.playerHealthScript.Heal(100);
         }
 
     }

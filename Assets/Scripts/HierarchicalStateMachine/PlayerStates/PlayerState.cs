@@ -6,17 +6,20 @@ namespace PlayerStates
     {
         protected PlayerCore ctx;
         public override void SetContext(MonoBehaviour context) => ctx ??= (PlayerCore)context;
-        
+        //grounded
         protected PlayerStateGrounded GroundedState => ctx.Root.grounded;
         protected Idle IdleState => ctx.Root.grounded.idle;
         protected Walk WalkState => ctx.Root.grounded.walk;
-        
+        //airborne
         protected Airborne AirborneState => ctx.Root.airborne;
         protected Fall FallState => ctx.Root.airborne.fall;
         protected Jump JumpState => ctx.Root.airborne.jump;
         protected UpwardsFall UpwardsFallState => ctx.Root.airborne.upwardsFall;
-
+        //root
         protected Dash DashState => ctx.Root.dash;
+        protected Attack AttackState => ctx.Root.attack;
+        protected Hurt HurtState => ctx.Root.hurt;
+        protected Die DieState => ctx.Root.die;
 
 
     }

@@ -34,6 +34,10 @@ namespace PlayerStates
             {
                 ChangeState(DashState);
             }
+            else if (ctx.AttackInput)
+            {
+                ChangeState(AttackState);
+            }
             ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveAirFriction);
             ctx.FaceTowardMoveInput();
         }

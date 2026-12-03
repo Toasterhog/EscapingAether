@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class AttackScript : MonoBehaviour
+public class EnemyAttack : MonoBehaviour
 {
     public int Damage = 1;
     public Transform HitPos;
     public LayerMask HitLayers;
-    private HealthPlayerTemp playerheathscript;
+    private PlayerHealth playerheathscript;
     [SerializeField] private string TagToAtack;
     private TagHandle tagHandle;
 
@@ -16,7 +16,7 @@ public class AttackScript : MonoBehaviour
         {
             if (hit.gameObject.CompareTag(TagToAtack))
             {
-                if(playerheathscript == null)  playerheathscript = hit.gameObject.GetComponent<HealthPlayerTemp>();
+                if(playerheathscript == null)  playerheathscript = hit.gameObject.GetComponent<PlayerHealth>();
                 playerheathscript.TakeDamage(Damage);
             }
         }
@@ -28,8 +28,11 @@ public class AttackScript : MonoBehaviour
         if (collision.gameObject.CompareTag(TagToAtack))
         {
             //Debug.Log("on Coll enter comparetag true");
-            if(playerheathscript == null || true)  playerheathscript = collision.gameObject.GetComponent<HealthPlayerTemp>();
+            if(playerheathscript == null || true)  playerheathscript = collision.gameObject.GetComponent<PlayerHealth>();
             playerheathscript.TakeDamage(Damage);
+            Debug.Log("player health script: " + playerheathscript);
+            Debug.Log(collision);
+            Debug.Log(collision.gameObject);
         }
     }
     // void OnTriggerEnter2D(Collider2D other)
