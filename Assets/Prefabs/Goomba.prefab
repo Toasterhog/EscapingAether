@@ -407,18 +407,18 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 31ff4b81b309fd94e83efb0865aa8720, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.608
-  m_Pitch: 1
+  m_Volume: 0.458
+  m_Pitch: 1.1
   Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 175
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 5
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -451,7 +451,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.447
+      value: 0.79
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -481,7 +481,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0.881
       inSlope: 0
       outSlope: 0
       tangentMode: 0
