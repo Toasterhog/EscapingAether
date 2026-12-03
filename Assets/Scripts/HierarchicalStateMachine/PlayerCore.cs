@@ -9,7 +9,7 @@ public class PlayerCore : MonoBehaviour
     [SerializeField] private Collider2D groundCheckCollider;
     private LayerMask groundLayer;
     [SerializeField] private Collider2D generalCheckCollider;
-    private LayerMask StairLayer;
+    private LayerMask stairLayer;
     
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
@@ -24,8 +24,8 @@ public class PlayerCore : MonoBehaviour
     public bool StairConnect;
     void Start()
     {
-        StairLayer = LayerMask.GetMask("Stair");
         groundLayer = LayerMask.GetMask("Ground");
+        stairLayer = LayerMask.GetMask("Stair");
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);
@@ -34,7 +34,7 @@ public class PlayerCore : MonoBehaviour
     void Update()
     {
         Grounded = groundCheckCollider.IsTouchingLayers(groundLayer);
-        StairConnect = generalCheckCollider.IsTouchingLayers(StairLayer);
+        StairConnect = generalCheckCollider.IsTouchingLayers(stairLayer);
         if (StairConnect) Debug.Log("Stair");
         Velocity = body.linearVelocity;
         Root.Process();

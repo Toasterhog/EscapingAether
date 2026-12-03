@@ -10,7 +10,10 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="" />
+    <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -25,61 +28,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000011593" />
-      <entry key="MS500" value="1.0041004563980362" />
-      <entry key="S2" value="1.2580087253908734" />
-      <entry key="S5" value="1.7030661863942074" />
-      <entry key="S10" value="2.184684604104373" />
-      <entry key="S30" value="3.043619201901657" />
-      <entry key="S60" value="3.4484887914430216" />
-      <entry key="M2" value="3.7241634006364377" />
-      <entry key="M5" value="4.688386410359724" />
-      <entry key="M10" value="8.32018244118538" />
-      <entry key="M15" value="12.879993749225767" />
-      <entry key="M30" value="26.067309687255168" />
-      <entry key="H1" value="43.68065792046969" />
-      <entry key="H2" value="59.72263483104598" />
-      <entry key="H4" value="70.88613447571532" />
-      <entry key="D1" value="82.40751110934764" />
-      <entry key="W1" value="84.62323445060602" />
+      <entry key="MS100" value="1.0000040884912968" />
+      <entry key="MS500" value="1.0836207950337047" />
+      <entry key="S2" value="1.5801751546078706" />
+      <entry key="S5" value="2.3236440328418917" />
+      <entry key="S10" value="3.304526646188164" />
+      <entry key="S30" value="5.044188578263533" />
+      <entry key="S60" value="5.863811894408068" />
+      <entry key="M2" value="6.403773357653883" />
+      <entry key="M5" value="7.531369693624851" />
+      <entry key="M10" value="11.191254118939378" />
+      <entry key="M15" value="15.751987401455724" />
+      <entry key="M30" value="28.94248974536411" />
+      <entry key="H1" value="46.57761263739903" />
+      <entry key="H2" value="62.65259947483749" />
+      <entry key="H4" value="73.84467373738218" />
+      <entry key="D1" value="85.39949252722704" />
+      <entry key="W1" value="87.62205848285367" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.8671651230799635E-16" />
-      <entry key="MS500" value="7.174481231456789E-4" />
-      <entry key="S2" value="0.20355469982232957" />
-      <entry key="S5" value="0.7759789238242357" />
-      <entry key="S10" value="1.3454347428886904" />
-      <entry key="S30" value="2.19174445333167" />
-      <entry key="S60" value="2.5457941425984756" />
-      <entry key="M2" value="2.7588699793283498" />
-      <entry key="M5" value="3.095093959270991" />
-      <entry key="M10" value="5.0089543842030615" />
-      <entry key="M15" value="7.917540436353435" />
-      <entry key="M30" value="15.852528961863225" />
-      <entry key="H1" value="24.782072868096506" />
-      <entry key="H2" value="31.901068670034846" />
-      <entry key="H4" value="36.494402314949845" />
-      <entry key="D1" value="41.01008889406243" />
-      <entry key="W1" value="41.85668090007062" />
+      <entry key="MS100" value="1.6704779438086104E-52" />
+      <entry key="MS500" value="4.4271282945188864E-11" />
+      <entry key="S2" value="0.003208219211260046" />
+      <entry key="S5" value="0.14753093201243578" />
+      <entry key="S10" value="0.5866501936720198" />
+      <entry key="S30" value="1.6619914154158508" />
+      <entry key="S60" value="2.2168826932552133" />
+      <entry key="M2" value="2.5744884539433053" />
+      <entry key="M5" value="3.0106323481120985" />
+      <entry key="M10" value="4.940137303716292" />
+      <entry key="M15" value="7.844854963967682" />
+      <entry key="M30" value="15.779595626456606" />
+      <entry key="H1" value="24.72499923266597" />
+      <entry key="H2" value="31.86431307930993" />
+      <entry key="H4" value="36.47337229984566" />
+      <entry key="D1" value="41.006149249055944" />
+      <entry key="W1" value="41.85610645169241" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.4033208796120722" />
-      <entry key="MS500" value="0.8379366791246097" />
-      <entry key="S2" value="1.2973871951709925" />
-      <entry key="S5" value="2.172736174376414" />
-      <entry key="S10" value="3.162019945698947" />
-      <entry key="S30" value="4.965677415475902" />
-      <entry key="S60" value="5.824763800755177" />
-      <entry key="M2" value="6.386918533564894" />
-      <entry key="M5" value="7.737086781671597" />
-      <entry key="M10" value="13.291069457737184" />
-      <entry key="M15" value="20.75665665447889" />
-      <entry key="M30" value="41.874255320578264" />
-      <entry key="H1" value="68.42231454323657" />
-      <entry key="H2" value="91.59531345558013" />
-      <entry key="H4" value="107.36346709339804" />
-      <entry key="D1" value="123.41425746358797" />
-      <entry key="W1" value="126.47942412875221" />
+      <entry key="MS100" value="0.1961460244741877" />
+      <entry key="MS500" value="0.7220191124494522" />
+      <entry key="S2" value="1.0438746677778399" />
+      <entry key="S5" value="1.9457491444931498" />
+      <entry key="S10" value="3.4106503331123244" />
+      <entry key="S30" value="6.367372765294783" />
+      <entry key="S60" value="7.861739240806586" />
+      <entry key="M2" value="8.851790182288688" />
+      <entry key="M5" value="10.481886731539738" />
+      <entry key="M10" value="16.08630648531381" />
+      <entry key="M15" value="23.551302622281344" />
+      <entry key="M30" value="44.67418778881252" />
+      <entry key="H1" value="71.26102540798233" />
+      <entry key="H2" value="94.4879232428548" />
+      <entry key="H4" value="110.30067010635868" />
+      <entry key="D1" value="126.40224686782089" />
+      <entry key="W1" value="129.47766619197813" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -110,14 +113,14 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "configurable.group.appearance"
+    "settings.editor.selected.configurable": "preferences.sourceCode.C#"
   }
 }]]></component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-projectPath C:\Users\Anton\Documents\GitHub\EscapingAether -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Anton\Documents\GitHub\EscapingAether" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath C:\Users\anton\Documents\GitHub\EscapingAether -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\anton\Documents\GitHub\EscapingAether" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -126,8 +129,8 @@
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath C:\Users\Anton\Documents\GitHub\EscapingAether -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Anton\Documents\GitHub\EscapingAether" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath C:\Users\anton\Documents\GitHub\EscapingAether -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\anton\Documents\GitHub\EscapingAether" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
