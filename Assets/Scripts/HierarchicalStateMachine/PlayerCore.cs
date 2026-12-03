@@ -26,15 +26,14 @@ public class PlayerCore : MonoBehaviour
     
     void Start()
     {
-        //groundLayer = LayerMask.GetMask("Ground");
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);
-        playerHealthScript.HurtEvent.AddListener( () => { Root.ChangeState(Root.hurt); Debug.Log("hurtEvent invoked"); });
-        playerHealthScript.DieEvent.AddListener( () => { Root.ChangeState(Root.die); Debug.Log("dieevent invoked"); });
-
+        Debug.Log("playerHealthScript" + playerHealthScript);
+        playerHealthScript.DieAction += () => { Root.ChangeState(Root.die); };
+        playerHealthScript.HurtAction += () => { Root.ChangeState(Root.hurt); };
     }
-
+    
     void Update()
     {
         Grounded = groundCheckCollider.IsTouchingLayers(groundLayer);

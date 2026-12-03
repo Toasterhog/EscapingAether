@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 8240840954816021715}
   - component: {fileID: 5890129316258865892}
   - component: {fileID: 4289053308004425144}
+  - component: {fileID: 6684314362375928240}
   m_Layer: 0
   m_Name: PlayerStates
   m_TagString: Untagged
@@ -145,6 +146,7 @@ MonoBehaviour:
   jump: {fileID: 108323983135905041}
   upwardsFall: {fileID: 4035125608997224111}
   fall: {fileID: 1597797738508534992}
+  climb: {fileID: 6684314362375928240}
   moveSpeed: 7
   moveAcceleration: 40
   moveTurnAroundAccleration: 50
@@ -178,9 +180,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Dash
   Distance: 8
-  Duration: 0.5
-  Speed: 15
-  StopOnExit: 0
+  Duration: 0.3
+  Speed: 20
+  StopOnExit: 1
 --- !u!114 &8240840954816021715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,9 +221,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 276320378fc74be38922c4f60046c4ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Attack
-  ForwardJumpForce: 1
   GravityScale: 1
   duration: 0.3
+--- !u!114 &6684314362375928240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952666299097923008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d02bae22627dec43b3105e6f43ed5ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Climb
+  ClimbSpeed: 5
+  GravityScale: 0
 --- !u!1 &6337329770245820393
 GameObject:
   m_ObjectHideFlags: 0
@@ -241,6 +256,7 @@ GameObject:
   - component: {fileID: 4313060150152496918}
   - component: {fileID: 5819263399514018695}
   - component: {fileID: 5823268559040814246}
+  - component: {fileID: 1536161441719990390}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -680,6 +696,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   Root: {fileID: 985380588520453028}
   groundCheckCollider: {fileID: 8450141087813161317}
+  bodyCheckCollider: {fileID: 8877927148719266674}
   groundLayer:
     serializedVersion: 2
     m_Bits: 9
@@ -687,8 +704,8 @@ MonoBehaviour:
   spriteRenderer: {fileID: 7582206555079364537}
   animator: {fileID: 2570222093768629599}
   audioSource: {fileID: 5819263399514018695}
-  attackScript: {fileID: 0}
-  healthScript: {fileID: 0}
+  attackScript: {fileID: 5823268559040814246}
+  playerHealthScript: {fileID: 1536161441719990390}
   JumpInput: 0
   Grounded: 0
   Velocity: {x: 0, y: 0}
@@ -811,3 +828,34 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   TagToAtack: Enemy
+--- !u!114 &1536161441719990390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6337329770245820393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c17d5f7c7d941188b088f664e804208, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  MaxHealth: 3
+  DieEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HurtEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4313060150152496918}
+        m_TargetAssemblyTypeName: PlayerCore, Assembly-CSharp
+        m_MethodName: OnHurt
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2

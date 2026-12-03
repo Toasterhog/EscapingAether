@@ -4,8 +4,8 @@ namespace PlayerStates
 {
     public class Attack : PlayerState
     {
-        [Tooltip("Hastighet som sätts en gång när man trycker space")]
-        [SerializeField] private float ForwardJumpForce = 5f;
+        // [Tooltip("Hastighet som sätts en gång när man trycker space")]
+        // [SerializeField] private float ForwardJumpForce = 5f;
         [Tooltip("Multiplicerare med den globala fysik gravitation inställningen. 0 = ingen gravitation, 1 = samma som default, >1 = mer gravitation.")]
         [SerializeField] private float GravityScale = 1f;
         [Tooltip("Tid tills switcha tilbaka till annat state.")]
@@ -27,6 +27,7 @@ namespace PlayerStates
             //ctx.Velocity.x = ForwardJumpForce * (ctx.spriteRenderer.flipX ? -1 : 1);
             ctx.spriteRenderer.color = Color.tomato;
             ctx.animator.Play("attack");
+            ctx.attackScript.Attack();
         }
         
     }

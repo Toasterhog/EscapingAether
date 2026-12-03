@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -6,8 +7,10 @@ public class PlayerHealth : MonoBehaviour, IHealth
     public int MaxHealth = 3;
     private int health;
 
-    public UnityEvent DieEvent;
-    public UnityEvent HurtEvent;
+    public UnityEvent DieEvent = new();
+    public UnityEvent HurtEvent = new();
+    public event Action HurtAction;
+    public event Action DieAction;
 
     public bool Immune { get; set; }
 
@@ -20,12 +23,16 @@ public class PlayerHealth : MonoBehaviour, IHealth
             if (health <= 0)
             {
                 health = 0;
-                DieEvent?.Invoke();
+                //Debug.Log("die event should invoke here");
+                DieEvent.Invoke();
+                DieAction.Invoke();
             }
             else
             {
                 Immune = true;
-                HurtEvent?.Invoke();
+                //Debug.Log("hurt event should invoke here");
+                HurtEvent.Invoke();
+                HurtAction.Invoke();
             }
         }
     }

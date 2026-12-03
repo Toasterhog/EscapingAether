@@ -6,12 +6,10 @@ namespace PlayerStates
     {
         [SerializeField] private float ClimbSpeed = 5f;
         [SerializeField] private float GravityScale = 0f;
-        [SerializeField] private string ladderLayer = "Ladder";
 
         public bool IntersectsLadder()
         {
-            Debug.Log("int ladd func");
-            return ctx.bodyCheckCollider.IsTouchingLayers(LayerMask.NameToLayer(ladderLayer));
+            return ctx.bodyCheckCollider.IsTouchingLayers(LayerMask.NameToLayer("Ladder"));
         }
         protected override void OnProcess()
         {

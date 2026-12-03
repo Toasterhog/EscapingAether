@@ -26,13 +26,14 @@ namespace EnemyStates
             {
                 direction = -direction;
                 ctx.spriteRenderer.flipX = direction < 0;
-                wallDetectCollider.offset = new Vector2(0.5f * direction, wallDetectCollider.offset.y);
+                wallDetectCollider.offset = new Vector2(wallDetectCollider.offset.x * direction, wallDetectCollider.offset.y);
             }
             ctx.ApplyMoeveX(direction * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveFriction);
             ctx.animator.speed = Mathf.Max(0,ctx.Velocity.x * animSpeedMultiplier/ moveSpeed * direction);
             float bladeRotationDelta = ctx.Velocity.x * animSpeedMultiplier;
             spinnyBlades.transform.Rotate(Vector3.forward, -bladeRotationDelta);
             BladeSpinnAudioSource.volume = VelocityToVolume(ctx.Velocity.x);
+            BladeSpinnAudioSource.pitch = VelocityToVolume(ctx.Velocity.x);
 
             if (immuneDur > 0)
             {
@@ -65,10 +66,10 @@ namespace EnemyStates
 
         public float VelocityToVolume(float vel)
         {
-            return Mathf.Clamp(Mathf.Abs(vel) * 0.6f, 0, 1f) * initialVolume;
+            return Mathf.Clamp(0.2f + Mathf.Abs(vel) * 0.4f, 0, 1f) * initialVolume;
         }
 
-        void start()
+        void Start()
         {
             BladeSpinnAudioSource = GetComponent<AudioSource>();
             initialVolume = BladeSpinnAudioSource.volume;

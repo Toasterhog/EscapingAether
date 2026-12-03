@@ -24,10 +24,8 @@ public class EnemyAttack : MonoBehaviour
     
     void OnCollisionEnter2D(Collision2D collision)
     {
-        //Debug.Log("on Coll enter");
         if (collision.gameObject.CompareTag(TagToAtack))
         {
-            //Debug.Log("on Coll enter comparetag true");
             playerheathscript = collision.gameObject.GetComponent<PlayerHealth>();
             if (playerheathscript == null)
             {
