@@ -11,100 +11,96 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/AttackPlayer.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/AttackPlayer.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/HealthPlayerTest.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/HealthPlayerTest.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/IHealth.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/IHealth.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDie.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDie.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateHurt.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateHurt.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/EnemyStates/PickerBot.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/PlaygroundScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/PlaygroundScene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/Attack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/Attack.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/Health.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/Health.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAirborne.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAirborne.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDash.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDash.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateFall.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateFall.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateIdle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateIdle.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateJump.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateJump.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateUpwardsFall.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateUpwardsFall.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateWalk.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateWalk.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/GoombaAnimController.controller" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/GoombaAnimController.controller.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/GoombaWalk.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/GoombaWalk.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/PlayerAnimController.controller" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/PlayerAnimController.controller.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/PlayerIdle.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/PlayerIdle.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/PlayerJump.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/someGoodFolderName/PlayerJump.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/ShaderGraphSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ShaderGraphSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateRoot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateRoot.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="DpaMonitoringSettings">
+    <option name="firstShow" value="false" />
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerContext.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/IHealth.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Immediate Window" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000069" />
-      <entry key="MS500" value="1.0022883980590827" />
-      <entry key="S2" value="1.462684381008216" />
-      <entry key="S5" value="2.409164563580621" />
-      <entry key="S10" value="3.0532618228603834" />
-      <entry key="S30" value="3.642981357249745" />
-      <entry key="S60" value="3.8157279737056475" />
-      <entry key="M2" value="3.906375477793866" />
-      <entry key="M5" value="3.9621913202011783" />
-      <entry key="M10" value="3.9853588878982737" />
-      <entry key="M15" value="4.029490063667449" />
-      <entry key="M30" value="4.404265482209645" />
-      <entry key="H1" value="5.278392698033818" />
-      <entry key="H2" value="6.2625362740806745" />
-      <entry key="H4" value="7.008606656518902" />
-      <entry key="D1" value="7.814593365438203" />
-      <entry key="W1" value="7.972972346550216" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000499059" />
+      <entry key="S2" value="1.0026578953178225" />
+      <entry key="S5" value="1.0932857159134357" />
+      <entry key="S10" value="1.3054271040910352" />
+      <entry key="S30" value="1.6734598084695311" />
+      <entry key="S60" value="1.8270348814464357" />
+      <entry key="M2" value="2.144742636446442" />
+      <entry key="M5" value="6.201978433944103" />
+      <entry key="M10" value="15.00093623250934" />
+      <entry key="M15" value="21.299703352878204" />
+      <entry key="M30" value="31.53257387151668" />
+      <entry key="H1" value="49.14051648796543" />
+      <entry key="H2" value="98.40097593430015" />
+      <entry key="H4" value="178.81533666546483" />
+      <entry key="D1" value="340.79210345454607" />
+      <entry key="W1" value="385.7929143352547" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="8.837431523407684E-33" />
-      <entry key="MS500" value="3.88387471709354E-7" />
-      <entry key="S2" value="0.024964122389035864" />
-      <entry key="S5" value="0.22852121330854655" />
-      <entry key="S10" value="0.47803892447011737" />
-      <entry key="S30" value="0.7819057740126344" />
-      <entry key="S60" value="0.8842543604713715" />
-      <entry key="M2" value="0.9403479996636199" />
-      <entry key="M5" value="0.9756980612270534" />
-      <entry key="M10" value="0.9877742967029733" />
-      <entry key="M15" value="0.9918328327113194" />
-      <entry key="M30" value="0.9959080443049547" />
-      <entry key="H1" value="0.9979519248465601" />
-      <entry key="H2" value="0.9989754375591826" />
-      <entry key="H4" value="0.9994875874963042" />
-      <entry key="D1" value="0.9999145796765487" />
-      <entry key="W1" value="0.9999877966498937" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.2535224676262528E-99" />
+      <entry key="S5" value="4.073009628727539E-40" />
+      <entry key="S10" value="2.842780728500219E-20" />
+      <entry key="S30" value="4.846148266304928E-7" />
+      <entry key="S60" value="0.00100848788809153" />
+      <entry key="M2" value="0.05069748164458475" />
+      <entry key="M5" value="0.6961265613105588" />
+      <entry key="M10" value="1.9293194955231736" />
+      <entry key="M15" value="2.7785308224055303" />
+      <entry key="M30" value="4.111079816993136" />
+      <entry key="H1" value="5.968231641867042" />
+      <entry key="H2" value="10.676877223571237" />
+      <entry key="H4" value="18.845428341012752" />
+      <entry key="D1" value="36.80455367317194" />
+      <entry key="W1" value="42.03694453477414" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9012504626108366" />
-      <entry key="MS500" value="0.9815648097269246" />
-      <entry key="S2" value="1.4004860803713082" />
-      <entry key="S5" value="2.437736346655799" />
-      <entry key="S10" value="3.3443509118464316" />
-      <entry key="S30" value="4.329255974898741" />
-      <entry key="S60" value="4.646691117013746" />
-      <entry key="M2" value="4.818587870007617" />
-      <entry key="M5" value="4.926260878838291" />
-      <entry key="M10" value="4.967240664077376" />
-      <entry key="M15" value="5.017295627346694" />
-      <entry key="M30" value="5.397739330664156" />
-      <entry key="H1" value="6.274636289976423" />
-      <entry key="H2" value="7.260380759009264" />
-      <entry key="H4" value="8.007423801672243" />
-      <entry key="D1" value="8.814377299509811" />
-      <entry key="W1" value="8.972940948750788" />
+      <entry key="MS100" value="1.230837645297434E-5" />
+      <entry key="MS500" value="0.10424138047823196" />
+      <entry key="S2" value="0.5687893823250224" />
+      <entry key="S5" value="0.8483019999927514" />
+      <entry key="S10" value="1.118198021938584" />
+      <entry key="S30" value="1.5713359632963626" />
+      <entry key="S60" value="1.7685050985446773" />
+      <entry key="M2" value="2.1602496813270937" />
+      <entry key="M5" value="6.863147763836095" />
+      <entry key="M10" value="16.89092582538199" />
+      <entry key="M15" value="24.041863071629056" />
+      <entry key="M30" value="35.617683645913274" />
+      <entry key="H1" value="55.09153696683388" />
+      <entry key="H2" value="109.06495678293511" />
+      <entry key="H4" value="197.65078365333326" />
+      <entry key="D1" value="377.59371122824535" />
+      <entry key="W1" value="427.82938458317665" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,6 +117,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Attach to Unity Editor.Attach to Unity Editor.executor": "Debug",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
@@ -160,11 +157,11 @@
       <option name="MIXED_MODE_DEBUG" value="0" />
       <method v="2" />
     </configuration>
-    <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
+    <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false" ignored-value-for-modified-check="1744">
       <option name="allowRunningInParallel" value="false" />
       <option name="coreClr" value="false" />
       <option name="listenPortForConnections" value="false" />
-      <option name="pid" />
+      <option name="pid" value="1744" />
       <option name="projectPathOnTarget" />
       <option name="selectedOptions">
         <list />
@@ -214,6 +211,19 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/Attack.cs</url>
+          <line>31</line>
+          <properties documentPath="C:\code\utb-Unity\EscapingAether\Assets\Scripts\HealthAndCombat\Attack.cs" containingFunctionPresentation="Method 'OnCollisionEnter2D'">
+            <startOffsets>
+              <option value="1083" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1120" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
