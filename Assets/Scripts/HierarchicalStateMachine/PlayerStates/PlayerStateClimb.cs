@@ -9,7 +9,7 @@ namespace PlayerStates
 
         public bool IntersectsLadder()
         {
-            return ctx.bodyCheckCollider.IsTouchingLayers(LayerMask.NameToLayer("Ladder"));
+            return ctx.LadderConnect;
         }
         protected override void OnProcess()
         {

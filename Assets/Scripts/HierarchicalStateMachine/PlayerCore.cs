@@ -8,6 +8,7 @@ public class PlayerCore : MonoBehaviour
     [SerializeField] private Collider2D groundCheckCollider;
     [SerializeField] public Collider2D bodyCheckCollider;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask LadderLayer;
 
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
@@ -18,6 +19,7 @@ public class PlayerCore : MonoBehaviour
     
     [HideInInspector] public bool JumpInput;
     [HideInInspector] public bool Grounded;
+    [HideInInspector] public bool LadderConnect;
     [HideInInspector] public Vector2 Velocity;
     [HideInInspector] public Vector2 MoveInput;
     [HideInInspector] public float Xinput;
@@ -37,6 +39,7 @@ public class PlayerCore : MonoBehaviour
     void Update()
     {
         Grounded = groundCheckCollider.IsTouchingLayers(groundLayer);
+        LadderConnect = bodyCheckCollider.IsTouchingLayers(LadderLayer);
         Velocity = body.linearVelocity;
         Root.Process();
         Root.Transition();

@@ -700,6 +700,9 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 9
+  LadderLayer:
+    serializedVersion: 2
+    m_Bits: 64
   body: {fileID: 6061054089042075689}
   spriteRenderer: {fileID: 7582206555079364537}
   animator: {fileID: 2570222093768629599}
@@ -708,6 +711,7 @@ MonoBehaviour:
   playerHealthScript: {fileID: 1536161441719990390}
   JumpInput: 0
   Grounded: 0
+  LadderConnect: 0
   Velocity: {x: 0, y: 0}
   MoveInput: {x: 0, y: 0}
   Xinput: 0
