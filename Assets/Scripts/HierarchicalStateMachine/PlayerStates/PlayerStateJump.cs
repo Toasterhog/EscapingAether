@@ -8,6 +8,7 @@ namespace PlayerStates
         [SerializeField] private float JumpForce = 5f;
         [Tooltip("Multiplicerare med den globala fysik gravitation inställningen. 0 = ingen gravitation, 1 = samma som default, >1 = mer gravitation.")]
         [SerializeField] private float GravityScale = 1f;
+        public AudioSource jumpSound;
         protected override void OnProcess()
         {
             if ( !ctx.JumpInput)
@@ -26,6 +27,7 @@ namespace PlayerStates
             ctx.Velocity.y = JumpForce;
             ctx.spriteRenderer.color = Color.darkSeaGreen;
             ctx.animator.Play("jump");
+            jumpSound.Play();
         }
         
     }

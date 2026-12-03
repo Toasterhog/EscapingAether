@@ -6,6 +6,7 @@ namespace PlayerStates
     {
         private float enterTime;
         public float cooldownDuration = 1f;
+        public AudioSource HurtSound;
         protected override void OnProcess()
         {
             if (Time.time - enterTime > cooldownDuration)
@@ -21,6 +22,7 @@ namespace PlayerStates
             ctx.Velocity = Vector2.up * 4f;
             ctx.body.gravityScale = 1f;
             enterTime = Time.time;
+            HurtSound.Play();
         }
 
         protected override void OnExit()
