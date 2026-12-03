@@ -19,6 +19,7 @@ namespace PlayerStates
         public float moveTurnAroundAccleration = 50f;
         [Tooltip("Acceleration från godtyckligt till stillastående (när man slutar trycka A eller D. Obs: påverkar bara i X-led")]
         public float moveAirFriction = 10f;
+        public AudioSource LandingSound;
         void Awake()
         {
             jump = GetComponent<Jump>();
@@ -31,6 +32,7 @@ namespace PlayerStates
             if (ctx.Grounded)
             {
                 ChangeState(GroundedState);
+                LandingSound.Play();
             }
             else if (ctx.DashInpt)
             {

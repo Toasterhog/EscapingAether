@@ -6,6 +6,7 @@ namespace PlayerStates
     {
         private float enterTime;
         public float cooldownDuration = 1f;
+        public AudioSource DieSound;
         protected override void OnProcess()
         {
             if (Time.time - enterTime > cooldownDuration && ctx.MoveInput.y > 0)
@@ -23,6 +24,7 @@ namespace PlayerStates
             ctx.Velocity = Vector2.zero;
             ctx.body.gravityScale = 1f;
             enterTime = Time.time;
+            DieSound.Play();
         }
 
         protected override void OnExit()
