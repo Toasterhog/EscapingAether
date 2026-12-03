@@ -22,7 +22,8 @@ namespace PlayerStates
 
             if (ctx.JumpInput)
             {
-                if(Time.time < coyoteTimer) ChangeState(JumpState);
+                if (ctx.StairConnect) ChangeState(ClimbState);
+                else if(Time.time < coyoteTimer) ChangeState(JumpState);
             }
         }
         

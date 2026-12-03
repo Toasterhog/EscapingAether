@@ -10,6 +10,7 @@ public abstract class PlayerState : State
     protected Airborne AirborneState => ctx.Root.airborne;
     protected Fall FallState => ctx.Root.airborne.fall;
     protected Jump JumpState => ctx.Root.airborne.jump;
+    protected Climb ClimbState => ctx.Root.airborne.climb;
     protected UpwardsFall UpwardsFallState => ctx.Root.airborne.upwardsFall;
     
 

@@ -10,26 +10,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CameraFollow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CameraFollow.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/Core.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/Core.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerState.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/Airborne.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/Airborne.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateFall.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateFall.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateGrounded.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateGrounded.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateIdle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateIdle.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateJump.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateJump.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateRoot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateRoot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateUpwardsFall.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateUpwardsFall.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/State.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/State.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/fern.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/fern.png.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerCore.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerCore.cs.meta" beforeDir="false" />
-    </list>
+    <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -42,6 +23,65 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerContext.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000000011593" />
+      <entry key="MS500" value="1.0041004563980362" />
+      <entry key="S2" value="1.2580087253908734" />
+      <entry key="S5" value="1.7030661863942074" />
+      <entry key="S10" value="2.184684604104373" />
+      <entry key="S30" value="3.043619201901657" />
+      <entry key="S60" value="3.4484887914430216" />
+      <entry key="M2" value="3.7241634006364377" />
+      <entry key="M5" value="4.688386410359724" />
+      <entry key="M10" value="8.32018244118538" />
+      <entry key="M15" value="12.879993749225767" />
+      <entry key="M30" value="26.067309687255168" />
+      <entry key="H1" value="43.68065792046969" />
+      <entry key="H2" value="59.72263483104598" />
+      <entry key="H4" value="70.88613447571532" />
+      <entry key="D1" value="82.40751110934764" />
+      <entry key="W1" value="84.62323445060602" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.8671651230799635E-16" />
+      <entry key="MS500" value="7.174481231456789E-4" />
+      <entry key="S2" value="0.20355469982232957" />
+      <entry key="S5" value="0.7759789238242357" />
+      <entry key="S10" value="1.3454347428886904" />
+      <entry key="S30" value="2.19174445333167" />
+      <entry key="S60" value="2.5457941425984756" />
+      <entry key="M2" value="2.7588699793283498" />
+      <entry key="M5" value="3.095093959270991" />
+      <entry key="M10" value="5.0089543842030615" />
+      <entry key="M15" value="7.917540436353435" />
+      <entry key="M30" value="15.852528961863225" />
+      <entry key="H1" value="24.782072868096506" />
+      <entry key="H2" value="31.901068670034846" />
+      <entry key="H4" value="36.494402314949845" />
+      <entry key="D1" value="41.01008889406243" />
+      <entry key="W1" value="41.85668090007062" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.4033208796120722" />
+      <entry key="MS500" value="0.8379366791246097" />
+      <entry key="S2" value="1.2973871951709925" />
+      <entry key="S5" value="2.172736174376414" />
+      <entry key="S10" value="3.162019945698947" />
+      <entry key="S30" value="4.965677415475902" />
+      <entry key="S60" value="5.824763800755177" />
+      <entry key="M2" value="6.386918533564894" />
+      <entry key="M5" value="7.737086781671597" />
+      <entry key="M10" value="13.291069457737184" />
+      <entry key="M15" value="20.75665665447889" />
+      <entry key="M30" value="41.874255320578264" />
+      <entry key="H1" value="68.42231454323657" />
+      <entry key="H2" value="91.59531345558013" />
+      <entry key="H4" value="107.36346709339804" />
+      <entry key="D1" value="123.41425746358797" />
+      <entry key="W1" value="126.47942412875221" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0,
   &quot;fromUser&quot;: false
@@ -64,7 +104,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Level__Design",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -75,9 +115,9 @@
 }]]></component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="C:\Program Files\UnityEditors\6000.3.9f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-projectPath C:\Users\Ruben\Desktop\Documents\GitHub\EscapingAether -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Ruben\Desktop\Documents\GitHub\EscapingAether" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath C:\Users\Anton\Documents\GitHub\EscapingAether -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Anton\Documents\GitHub\EscapingAether" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -85,9 +125,9 @@
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="C:\Program Files\UnityEditors\6000.3.9f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath C:\Users\Ruben\Desktop\Documents\GitHub\EscapingAether -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Ruben\Desktop\Documents\GitHub\EscapingAether" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath C:\Users\Anton\Documents\GitHub\EscapingAether -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Anton\Documents\GitHub\EscapingAether" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -96,12 +136,10 @@
     </configuration>
     <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
       <option name="allowRunningInParallel" value="false" />
+      <option name="coreClr" value="false" />
       <option name="listenPortForConnections" value="false" />
       <option name="pid" />
       <option name="projectPathOnTarget" />
-      <option name="runtimes">
-        <list />
-      </option>
       <option name="selectedOptions">
         <list />
       </option>

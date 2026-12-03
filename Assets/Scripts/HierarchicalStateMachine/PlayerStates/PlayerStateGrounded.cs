@@ -14,7 +14,14 @@ namespace PlayerStates
         {
             if (ctx.JumpInput)
             {
-                ChangeState(JumpState);
+                if (ctx.StairConnect)
+                {
+                    ChangeState(ClimbState);
+                }
+                else
+                {
+                    ChangeState(JumpState);
+                }
             }
             else if (!ctx.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
             {

@@ -7,10 +7,17 @@ namespace PlayerStates
         [SerializeField] private float GravityScale = 1f;
         protected override void OnProcess()
         {
-            if (ctx.Velocity.y < 0f)
+            if (ctx.JumpInput && ctx.StairConnect)
+            {
+                Debug.Log("You are climbing");
+                Parent.ChangeState(ClimbState);
+            }
+            else if (ctx.Velocity.y < 0f)
             {
                 Parent.ChangeState(FallState);
             }
+
+            
         }
 
         protected override void OnEnter()

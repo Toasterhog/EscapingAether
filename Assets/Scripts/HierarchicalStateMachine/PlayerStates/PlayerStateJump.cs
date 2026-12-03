@@ -12,6 +12,11 @@ namespace PlayerStates
             {
                 Parent.ChangeState(((Airborne)Parent).upwardsFall);
             }
+            if (ctx.JumpInput && ctx.StairConnect)
+            {
+                Debug.Log("You are climbing");
+                Parent.ChangeState(ClimbState);
+            }
             if (ctx.Velocity.y < 0f)
             {
                 Debug.Log("jump -> fall  därför velocity y < 0");

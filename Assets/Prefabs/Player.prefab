@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4035125608997224111}
   - component: {fileID: 1597797738508534992}
   - component: {fileID: 2893220393972691507}
+  - component: {fileID: 7635263824983774552}
   m_Layer: 0
   m_Name: PlayerStates
   m_TagString: Untagged
@@ -137,12 +138,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.PlayerStateAirborne
   jump: {fileID: 108323983135905041}
+  climb: {fileID: 7635263824983774552}
   upwardsFall: {fileID: 4035125608997224111}
   fall: {fileID: 1597797738508534992}
   moveSpeed: 7
   moveAcceleration: 40
   moveTurnAroundAccleration: 50
   moveAirFriction: 10
+--- !u!114 &7635263824983774552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952666299097923008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d02bae22627dec43b3105e6f43ed5ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  ClimbSpeed: 5
+  GravityScale: 0
 --- !u!1 &6337329770245820393
 GameObject:
   m_ObjectHideFlags: 0
@@ -282,7 +298,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -592,6 +608,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   Root: {fileID: 985380588520453028}
   groundCheckCollider: {fileID: 8450141087813161317}
+  generalCheckCollider: {fileID: 7464343408620924548}
   body: {fileID: 6061054089042075689}
   spriteRenderer: {fileID: 7582206555079364537}
   animator: {fileID: 2570222093768629599}
@@ -601,3 +618,4 @@ MonoBehaviour:
   MoveInput: {x: 0, y: 0}
   Xinput: 0
   Velocity: {x: 0, y: 0}
+  StairConnect: 0

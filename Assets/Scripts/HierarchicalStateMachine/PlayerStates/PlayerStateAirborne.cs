@@ -7,6 +7,7 @@ namespace PlayerStates
     public class Airborne : PlayerState
     {
         public Jump jump;
+        public Climb climb;
         public UpwardsFall upwardsFall;
         public Fall fall;
 
@@ -17,6 +18,7 @@ namespace PlayerStates
         void Awake()
         {
             jump = GetComponent<Jump>();
+            climb = GetComponent<Climb>();
             upwardsFall = GetComponent<UpwardsFall>();
             fall = GetComponent<Fall>();
         }
@@ -43,7 +45,7 @@ namespace PlayerStates
         public override State GetInitialState() => fall;
         public override State[] GetCildStates()
         {
-            return new State[] {jump, upwardsFall, fall};
+            return new State[] {jump, upwardsFall, fall, climb};
         }
     }
 }

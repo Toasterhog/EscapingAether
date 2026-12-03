@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8735414095157618493}
   - component: {fileID: 773994575012484014}
   - component: {fileID: 4594886658097295192}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stege
   m_TagString: Untagged
   m_Icon: {fileID: 0}
