@@ -342,7 +342,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   spinnyBlades: {fileID: 5108911028443283707}
-  moveSpeed: 3
+  moveSpeed: 5
   moveAcceleration: 2
   moveTurnAroundAccleration: 4
   moveFriction: 4
