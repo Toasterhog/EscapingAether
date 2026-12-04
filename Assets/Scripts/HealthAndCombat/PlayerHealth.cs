@@ -23,14 +23,12 @@ public class PlayerHealth : MonoBehaviour, IHealth
             if (health <= 0)
             {
                 health = 0;
-                //Debug.Log("die event should invoke here");
                 DieEvent.Invoke();
                 DieAction.Invoke();
             }
             else
             {
                 Immune = true;
-                //Debug.Log("hurt event should invoke here");
                 HurtEvent.Invoke();
                 HurtAction.Invoke();
             }

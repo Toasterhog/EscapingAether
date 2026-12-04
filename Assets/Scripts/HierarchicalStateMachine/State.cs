@@ -23,7 +23,7 @@ public abstract class State : MonoBehaviour
 
     public void Enter()
     {
-        //Debug.LogWarning("              >>Enter " + this.GetType().Name);
+        Debug.LogWarning("              >>Enter " + this.GetType().Name);
         if(Parent != null) Parent.ActiveChildState = this;
         OnEnter();
         //ActiveChildState ??= GetInitialState();
@@ -70,8 +70,6 @@ public abstract class State : MonoBehaviour
 
     private void ChangeStateVertical(State to)
     {
-        //Debug.Log("Vertical to: "+to.GetType().Name);
-        
         State root = this;
         while (root.Parent != null) root = root.Parent;
         State from = root;
