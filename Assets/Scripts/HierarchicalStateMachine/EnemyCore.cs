@@ -1,11 +1,11 @@
 using EnemyStates;
 using UnityEngine;
 
-namespace EnemyStates
+
+
+    public class EnemyCore<RootType> : MonoBehaviour where RootType : State
 {
-    public class EnemyCore : MonoBehaviour
-{
-    public EnemyState Root;
+    public RootType Root;
     
     public Rigidbody2D body;
     public SpriteRenderer spriteRenderer;
@@ -55,5 +55,5 @@ namespace EnemyStates
     }
     
 }
-}
+
 

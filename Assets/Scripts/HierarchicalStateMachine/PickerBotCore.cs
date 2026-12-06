@@ -1,15 +1,16 @@
 using EnemyStates;
 using UnityEngine;
 
-namespace EnemyStates
+namespace PickerbotStates
 {
-    public class PickerBotCore : EnemyCore
+    public class PickerBotCore : EnemyCore<PickerbotStateRoot>
 {
     [SerializeField] private Collider2D groundCheckCollider;
     [SerializeField] private LayerMask groundLayer;
     
     [HideInInspector] public bool Grounded;
     [HideInInspector] public bool LookingRight;
+    [HideInInspector] public float FaceDirection {get => spriteRenderer.flipX ? -1 : 1; set => spriteRenderer.flipX = value < 0;}
     
     
     public override void Start()

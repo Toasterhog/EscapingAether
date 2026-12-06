@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace EnemyStates
 {
-    public class GoombaStateWalk : EnemyState
+    public class GoombaStateWalk : State
     {
         public Collider2D wallDetectCollider;
         public LayerMask wallDetectLayer;
@@ -73,6 +73,9 @@ namespace EnemyStates
             BladeSpinnAudioSource = GetComponent<AudioSource>();
             initialVolume = BladeSpinnAudioSource.volume;
         }
+        
+        private EnemyCore<GoombaStateWalk> ctx;
+        public override void SetContext(MonoBehaviour context) => ctx ??= (EnemyCore<GoombaStateWalk>)context;
     }
 }
 
