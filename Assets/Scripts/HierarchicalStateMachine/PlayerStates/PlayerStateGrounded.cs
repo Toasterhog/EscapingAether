@@ -10,24 +10,21 @@ namespace PlayerStates
         
         protected override void OnProcess()
         {
-            if (ctx.JumpInput)
+            if (ctx.JumpInputThisFrame)
             {
-                if (ClimbState.IntersectsLadder())
-                {
-                    ChangeState(ClimbState);
-                }
-                else
-                {
-                    ChangeState(JumpState);
-                }
+                ChangeState(JumpState);
             }
-            else if (ctx.DashInpt)
+            else if (ctx.DashInpt && DashState.AllowedToEnter())
             {
                 ChangeState(DashState);
             }
             else if (ctx.AttackInput)
             {
                 ChangeState(AttackState);
+            }
+            else if (ctx.MoveInput.y > 0 && ClimbState.IntersectsLadder())
+            {
+                ChangeState(ClimbState);
             }
             else if (!ctx.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
             {
@@ -39,6 +36,7 @@ namespace PlayerStates
         protected override void OnEnter()
         {
             ctx.spriteRenderer.color = Color.gray;
+            DashState.ResetCooldown();
         }
 
         public override State GetInitialState() => ctx.Velocity.x == 0 ? idle : walk;

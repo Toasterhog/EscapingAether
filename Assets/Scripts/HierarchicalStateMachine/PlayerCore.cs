@@ -18,6 +18,8 @@ public class PlayerCore : MonoBehaviour
     public PlayerHealth playerHealthScript;
     
     [HideInInspector] public bool JumpInput;
+    [HideInInspector] public bool JumpInputThisFrame;
+    [HideInInspector] public float JumpInputPerformedTime;
     [HideInInspector] public bool Grounded;
     [HideInInspector] public bool LadderConnect;
     [HideInInspector] public Vector2 Velocity;
@@ -25,6 +27,7 @@ public class PlayerCore : MonoBehaviour
     [HideInInspector] public float Xinput;
     [HideInInspector] public bool DashInpt;
     [HideInInspector] public bool AttackInput;
+    [HideInInspector] public int FaceDirection => spriteRenderer.flipX ? -1 : 1;
     
     void Start()
     {
@@ -44,6 +47,7 @@ public class PlayerCore : MonoBehaviour
         Root.Process();
         Root.Transition();
         body.linearVelocity = Velocity;
+        JumpInputThisFrame = false;
     }
    
 
@@ -52,7 +56,12 @@ public class PlayerCore : MonoBehaviour
          switch (inputContext.action.name)
          {
              case "Jump":
-                 if(inputContext.performed) JumpInput = true;
+                 if(inputContext.performed) 
+                 {
+                     JumpInput = true;
+                     JumpInputThisFrame = true;
+                     JumpInputPerformedTime = Time.time;
+                 }
                  if(inputContext.canceled) JumpInput = false;
                  break;
              case "Move":

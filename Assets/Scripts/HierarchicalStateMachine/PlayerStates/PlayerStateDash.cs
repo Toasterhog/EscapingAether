@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace PlayerStates
 {
@@ -12,6 +13,9 @@ namespace PlayerStates
         public float Speed = 15f;
         [Tooltip("Om hastigheten ska nollställas när dashen slutar")]
         public bool StopOnExit = false;
+        [Tooltip("tid mellan man slutat dasha till man kan igen")]
+        public float cooldown = 1;
+
         
         private float enterTime;
         private Vector3 enterPosition;
@@ -28,12 +32,12 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
+            if(!AllowedToEnter()) Debug.LogWarning("enter dash before cooldown");
             ctx.spriteRenderer.color = Color.orange;
             enterTime = Time.time;
             enterPosition = ctx.transform.position;
-            direction = ctx.spriteRenderer.flipX ? -1 : 1;
+            direction =  ctx.spriteRenderer.flipX ? -1 : 1;
             ctx.animator.Play("dash");
-            
         }
 
         protected override void OnExit()
@@ -41,6 +45,15 @@ namespace PlayerStates
             if(StopOnExit) ctx.Velocity = Vector2.zero;
         }
 
+        public bool AllowedToEnter()
+        {
+            return enterTime + Duration + cooldown <= Time.time;
+        }
+
+        public void ResetCooldown()
+        {
+            enterTime = 0f;
+        }
     }
 }
 

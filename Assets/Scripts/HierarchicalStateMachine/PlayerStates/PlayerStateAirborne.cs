@@ -19,6 +19,8 @@ namespace PlayerStates
         public float moveTurnAroundAccleration = 50f;
         [Tooltip("Acceleration från godtyckligt till stillastående (när man slutar trycka A eller D. Obs: påverkar bara i X-led")]
         public float moveAirFriction = 10f;
+        [Tooltip("Liknande coyote. Låter en trycka jump innan man landat.")]
+        public float AcceptEarlyJumpinputTime = 0.1f;
         public AudioSource LandingSound;
         void Awake()
         {
@@ -31,10 +33,14 @@ namespace PlayerStates
         {
             if (ctx.Grounded)
             {
-                ChangeState(GroundedState);
+                //TODO: BUGBUGBUGBUG
+                Debug.LogError("jumppp "+(Time.time - ctx.JumpInputPerformedTime < AcceptEarlyJumpinputTime));
+                Debug.Log("perftime"+ctx.JumpInputPerformedTime);
+                if(Time.time - ctx.JumpInputPerformedTime < AcceptEarlyJumpinputTime ) ChangeState(JumpState); 
+                else ChangeState(GroundedState);
                 LandingSound.Play();
             }
-            else if (ctx.DashInpt)
+            else if (ctx.DashInpt && DashState.AllowedToEnter())
             {
                 ChangeState(DashState);
             }
@@ -42,7 +48,7 @@ namespace PlayerStates
             {
                 ChangeState(AttackState);
             }
-            else if ( ctx.JumpInput && ClimbState.IntersectsLadder())
+            else if ( ctx.MoveInput.y > 0 &&  ClimbState.IntersectsLadder())
             {
                 ChangeState(ClimbState);
             }

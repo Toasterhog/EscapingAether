@@ -13,26 +13,31 @@ namespace PlayerStates
         }
         protected override void OnProcess()
         {
+            ctx.Velocity.y = ctx.MoveInput.y * ClimbSpeed;
             if (!IntersectsLadder())
             {
-                Parent.ChangeState(((Airborne)Parent).jump);
+                if (ctx.MoveInput.y > 0)
+                {
+                    ChangeState(JumpState);
+                }
+                else
+                {
+                    ChangeState(FallState);
+                }
             }
-            else if (!ctx.JumpInput)
+            else if (ctx.JumpInput)
             {
-                Parent.ChangeState(((Airborne)Parent).upwardsFall);
+                ChangeState(JumpState);
             }
         }
 
         protected override void OnEnter()
         {
-            Debug.Log("enter ladder");
             ctx.body.gravityScale = GravityScale;
             ctx.Velocity.y = ClimbSpeed;
             ctx.spriteRenderer.color = Color.pink;
-            
         }
 
-        public override State[] GetCildStates() => new State[] {};
     }
 
 }

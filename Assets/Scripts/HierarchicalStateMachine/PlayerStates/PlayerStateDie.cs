@@ -18,7 +18,6 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
-            Debug.Log("DIE STATE ENTER");
             ctx.spriteRenderer.color = Color.black;
             ctx.animator.Play("idle");
             ctx.Velocity = Vector2.zero;
