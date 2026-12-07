@@ -23,7 +23,7 @@ public abstract class State : MonoBehaviour
 
     public void Enter()
     {
-        Debug.LogWarning("              >>Enter " + this.GetType().Name);
+        //Debug.LogWarning("              >>Enter " + this.GetType().Name);
         if(Parent != null) Parent.ActiveChildState = this;
         OnEnter();
         //ActiveChildState ??= GetInitialState();
