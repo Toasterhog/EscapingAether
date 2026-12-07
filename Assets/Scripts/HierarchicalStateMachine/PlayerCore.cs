@@ -37,6 +37,8 @@ public class PlayerCore : MonoBehaviour
         Debug.Log("playerHealthScript" + playerHealthScript);
         playerHealthScript.DieAction += () => { Root.ChangeState(Root.die); };
         playerHealthScript.HurtAction += () => { Root.ChangeState(Root.hurt); };
+        //playerHealthScript.HurtAction += () => { spriteRenderer.color = Color.red; };
+        
     }
     
     void Update()

@@ -8,6 +8,7 @@ public class EnemyAttack : MonoBehaviour
     private PlayerHealth playerheathscript;
     [SerializeField] private string TagToAtack;
     private TagHandle tagHandle;
+    public bool DoesContactDamage = true;
 
     public void Attack()
     {
@@ -21,9 +22,16 @@ public class EnemyAttack : MonoBehaviour
             }
         }
     }
+
+    public void SetHitPosX(float dir)
+    {
+        float x = Mathf.Abs(HitPos.localPosition.x) * Mathf.Sign(dir);
+        HitPos.localPosition = new Vector3(x,HitPos.localPosition.y,HitPos.localPosition.z);
+    }
     
     void OnCollisionEnter2D(Collision2D collision)
     {
+        if (!DoesContactDamage) return;
         if (collision.gameObject.CompareTag(TagToAtack))
         {
             playerheathscript = collision.gameObject.GetComponent<PlayerHealth>();
