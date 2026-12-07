@@ -28,7 +28,7 @@ namespace PlayerStates
             ctx.spriteRenderer.color = Color.darkSeaGreen;
             ctx.animator.Play("jump");
             jumpSound.Play();
-            ctx.JumpInputPerformedTime = 0; //bör ej göra stor skillnad med förhindrar flera hopp om de är väldigt kort //BUGGIGT fast i airborne tror jag
+            //ctx.JumpInputPerformedTime = 0; //bör ej göra stor skillnad med förhindrar flera hopp om de är väldigt kort //BUGGIGT fast i airborne tror jag
         }
         
     }
