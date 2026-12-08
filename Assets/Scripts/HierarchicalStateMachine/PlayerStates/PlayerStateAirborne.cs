@@ -33,9 +33,6 @@ namespace PlayerStates
         {
             if (ctx.Grounded)
             {
-                //TODO: BUGBUGBUGBUG
-                Debug.LogError("jumppp "+(Time.time - ctx.JumpInputPerformedTime < AcceptEarlyJumpinputTime));
-                Debug.Log("perftime"+ctx.JumpInputPerformedTime);
                 if(Time.time - ctx.JumpInputPerformedTime < AcceptEarlyJumpinputTime ) ChangeState(JumpState); 
                 else ChangeState(GroundedState);
                 LandingSound.Play();
