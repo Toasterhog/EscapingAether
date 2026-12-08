@@ -36,7 +36,6 @@ namespace PlayerStates
         protected override void OnEnter()
         {
             ctx.spriteRenderer.color = Color.gray;
-            DashState.ResetCooldown();
         }
 
         public override State GetInitialState() => ctx.Velocity.x == 0 ? idle : walk;

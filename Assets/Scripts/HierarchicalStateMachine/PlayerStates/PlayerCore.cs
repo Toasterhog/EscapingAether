@@ -50,6 +50,7 @@ public class PlayerCore : MonoBehaviour
         Root.Transition();
         body.linearVelocity = Velocity;
         JumpInputThisFrame = false;
+        DashInpt = false;
     }
    
 
@@ -72,7 +73,7 @@ public class PlayerCore : MonoBehaviour
                  break;
              case "Dash":
                  if(inputContext.performed) DashInpt = true;
-                 if(inputContext.canceled) DashInpt = false;
+                 //if(inputContext.canceled) DashInpt = false;
                  break;
              case "Attack":
                  if(inputContext.performed) AttackInput = true;
