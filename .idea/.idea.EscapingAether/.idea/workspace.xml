@@ -11,22 +11,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/SimpleTimer.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/SimpleTimer.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/SecondFloor.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/SecondFloor.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/PlayerAttack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/PlayerAttack.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot1.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot1.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot2.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot2.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot3.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot3.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot4.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot4.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot5.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot5.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot6.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot6.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot7.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Temporary/Pickerbot/pickerbot7.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/PlaygroundScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/PlaygroundScene.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/PlayerHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/PlayerHealth.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAirborne.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAirborne.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAttack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAttack.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateClimb.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateClimb.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDash.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDash.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDie.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDie.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateFall.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateFall.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateGrounded.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateGrounded.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateJump.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateJump.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/EnemyCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/EnemyStates/EnemyCore.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/EnemyCore.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/EnemyStates/EnemyCore.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/GoombaCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/GoombaStates/GoombaCore.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/GoombaCore.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/GoombaStates/GoombaCore.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PickerBotCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/Pickerbot/PickerBotCore.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PickerBotCore.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/Pickerbot/PickerBotCore.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerCore.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerCore.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerCore.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/State.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/State.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,66 +46,67 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/HealthAndCombat/IHealth.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Immediate Window" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/Pickerbot/PickerbotStateWander.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/SimpleTimer.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.2763202646326135E-273" />
-      <entry key="S2" value="8.086629716682509E-69" />
-      <entry key="S5" value="5.7993132340849685E-28" />
-      <entry key="S10" value="2.4917307291620453E-14" />
-      <entry key="S30" value="4.384926584941687E-5" />
-      <entry key="S60" value="0.010857000817762238" />
-      <entry key="M2" value="0.192846297597312" />
-      <entry key="M5" value="2.3692261961625936" />
-      <entry key="M10" value="9.585034712072217" />
-      <entry key="M15" value="17.25088036160224" />
-      <entry key="M30" value="34.26431206742837" />
-      <entry key="H1" value="59.686217056325674" />
-      <entry key="H2" value="122.79728671149559" />
-      <entry key="H4" value="256.52759452928666" />
-      <entry key="D1" value="678.7096258263958" />
-      <entry key="W1" value="836.2767760052076" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000123226" />
+      <entry key="S2" value="1.0025949975351067" />
+      <entry key="S5" value="1.1366277106476046" />
+      <entry key="S10" value="1.5226183325068177" />
+      <entry key="S30" value="2.4753285616895826" />
+      <entry key="S60" value="3.313823857771579" />
+      <entry key="M2" value="4.750090751630648" />
+      <entry key="M5" value="9.046973221793102" />
+      <entry key="M10" value="16.700007346337088" />
+      <entry key="M15" value="28.83943861263518" />
+      <entry key="M30" value="84.76865929231886" />
+      <entry key="H1" value="219.43542116444826" />
+      <entry key="H2" value="436.37960192020716" />
+      <entry key="H4" value="711.2972629707574" />
+      <entry key="D1" value="1415.7830007521084" />
+      <entry key="W1" value="1684.6190731431675" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.000000000003753" />
-      <entry key="S60" value="1.000002831650625" />
-      <entry key="M2" value="1.0029686962715427" />
-      <entry key="M5" value="1.2485634656197722" />
-      <entry key="M10" value="2.5758142164837734" />
-      <entry key="M15" value="4.302872550742017" />
-      <entry key="M30" value="8.531132392188331" />
-      <entry key="H1" value="13.934812820290624" />
-      <entry key="H2" value="24.059381529512567" />
-      <entry key="H4" value="42.614955991919004" />
-      <entry key="D1" value="95.89539668493934" />
-      <entry key="W1" value="115.23951791830063" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="5.4014298527417365E-183" />
+      <entry key="S5" value="1.2388065591044566E-73" />
+      <entry key="S10" value="3.5196683921989818E-37" />
+      <entry key="S30" value="7.060475091080048E-13" />
+      <entry key="S60" value="8.404089358574799E-7" />
+      <entry key="M2" value="9.373555364458031E-4" />
+      <entry key="M5" value="0.10408956154011177" />
+      <entry key="M10" value="0.9726922195178372" />
+      <entry key="M15" value="2.4790746975027975" />
+      <entry key="M30" value="8.029195619801378" />
+      <entry key="H1" value="19.181793150007397" />
+      <entry key="H2" value="37.52995128803108" />
+      <entry key="H4" value="64.48766569165869" />
+      <entry key="D1" value="143.4374107708182" />
+      <entry key="W1" value="174.74883796234465" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.999033295302264E-123" />
-      <entry key="MS500" value="3.706872187803503E-25" />
-      <entry key="S2" value="7.802825650566355E-7" />
-      <entry key="S5" value="0.0036049625812200393" />
-      <entry key="S10" value="0.06004134060147439" />
-      <entry key="S30" value="0.3916170885623953" />
-      <entry key="S60" value="0.636239860086286" />
-      <entry key="M2" value="0.9836680836013034" />
-      <entry key="M5" value="3.513424082646402" />
-      <entry key="M10" value="12.087625254647547" />
-      <entry key="M15" value="21.491490769810262" />
-      <entry key="M30" value="42.75033658175126" />
-      <entry key="H1" value="73.5904649956676" />
-      <entry key="H2" value="146.83372503948772" />
-      <entry key="H4" value="299.1233830033589" />
-      <entry key="D1" value="774.5979304139705" />
-      <entry key="W1" value="951.5150759600566" />
+      <entry key="MS100" value="9.199583646322325E-6" />
+      <entry key="MS500" value="0.09834530567338498" />
+      <entry key="S2" value="0.5616898056059381" />
+      <entry key="S5" value="0.9025704275098708" />
+      <entry key="S10" value="1.3539267351341815" />
+      <entry key="S30" value="2.3720349456516887" />
+      <entry key="S60" value="3.238191483733286" />
+      <entry key="M2" value="4.698957890700168" />
+      <entry key="M5" value="9.119121514051008" />
+      <entry key="M10" value="17.645989976933887" />
+      <entry key="M15" value="31.290563727909387" />
+      <entry key="M30" value="92.76164792930085" />
+      <entry key="H1" value="238.57151625423015" />
+      <entry key="H2" value="473.8637388059845" />
+      <entry key="H4" value="775.7470249655196" />
+      <entry key="D1" value="1559.2076246259355" />
+      <entry key="W1" value="1859.3657333190163" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

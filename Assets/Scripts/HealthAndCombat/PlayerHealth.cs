@@ -1,4 +1,5 @@
 using System;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -6,13 +7,15 @@ public class PlayerHealth : MonoBehaviour, IHealth
 {
     public int MaxHealth = 3;
     private int health;
-
+    public float ImmuneDuration = 0.75f;
+    
     public UnityEvent DieEvent = new();
     public UnityEvent HurtEvent = new();
     public event Action HurtAction;
     public event Action DieAction;
 
     public bool Immune { get; set; }
+    public SimpleTimer timer;
 
     public void TakeDamage(int damage)
     {
@@ -31,6 +34,7 @@ public class PlayerHealth : MonoBehaviour, IHealth
                 Immune = true;
                 HurtEvent.Invoke();
                 HurtAction.Invoke();
+                timer.StartTimer(ImmuneDuration);
             }
         }
     }
@@ -46,5 +50,7 @@ public class PlayerHealth : MonoBehaviour, IHealth
     {
         health = MaxHealth;
         HurtEvent = new UnityEvent();
+        timer = gameObject.AddComponent<SimpleTimer>();
+        timer.TimeOutAction += () => Immune = false;
     }
 }
