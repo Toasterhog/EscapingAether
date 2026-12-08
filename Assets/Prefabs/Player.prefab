@@ -247,7 +247,7 @@ MonoBehaviour:
   moveAcceleration: 90
   moveTurnAroundAccleration: 200
   moveAirFriction: 40
-  AcceptEarlyJumpinputTime: 0.1
+  AcceptEarlyJumpinputTime: 0.15
   LandingSound: {fileID: 2982146035031373983}
 --- !u!114 &1936693584917305472
 MonoBehaviour:
@@ -1337,9 +1337,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   MaxHealth: 3
+  ImmuneDuration: 0.75
   DieEvent:
     m_PersistentCalls:
       m_Calls: []
   HurtEvent:
     m_PersistentCalls:
       m_Calls: []
+  timer: {fileID: 0}
