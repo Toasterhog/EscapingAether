@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 666835070468266416}
   - component: {fileID: 9160238537468516003}
   - component: {fileID: 3634673744332078692}
-  - component: {fileID: 6909767857731140240}
   - component: {fileID: 7320839721368515385}
   - component: {fileID: 1535610005762162793}
+  - component: {fileID: 129572787757564063}
   m_Layer: 0
   m_Name: Goomba
   m_TagString: Enemy
@@ -222,25 +222,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6909767857731140240
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975899452244511224}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e167b0b7da2420ca6c23f9b837fc6bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyStates.EnemyCore
-  Root: {fileID: 81069112225397081}
-  body: {fileID: 4583956062754558435}
-  spriteRenderer: {fileID: 1918568809143408911}
-  animator: {fileID: 3634673744332078692}
-  attackScript: {fileID: 7320839721368515385}
-  healthScript: {fileID: 1535610005762162793}
-  Velocity: {x: 0, y: 0}
 --- !u!114 &7320839721368515385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259,6 +240,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   TagToAtack: Player
+  DoesContactDamage: 1
 --- !u!114 &1535610005762162793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291,6 +273,25 @@ MonoBehaviour:
   HurtEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &129572787757564063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1975899452244511224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe0b890d4533479693fc7a1dcdd9e08d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStates.GoombaCore
+  Root: {fileID: 81069112225397081}
+  body: {fileID: 4583956062754558435}
+  spriteRenderer: {fileID: 1918568809143408911}
+  animator: {fileID: 0}
+  attackScript: {fileID: 7320839721368515385}
+  healthScript: {fileID: 1535610005762162793}
+  Velocity: {x: 0, y: 0}
 --- !u!1 &2990749274841013292
 GameObject:
   m_ObjectHideFlags: 0
@@ -517,7 +518,7 @@ Transform:
   m_GameObject: {fileID: 5108911028443283707}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.042, y: 0.96, z: 0}
+  m_LocalPosition: {x: -0.042, y: 0.839, z: 0}
   m_LocalScale: {x: 0.96, y: 0.96, z: 0.96}
   m_ConstrainProportionsScale: 1
   m_Children: []

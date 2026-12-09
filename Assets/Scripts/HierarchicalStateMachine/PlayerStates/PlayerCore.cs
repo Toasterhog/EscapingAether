@@ -16,6 +16,7 @@ public class PlayerCore : MonoBehaviour
     public AudioSource audioSource;
     public PlayerAttack attackScript;
     public PlayerHealth playerHealthScript;
+    public CogInventory cogInventory;
     
     [HideInInspector] public bool JumpInput;
     [HideInInspector] public bool JumpInputThisFrame;
@@ -51,6 +52,7 @@ public class PlayerCore : MonoBehaviour
         body.linearVelocity = Velocity;
         JumpInputThisFrame = false;
         DashInpt = false;
+        AttackInput = false;
     }
    
 
@@ -77,7 +79,7 @@ public class PlayerCore : MonoBehaviour
                  break;
              case "Attack":
                  if(inputContext.performed) AttackInput = true;
-                 if(inputContext.canceled) AttackInput = false;
+                 //if(inputContext.canceled) AttackInput = false;
                  break;
 
          }
