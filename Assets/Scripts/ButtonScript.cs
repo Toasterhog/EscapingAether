@@ -10,7 +10,7 @@ public class ButtonScript : MonoBehaviour
         }
         IEnumerator Delay(string sceneName)
         { 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
         SceneManager.LoadScene(sceneName);
         }
     public void Quit()
@@ -19,7 +19,7 @@ public class ButtonScript : MonoBehaviour
         }
     IEnumerator Delay()
         {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
         Application.Quit();
         }
     }
