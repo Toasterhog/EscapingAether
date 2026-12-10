@@ -78,7 +78,7 @@ public abstract class State : MonoBehaviour
         
         if (from == to || from == null || to == null)
         {
-            if (from == to && from.Parent == null) return; //använder bara ett state vilket är fine (goomba)
+            if (from == to && to.Parent == null) return; //använder bara ett state vilket är fine (goomba)
             Debug.LogWarning("Strange state transision detected from: " + from + " to: " + to);
             return;
         }

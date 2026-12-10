@@ -19,7 +19,7 @@ public class PlayerHealth : MonoBehaviour, IHealth
 
     public void TakeDamage(int damage)
     {
-        if (!Immune)
+        if (!Immune && health > 0)
         {
             if(damage <= 0) Debug.LogWarning("taking negative or zero damage?!");
             health -= damage;
@@ -38,13 +38,18 @@ public class PlayerHealth : MonoBehaviour, IHealth
             }
         }
     }
-    public void Heal(int heal)
+    public void Heal(int heal = 1)
     {
         if (heal > 0)
         {
             health = Mathf.Min(MaxHealth, health + heal);
         }
         else Debug.LogWarning("healing negative or zero amount?!");
+    }
+
+    public bool CanHeal(int amount = 1)
+    {
+        return health + amount <= MaxHealth;
     }
     void Start()
     {

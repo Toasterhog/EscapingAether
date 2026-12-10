@@ -18,16 +18,19 @@ public class PlayerCore : MonoBehaviour
     public PlayerHealth playerHealthScript;
     public CogInventory cogInventory;
     
-    [HideInInspector] public bool JumpInput;
-    [HideInInspector] public bool JumpInputThisFrame;
-    [HideInInspector] public float JumpInputPerformedTime;
     [HideInInspector] public bool Grounded;
     [HideInInspector] public bool LadderConnect;
     [HideInInspector] public Vector2 Velocity;
+    
+    [HideInInspector] public bool JumpInput;
+    [HideInInspector] public bool JumpInputThisFrame;
+    [HideInInspector] public float JumpInputPerformedTime;
     [HideInInspector] public Vector2 MoveInput;
     [HideInInspector] public float Xinput;
     [HideInInspector] public bool DashInpt;
     [HideInInspector] public bool AttackInput;
+    [HideInInspector] public bool RespawnInput;
+    [HideInInspector] public bool HealInput;
     [HideInInspector] public int FaceDirection => spriteRenderer.flipX ? -1 : 1;
     
     void Start()
@@ -53,6 +56,7 @@ public class PlayerCore : MonoBehaviour
         JumpInputThisFrame = false;
         DashInpt = false;
         AttackInput = false;
+        RespawnInput = false;
     }
    
 
@@ -75,11 +79,16 @@ public class PlayerCore : MonoBehaviour
                  break;
              case "Dash":
                  if(inputContext.performed) DashInpt = true;
-                 //if(inputContext.canceled) DashInpt = false;
                  break;
              case "Attack":
                  if(inputContext.performed) AttackInput = true;
-                 //if(inputContext.canceled) AttackInput = false;
+                 break;
+             case "Respawn":
+                 if(inputContext.performed) RespawnInput = true;
+                 break;
+             case "Heal":
+                 if(inputContext.performed) HealInput = true;
+                 if(inputContext.canceled) HealInput = false;
                  break;
 
          }

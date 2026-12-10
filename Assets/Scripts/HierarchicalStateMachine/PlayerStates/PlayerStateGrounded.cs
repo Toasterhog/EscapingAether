@@ -7,6 +7,7 @@ namespace PlayerStates
     {
         public Idle idle;
         public Walk walk;
+        public Heal heal;
         
         protected override void OnProcess()
         {
@@ -29,6 +30,10 @@ namespace PlayerStates
             {
                 ChangeState(ClimbState);
             }
+            else if (ctx.HealInput && ctx.playerHealthScript.CanHeal() && ctx.cogInventory.NumCogs > 0)
+            {
+                ChangeState(HealState);
+            }
             else if (!ctx.Grounded) //måste vara i denna ordning och med else if, jättekonstig bugg annars
             {
                 FallState.EnableCoyote();
@@ -44,7 +49,7 @@ namespace PlayerStates
         public override State GetInitialState() => ctx.Velocity.x == 0 ? idle : walk;
         public override State[] GetCildStates()
         {
-            return new State[] {idle, walk};
+            return new State[] {idle, walk, heal};
         }
     }
 }

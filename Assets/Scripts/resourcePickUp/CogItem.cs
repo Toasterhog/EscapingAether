@@ -2,15 +2,16 @@ using UnityEngine;
 
 public class CogItem : MonoBehaviour
 {
-    public Rigidbody2D Body;
+    private Rigidbody2D body;
     public string CanPickUpTag = "Player";
-    public float PickUpForce = 5f;
+    [SerializeField] private float PickUpForce = 5f;
     private Transform PlayerTrans;
     private float colliderRadius = 0.5f;
 
     void Start()
     {
         enabled = false;
+        body = GetComponent<Rigidbody2D>();
     }
     void Update()
     {
@@ -27,7 +28,7 @@ public class CogItem : MonoBehaviour
         else
         {
             force.Normalize();
-            Body.AddForce(force * PickUpForce);
+            body.AddForce(force * PickUpForce);
         }
     }
     

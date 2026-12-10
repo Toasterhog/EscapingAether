@@ -10,6 +10,7 @@ namespace PlayerStates
         protected PlayerStateGrounded GroundedState => ctx.Root.grounded;
         protected Idle IdleState => ctx.Root.grounded.idle;
         protected Walk WalkState => ctx.Root.grounded.walk;
+        protected Heal HealState => ctx.Root.grounded.heal;
         //airborne
         protected Airborne AirborneState => ctx.Root.airborne;
         protected Fall FallState => ctx.Root.airborne.fall;

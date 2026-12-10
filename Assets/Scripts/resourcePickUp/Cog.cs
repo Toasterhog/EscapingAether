@@ -3,7 +3,7 @@ using UnityEngine;
 public class Cog : MonoBehaviour
 {
     private Rigidbody2D body;
-    public GameObject CogItemPrefab;
+    [SerializeField] private GameObject CogItemPrefab;
     public string GetsHurtTag = "Enemy";
     [Tooltip("Om hastigheten är lägre än detta kommer saker som nuddar kugghjulet inte ta skada.")]
     [SerializeField] private float NoDamageSpeed = 2.5f;

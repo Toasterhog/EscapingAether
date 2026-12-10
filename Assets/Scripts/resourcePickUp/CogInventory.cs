@@ -5,9 +5,9 @@ public class CogInventory : MonoBehaviour
     private int numCogs;
     public Vector2 ThrowVelocity = new Vector2(7, 2);
     [SerializeField] private int maxNumCogPickedUp;
-    public GameObject cogPrefab;
-    public AudioSource PickUpSound;
-    public AudioSource ThrowSound;
+    [SerializeField] private GameObject cogPrefab;
+    [SerializeField] private AudioSource PickUpSound;
+    [SerializeField] private AudioSource ThrowSound;
     public int NumCogs => numCogs;
     
     public void AddCogg()
@@ -21,14 +21,9 @@ public class CogInventory : MonoBehaviour
         return numCogs < maxNumCogPickedUp;
     }
 
-    public bool HealUsingCog()
+    public void RemoveCog()
     {
-        if (numCogs > 0)
-        {
-            numCogs -= 1;
-            return true;
-        }
-        return false;
+        numCogs = Mathf.Max(numCogs - 1, 0);
     }
 
     public bool ThrowCog(bool left)

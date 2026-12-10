@@ -7,11 +7,12 @@ namespace PlayerStates
         private float enterTime;
         public float cooldownDuration = 1f;
         public AudioSource DieSound;
+        public Vector2 RespawnPosition = new Vector2(0, 4f);
         protected override void OnProcess()
         {
-            if (Time.time - enterTime > cooldownDuration && ctx.MoveInput.y > 0)
+            if (ctx.RespawnInput && Time.time - enterTime > cooldownDuration)
             {
-                ctx.body.position = new Vector2(0, 4f);
+                ctx.body.position = RespawnPosition;
                 ChangeState(ctx.Root);
             }
         }
@@ -21,7 +22,7 @@ namespace PlayerStates
             ctx.spriteRenderer.color = Color.black;
             ctx.animator.Play("idle");
             ctx.Velocity = Vector2.zero;
-            ctx.body.gravityScale = 1f;
+            ctx.body.gravityScale = 0f;
             enterTime = Time.time;
             DieSound.Play();
         }
