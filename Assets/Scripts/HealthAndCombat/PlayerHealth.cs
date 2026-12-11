@@ -11,6 +11,8 @@ public class PlayerHealth : MonoBehaviour, IHealth
     
     public UnityEvent DieEvent = new();
     public UnityEvent HurtEvent = new();
+    public UnityEvent HealEvent = new();
+    public UnityEvent<int> HealthAmountEvent = new();
     public event Action HurtAction;
     public event Action DieAction;
 
@@ -34,6 +36,7 @@ public class PlayerHealth : MonoBehaviour, IHealth
                 Immune = true;
                 HurtEvent.Invoke();
                 HurtAction.Invoke();
+                HealthAmountEvent?.Invoke(health);
                 timer.StartTimer(ImmuneDuration);
             }
         }
@@ -43,6 +46,8 @@ public class PlayerHealth : MonoBehaviour, IHealth
         if (heal > 0)
         {
             health = Mathf.Min(MaxHealth, health + heal);
+            HealEvent?.Invoke();
+            HealthAmountEvent?.Invoke(health);
         }
         else Debug.LogWarning("healing negative or zero amount?!");
     }
