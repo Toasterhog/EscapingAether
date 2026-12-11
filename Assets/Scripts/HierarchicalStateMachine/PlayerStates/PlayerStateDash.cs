@@ -6,25 +6,20 @@ namespace PlayerStates
     public class Dash : PlayerState
     {
         [Tooltip("Man går tilbaka till idle/fall etc när antingen man har färdats längre än DISTANCE ELLER det har gått längre än DURATION sekunder från att dashen började.")]
-        public float Distance = 5f;
-        [Tooltip("Man går tilbaka till idle/fall etc när antingen man har färdats längre än DISTANCE ELLER det har gått längre än DURATION sekunder från att dashen började.")]
-        public float Duration = 2f;
+        public float Duration = 0.3f;
         [Tooltip("Den (nuvarande konstanta) hastigheten")]
-        public float Speed = 15f;
-        [Tooltip("Om hastigheten ska nollställas när dashen slutar")]
-        public bool StopOnExit = false;
+        public float Speed = 20f;
         [Tooltip("tid mellan man slutat dasha till man kan igen")]
-        public float cooldown = 1;
-
+        public float cooldown = 0.5f;
         
         private float enterTime;
-        private Vector3 enterPosition;
-        private float direction;
+        private Vector2 velocityForThisDash;
+        
         protected override void OnProcess()
         {
-            ctx.Velocity = new Vector2(direction * Speed, 0);
+            ctx.Velocity = velocityForThisDash;
             
-            if (Time.time - enterTime > Duration || Mathf.Abs(ctx.transform.position.x - enterPosition.x) > Distance)
+            if (!ctx.DashInpt || Time.time - enterTime > Duration )
             {
                 ChangeState((PlayerStateRoot)Parent);
             }
@@ -32,17 +27,17 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
-            if(!AllowedToEnter()) Debug.LogWarning("enter dash before cooldown");
             ctx.spriteRenderer.color = Color.orange;
             enterTime = Time.time;
-            enterPosition = ctx.transform.position;
-            direction =  ctx.spriteRenderer.flipX ? -1 : 1;
+            velocityForThisDash =  new Vector2(ctx.FaceDirection * Speed, 0);
             ctx.animator.Play("dash");
+            (ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 0.9f);
         }
 
         protected override void OnExit()
         {
-            if(StopOnExit) ctx.Velocity = Vector2.zero;
+            ctx.Velocity = Vector2.zero;
+            (ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 1.8f);
         }
 
         public bool AllowedToEnter()

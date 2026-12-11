@@ -37,11 +37,11 @@ namespace PlayerStates
                 else ChangeState(GroundedState);
                 LandingSound.Play();
             }
-            else if (ctx.DashInpt && DashState.AllowedToEnter())
+            else if (ctx.DashInptStart && DashState.AllowedToEnter())
             {
                 ChangeState(DashState);
             }
-            else if (ctx.AttackInput)
+            else if (ctx.AttackInputStart)
             {
                 ChangeState(AttackState);
             }

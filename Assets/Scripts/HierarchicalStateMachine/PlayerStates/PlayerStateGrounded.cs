@@ -11,15 +11,15 @@ namespace PlayerStates
         
         protected override void OnProcess()
         {
-            if (ctx.JumpInputThisFrame)
+            if (ctx.JumpInputStart)
             {
                 ChangeState(JumpState);
             }
-            else if (ctx.DashInpt && DashState.AllowedToEnter())
+            else if (ctx.DashInptStart && DashState.AllowedToEnter())
             {
                 ChangeState(DashState);
             }
-            else if (ctx.AttackInput)
+            else if (ctx.AttackInputStart)
             {
                 if(!ctx.cogInventory.ThrowCog(ctx.spriteRenderer.flipX))
                 {

@@ -22,7 +22,7 @@ namespace PlayerStates
                 ctx.Velocity.y = -MaxFallSpeed;
             }
 
-            if (ctx.JumpInputThisFrame)
+            if (ctx.JumpInputStart)
             {
                 if(Time.time < coyoteTimer) ChangeState(JumpState);
             }

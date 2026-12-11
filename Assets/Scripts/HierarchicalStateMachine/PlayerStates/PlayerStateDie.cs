@@ -10,7 +10,7 @@ namespace PlayerStates
         public Vector2 RespawnPosition = new Vector2(0, 4f);
         protected override void OnProcess()
         {
-            if (ctx.RespawnInput && Time.time - enterTime > cooldownDuration)
+            if (ctx.RespawnInputStart && Time.time - enterTime > cooldownDuration)
             {
                 ctx.body.position = RespawnPosition;
                 ChangeState(ctx.Root);

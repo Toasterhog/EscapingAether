@@ -144,9 +144,9 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 0.5
   m_AngularDamping: 3.7
-  m_GravityScale: 1
+  m_GravityScale: 1.1
   m_Material: {fileID: 6200000, guid: d2f9bbaa0bbfd304dbef76fcfc9675ed, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -208,5 +208,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cog
   CogItemPrefab: {fileID: 2873015039970848764, guid: fdbb7905e8886a941a007b9dc8c050d8, type: 3}
   GetsHurtTag: Enemy
-  NoDamageSpeed: 2.5
-  BecomeItemSpeed: 0.5
+  NoDamageSpeed: 1.2
+  BecomeItemSpeed: 0.6

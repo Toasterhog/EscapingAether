@@ -286,11 +286,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16af78e9c6304346b7d610e1ee274551, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStates.Dash
-  Distance: 8
   Duration: 0.3
   Speed: 20
-  StopOnExit: 1
-  cooldown: 1
+  cooldown: 0.5
 --- !u!114 &8240840954816021715
 MonoBehaviour:
   m_ObjectHideFlags: 0

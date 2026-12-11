@@ -23,13 +23,14 @@ public class PlayerCore : MonoBehaviour
     [HideInInspector] public Vector2 Velocity;
     
     [HideInInspector] public bool JumpInput;
-    [HideInInspector] public bool JumpInputThisFrame;
+    [HideInInspector] public bool JumpInputStart;
     [HideInInspector] public float JumpInputPerformedTime;
     [HideInInspector] public Vector2 MoveInput;
     [HideInInspector] public float Xinput;
     [HideInInspector] public bool DashInpt;
-    [HideInInspector] public bool AttackInput;
-    [HideInInspector] public bool RespawnInput;
+    [HideInInspector] public bool DashInptStart;
+    [HideInInspector] public bool AttackInputStart;
+    [HideInInspector] public bool RespawnInputStart;
     [HideInInspector] public bool HealInput;
     [HideInInspector] public int FaceDirection => spriteRenderer.flipX ? -1 : 1;
     
@@ -53,10 +54,10 @@ public class PlayerCore : MonoBehaviour
         Root.Process();
         Root.Transition();
         body.linearVelocity = Velocity;
-        JumpInputThisFrame = false;
-        DashInpt = false;
-        AttackInput = false;
-        RespawnInput = false;
+        JumpInputStart = false;
+        DashInptStart = false;
+        AttackInputStart = false;
+        RespawnInputStart = false;
     }
    
 
@@ -68,7 +69,7 @@ public class PlayerCore : MonoBehaviour
                  if(inputContext.performed) 
                  {
                      JumpInput = true;
-                     JumpInputThisFrame = true;
+                     JumpInputStart = true;
                      JumpInputPerformedTime = Time.time;
                  }
                  if(inputContext.canceled) JumpInput = false;
@@ -78,13 +79,18 @@ public class PlayerCore : MonoBehaviour
                  Xinput = MoveInput.x;
                  break;
              case "Dash":
-                 if(inputContext.performed) DashInpt = true;
+                 if(inputContext.performed)
+                 {
+                     DashInpt = true;
+                     DashInptStart = true;
+                 }
+                 if(inputContext.canceled) DashInpt = false;
                  break;
              case "Attack":
-                 if(inputContext.performed) AttackInput = true;
+                 if(inputContext.performed) AttackInputStart = true;
                  break;
              case "Respawn":
-                 if(inputContext.performed) RespawnInput = true;
+                 if(inputContext.performed) RespawnInputStart = true;
                  break;
              case "Heal":
                  if(inputContext.performed) HealInput = true;

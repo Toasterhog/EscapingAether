@@ -12,12 +12,28 @@
   <component name="ChangeListManager">
     <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Player/walk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Player/walk.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0001.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0001.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0002.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0002.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0003.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0003.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0004.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0004.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0005.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0005.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0006.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0006.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0007.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0007.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0008.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Animation/WalkingAnimation_Escaping Aether0008.png.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Cog.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Cog.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/CogItem.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/CogItem.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/LevelShowcase.unity" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/LevelShowcase.unity.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/PlaygroundScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/PlaygroundScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/PlaygroundScene.unity.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/PlaygroundScene.unity.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/Pickerbot/PickerBotCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/Pickerbot/PickerBotCore.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerCore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerCore.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAirborne.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateAirborne.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDash.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDash.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDie.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateDie.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateFall.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateFall.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateGrounded.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HierarchicalStateMachine/PlayerStates/PlayerStateGrounded.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
