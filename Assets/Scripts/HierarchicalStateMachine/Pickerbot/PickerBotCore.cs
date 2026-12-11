@@ -17,6 +17,7 @@ namespace PickerbotStates
     public override void Start()
     {
         groundLayer = LayerMask.GetMask("Ground");
+        Target  = GameObject.FindGameObjectWithTag("Player").transform;
         base.Start();
     }
 
