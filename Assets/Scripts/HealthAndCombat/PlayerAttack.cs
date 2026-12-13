@@ -6,11 +6,12 @@ public class PlayerAttack : MonoBehaviour
     public Transform HitPos;
     public LayerMask HitLayers;
     [SerializeField] private string TagToAtack;
+    [SerializeField] private float HitRadious = 2f;
 
     public void Attack()
     {
         
-        Collider2D[] hits = Physics2D.OverlapCircleAll(HitPos.position, 1, HitLayers);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(HitPos.position, HitRadious, HitLayers);
         Debug.Log("player attack run hits: "+ hits.Length);
         foreach (Collider2D hit in hits)
         {
@@ -18,5 +19,10 @@ public class PlayerAttack : MonoBehaviour
             Debug.Log("player attack run healthScript "+healthScript);
             healthScript?.TakeDamage(Damage);
         }
+    }
+
+    void Start()
+    {
+        HitPos.localScale = new Vector3(2f*HitRadious, 2f*HitRadious, 1f);
     }
 }

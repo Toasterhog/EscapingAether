@@ -7,6 +7,10 @@ namespace PlayerStates
         protected override void OnProcess()
         {
             if(ctx.Xinput != 0) ChangeState(WalkState);
+            if (ctx.Velocity.x != 0)
+            {
+                ctx.ApplyMoeveX(0);
+            }
         }
 
         protected override void OnEnter()
