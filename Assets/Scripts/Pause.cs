@@ -16,11 +16,6 @@ public class Pausing : MonoBehaviour
     {
         controls = new InputSystem_Actions();
     }
-    void Update()
-    {
-        
-    }
-
     private void OnEnable()
     {
         Pause = controls.Menu.Pause;
