@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-3490557819612972047
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SlowPlayerDash_2_{-3490557819612972047}
+  m_AudioClip: {fileID: 8300000, guid: 5e9936d36eff55845b7e4b3a765c2108, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-51434037277376405
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SlowPlayerDash_3_{-51434037277376405}
+  m_AudioClip: {fileID: 8300000, guid: a9f43e7580948324c8425f70992a2ac5, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &764472563534447311
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SlowPlayerDash_5_{764472563534447311}
+  m_AudioClip: {fileID: 8300000, guid: 97dfb193173a15b49bd23684258302ea, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &1097111031513665174
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SlowPlayerDash_1_{1097111031513665174}
+  m_AudioClip: {fileID: 8300000, guid: 26fb5b881fd670b4a87f5e877c690b8c, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &4615551877302554896
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SlowPlayerDash_4_{4615551877302554896}
+  m_AudioClip: {fileID: 8300000, guid: 4fa2d26d9a9c5ae438725901c3535c4a, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SlowDashesContainer
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: 0, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: 1097111031513665174}
+  - {fileID: -3490557819612972047}
+  - {fileID: -51434037277376405}
+  - {fileID: 4615551877302554896}
+  - {fileID: 764472563534447311}
+  m_AvoidRepeatingLast: 2
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 0
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0
