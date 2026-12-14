@@ -11,6 +11,8 @@ namespace PlayerStates
         public float Speed = 20f;
         [Tooltip("tid mellan man slutat dasha till man kan igen")]
         public float cooldown = 0.5f;
+
+        public AudioSource DashSound;
         
         private float enterTime;
         private Vector2 velocityForThisDash;
@@ -32,6 +34,7 @@ namespace PlayerStates
             velocityForThisDash =  new Vector2(ctx.FaceDirection * Speed, 0);
             ctx.animator.Play("dash");
             (ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 0.9f);
+            DashSound.Play();
         }
 
         protected override void OnExit()
