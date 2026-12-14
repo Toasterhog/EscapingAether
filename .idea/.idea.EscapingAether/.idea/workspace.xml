@@ -11,11 +11,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/HUDCanvas.prefab" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/HUDCanvas.prefab.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Cog.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Cog.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/CogItem.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/CogItem.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Labratory.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Labratory.unity" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
