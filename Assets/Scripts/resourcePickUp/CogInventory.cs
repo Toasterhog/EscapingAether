@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CogInventory : MonoBehaviour
 {
@@ -8,12 +10,14 @@ public class CogInventory : MonoBehaviour
     [SerializeField] private GameObject cogPrefab;
     [SerializeField] private AudioSource PickUpSound;
     [SerializeField] private AudioSource ThrowSound;
+    public UnityEvent<int> AmountChangeEvent;
     public int NumCogs => numCogs;
     
     public void AddCogg()
     {
         numCogs += 1;
         PickUpSound.Play();
+        AmountChangeEvent.Invoke(numCogs);
     }
 
     public bool CanPickUpCog()
@@ -24,12 +28,14 @@ public class CogInventory : MonoBehaviour
     public void RemoveCog()
     {
         numCogs = Mathf.Max(numCogs - 1, 0);
+        AmountChangeEvent.Invoke(numCogs);
+        Debug.Log("Cog Removed"+ numCogs);
     }
 
     public bool ThrowCog(bool left)
     {
         if (numCogs <= 0) return false;
-        numCogs--;
+        RemoveCog();
         ThrowSound.Play();
         GameObject cogPrefab = GetCogObject();
         Vector2 velocity = new Vector2((left ? -1 : 1), 1) * ThrowVelocity;
@@ -42,5 +48,10 @@ public class CogInventory : MonoBehaviour
     private GameObject GetCogObject()
     {
         return Instantiate(cogPrefab);
+    }
+
+    private void Start()
+    {
+        AmountChangeEvent.Invoke(numCogs);
     }
 }
