@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: "Pla\u030Atbakgrund_Tileset_La\u0308gginiUnity_3"
+  m_Name: "Bakgrundsro\u0308r_Unitytest_Sta\u0308dad_0"
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -1686954105, guid: 0322439beca9e4f3ca893e4052826957, type: 3}
+  m_Sprite: {fileID: -1161783780673320980, guid: 75a88775ca75f4d0090154c882c6f3b2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
