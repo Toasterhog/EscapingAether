@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-8002116585343947465
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FastPlayerDash_1_{-8002116585343947465}
+  m_AudioClip: {fileID: 8300000, guid: 94729a604331b76449d82ddf40a4d4fd, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-6680743206606175701
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FastPlayerDash_5_{-6680743206606175701}
+  m_AudioClip: {fileID: 8300000, guid: 686624628e5a7ff4aa63000c5e1c5d06, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-6181966097196199812
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FastPlayerDash_4_{-6181966097196199812}
+  m_AudioClip: {fileID: 8300000, guid: d540c973bb936e747a5db1def2a70405, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-2691278947501707817
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FastPlayerDash_3_{-2691278947501707817}
+  m_AudioClip: {fileID: 8300000, guid: 688fed041c81c6a49a59646aaf9ab2be, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &1048326023184146241
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FastPlayerDash_2_{1048326023184146241}
+  m_AudioClip: {fileID: 8300000, guid: 40338e24c3c86c14385b3280a9e43b42, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FastDashesContainer
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: 0, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -8002116585343947465}
+  - {fileID: 1048326023184146241}
+  - {fileID: -2691278947501707817}
+  - {fileID: -6181966097196199812}
+  - {fileID: -6680743206606175701}
+  m_AvoidRepeatingLast: 2
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 0
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0
