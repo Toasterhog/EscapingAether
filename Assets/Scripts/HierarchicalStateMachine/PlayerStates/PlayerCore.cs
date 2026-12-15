@@ -1,3 +1,4 @@
+using System;
 using PlayerStates;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -125,6 +126,12 @@ public class PlayerCore : MonoBehaviour
 
     public void FaceTowardMoveInput()
     {
-        if(Xinput != 0) spriteRenderer.flipX = Xinput < 0;
+        if(Xinput != 0)
+        {
+            spriteRenderer.flipX = Xinput < 0;
+            SpriteFlipXAction?.Invoke( Xinput < 0? -1f : 1f);
+        }
     }
+
+    public event Action<float> SpriteFlipXAction;
 }
