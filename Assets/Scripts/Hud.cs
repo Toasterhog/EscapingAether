@@ -13,7 +13,7 @@ public class HudIconRow : MonoBehaviour
     {
         if(IconArray.Length < num)
         {
-            Debug.Log("set disp health run more array capacity: " + num+ " arr len: "+IconArray.Length);
+            Debug.Log("set disp health run more array capacity, num: " + num+ " arr len: "+IconArray.Length);
             IconArray = new GameObject[num];
             for (int i = 0; i < IconArray.Length; i++)
             {
