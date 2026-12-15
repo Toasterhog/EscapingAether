@@ -5,12 +5,12 @@ namespace PlayerStates
     public class Die : PlayerState
     {
         private float enterTime;
-        public float cooldownDuration = 1f;
+        public float cooldownDuration = 2f;
         public AudioSource DieSound;
         public Vector2 RespawnPosition = new Vector2(0, 4f);
         protected override void OnProcess()
         {
-            if (ctx.RespawnInputStart && Time.time - enterTime > cooldownDuration)
+            if (ctx.RespawnInputStart || Time.time - enterTime > cooldownDuration)
             {
                 ctx.body.position = RespawnPosition;
                 ChangeState(ctx.Root);
