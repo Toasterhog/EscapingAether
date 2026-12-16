@@ -2,31 +2,119 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// public struct LerpTrio
-// {
-//     public float val;
-//     public float tgt;
-//     public float spd;
-//
-//     public float Erp()
-//     {
-//         val = Mathf.Lerp(val, tgt, spd);
-//         return val;
-//     }
-//     public float AssumeZeroOrgLerp()
-//     {
-//         val = Mathf.Lerp(0, tgt, spd + val/tgt);
-//         return val;
-//     }
-// }
+
+[Serializable]
+public enum InterpolationMode
+{
+    Erp,
+    AssumeZeroOrgLerp,
+    Cubic,
+    Squared,
+    AnotherErp,
+    Tan,
+    Instant
+}
+
+[Serializable]
+public struct LerpTrio
+{
+    [HideInInspector] public float val;
+    [HideInInspector] private float _tgt;
+    [HideInInspector] public float tgt { get => _tgt; set => _tgt = value * tgtMull; }
+    public float tgtMull;
+    public float spd;
+
+    [SerializeField] public InterpolationMode interpolationMode;
+
+    public float Do()
+    {
+        switch (interpolationMode)
+        {
+            case InterpolationMode.Erp:
+                return Erp();
+            case InterpolationMode.AssumeZeroOrgLerp:
+                return AssumeZeroOrgLerp();
+            case InterpolationMode.Cubic:
+                return CubicInterpolation();
+            case InterpolationMode.Squared:
+                return SquaredInterpolation();
+            case InterpolationMode.AnotherErp:
+                return Ease();
+            case InterpolationMode.Tan:
+                return Tan();
+            case InterpolationMode.Instant:
+                return Instant();
+            default: 
+                return 0;
+        }
+    }
+    public float Erp()
+    {
+        val = Mathf.Lerp(val, tgt, spd * Time.deltaTime);
+        return val;
+    }
+    public float AssumeZeroOrgLerp()
+    {
+        val = Mathf.Lerp(0, tgt*tgtMull, val/tgt + spd * Time.deltaTime);
+        return val;
+    }
+
+    public float CubicInterpolation()
+    {
+        float diff = tgt - val;
+        float amount = Mathf.Clamp(spd * spd * diff*diff * Time.deltaTime, 0.05f, 1f);
+        val += amount * diff;
+        return val;
+    }
+    public float SquaredInterpolation()
+    {
+        const float callibrator = 1f;
+        float diff = tgt - val;
+        float amount = Mathf.Clamp(spd * callibrator * Mathf.Abs(diff) * Time.deltaTime, 0.05f, 1f);
+        val += amount * diff;
+        return val;
+    }
+
+    public float Ease() //tror detta är exakt samma som Erp
+    {
+        val = val * (1f - spd*Time.deltaTime) + tgt  * spd*Time.deltaTime;
+        return val;
+    }
+
+    public float Tan()
+    {
+        const float callibrator = 4f;
+        float s = spd * callibrator * Time.deltaTime;
+        val = Mathf.Atan((val - tgt) * s) / (s * 1.1f) + tgt;
+        if (float.IsNaN(val)) val = 6767;
+        return val;
+    }
+    public float Instant()
+    {
+        val = tgt;
+        return val;
+    }
+
+    
+    public LerpTrio(float tm, float s)
+    {
+        val = 0;
+        _tgt = 0;
+        tgtMull = tm;
+        spd = s;
+        interpolationMode = InterpolationMode.Erp;
+        tgt = 0;
+    }
+}
 public class CameraFollow : MonoBehaviour
 {
     [SerializeField] private Transform PlayerTransform;
-    [SerializeField] private float tailSpeed = 0.8f;
-    [SerializeField] private float HoffsettAmount = 1f;
-    [SerializeField] private float VoffsettAmount = 1f;
-    [SerializeField] private float HoffsettSpeed = 2.8f; // H / V separation not implemented
-    [SerializeField] private float VoffsettSpeed = 2.8f;
+    
+
+    [SerializeField] private LerpTrio Hoffset = new LerpTrio(1, 1);
+    [SerializeField] private LerpTrio Voffset = new LerpTrio(1, 1);
+    [SerializeField] private LerpTrio Htail = new LerpTrio(1, 1);
+    [SerializeField] private LerpTrio Vtail = new LerpTrio(1, 1);
     
     private Vector2 offsett;
     private Vector2 offsettTarget;
@@ -35,19 +123,26 @@ public class CameraFollow : MonoBehaviour
     private Vector2 tail;
     private Vector2 player => PlayerTransform.position;
     private Vector2 _camera {get => transform.position; set => transform.position = value;}
+
     
     void Update()
     {
-        offsettTarget = new Vector2(HoffsettAmount * playerFacingDirection, VoffsettAmount * moveInput.y);
-        offsett = Vector2.Lerp(offsett, offsettTarget, HoffsettSpeed * Time.deltaTime);
         
-        Vector2 move = player + offsett - tail;
-        float amount = Mathf.Min(tailSpeed * move.sqrMagnitude * Time.deltaTime, 1.0f);
-        tail += amount * move;
+        Hoffset.tgt = playerFacingDirection;
+        Voffset.tgt = moveInput.y;
+        Hoffset.Do();
+        Voffset.Do();
+        
+        Htail.tgt = player.x + Hoffset.val;
+        Vtail.tgt = player.y + Voffset.val;
+        Htail.Do();
+        Vtail.Do();
+        //float idc = Htail.tgt < Htail.val ? Htail.Tan() : Htail.SquaredInterpolation();
+        
+        
+        //_camera = new Vector3(Htail.val, Vtail.val, -10f);
+        transform.position = new Vector2(Htail.val, Vtail.val);
 
-        
-        Vector2 result = tail ;
-        _camera = new Vector3(result.x, result.y, -10f);
     }
 
     public void OnMoveInput(InputAction.CallbackContext inputContext)
