@@ -22,7 +22,6 @@ namespace PlayerStates
         [Tooltip("Liknande coyote. Låter en trycka jump innan man landat.")]
         public float AcceptEarlyJumpinputTime = 0.1f;
         public AudioSource LandingSound;
-        public bool HaveNotUsedDoubleJump = true;
         void Awake()
         {
             jump = GetComponent<Jump>();
@@ -50,19 +49,12 @@ namespace PlayerStates
             {
                 ChangeState(ClimbState);
             }
-            else if (HaveNotUsedDoubleJump && ctx.JumpInputStart)
-            {
-                HaveNotUsedDoubleJump = false;
-                JumpState.IsDoubleJump = true;
-                ChangeState(JumpState);
-            }
             ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveAirFriction);
             ctx.FaceTowardMoveInput();
         }
         protected override void OnEnter()
         {
             ctx.spriteRenderer.color = Color.gray;
-            HaveNotUsedDoubleJump = true;
         }
         protected override void OnExit()
         {
