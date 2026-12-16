@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-8562370341573672768
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_6_{-8562370341573672768}
+  m_AudioClip: {fileID: 8300000, guid: 165608235817e014c9fe87634662330b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-7494920670899050371
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_3_{-7494920670899050371}
+  m_AudioClip: {fileID: 8300000, guid: 7ebf1470b6b827b4a9a86d77c0c80ecb, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-7414324246893091450
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_9_{-7414324246893091450}
+  m_AudioClip: {fileID: 8300000, guid: 192fd732dbd5c3a4ab4cb7f38b98d5cb, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-6023192850171518481
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_8_{-6023192850171518481}
+  m_AudioClip: {fileID: 8300000, guid: 9327466c100ff3b4a989e77cb4cf1cef, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-4099142970677372794
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_1_{-4099142970677372794}
+  m_AudioClip: {fileID: 8300000, guid: 4625a812e764edd4783c3bd304939a36, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-1892968657810419809
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_2_{-1892968657810419809}
+  m_AudioClip: {fileID: 8300000, guid: 8ba86f1070be7724bafe38498f51156b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &1019508269067042152
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_4_{1019508269067042152}
+  m_AudioClip: {fileID: 8300000, guid: 94aaa84e1353ccb4a886bf362b0cf5ce, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &1484204544320617855
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_7_{1484204544320617855}
+  m_AudioClip: {fileID: 8300000, guid: 800480e8b09efed45a109229bba2572a, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: -471.08728, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -4099142970677372794}
+  - {fileID: -1892968657810419809}
+  - {fileID: -7494920670899050371}
+  - {fileID: 1019508269067042152}
+  - {fileID: 8201860428182837875}
+  - {fileID: -8562370341573672768}
+  - {fileID: 1484204544320617855}
+  - {fileID: -6023192850171518481}
+  - {fileID: -7414324246893091450}
+  m_AvoidRepeatingLast: 4
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 1
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &8201860428182837875
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerWalkingMetal_5_{8201860428182837875}
+  m_AudioClip: {fileID: 8300000, guid: 1009d8be17144ce42b27787a23ab9ba9, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
