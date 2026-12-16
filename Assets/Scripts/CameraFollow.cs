@@ -1,4 +1,5 @@
 using System;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,7 +20,7 @@ public enum InterpolationMode
 public struct LerpTrio
 {
     [HideInInspector] public float val;
-    [HideInInspector] private float _tgt;
+    [HideInInspector] public float _tgt;
     [HideInInspector] public float tgt { get => _tgt; set => _tgt = value * tgtMull; }
     public float tgtMull;
     public float spd;
@@ -109,40 +110,97 @@ public struct LerpTrio
 public class CameraFollow : MonoBehaviour
 {
     [SerializeField] private Transform PlayerTransform;
-    
+    [SerializeField] private float VerticalConstantOffset = 3f;
 
     [SerializeField] private LerpTrio Hoffset = new LerpTrio(1, 1);
     [SerializeField] private LerpTrio Voffset = new LerpTrio(1, 1);
     [SerializeField] private LerpTrio Htail = new LerpTrio(1, 1);
     [SerializeField] private LerpTrio Vtail = new LerpTrio(1, 1);
-    
-    private Vector2 offsett;
-    private Vector2 offsettTarget;
+
     private Vector2 moveInput;
     private float playerFacingDirection;
-    private Vector2 tail;
     private Vector2 player => PlayerTransform.position;
     private Vector2 _camera {get => transform.position; set => transform.position = value;}
-
     
+    private Vector2 topLeft;
+    private Vector2 bottomRight;
+    private Vector2 halfCameraSize;
+    
+    // void Update()
+    // {
+    //     
+    //     Hoffset.tgt = playerFacingDirection;
+    //     Voffset.tgt = moveInput.y;
+    //     Hoffset.Do();
+    //     Voffset.Do();
+    //     
+    //     Htail.tgt = player.x + Hoffset.val;
+    //     Vtail.tgt = player.y + Voffset.val;
+    //     Htail.Do();
+    //     Vtail.Do();
+    //     //float idc = Htail.tgt < Htail.val ? Htail.Tan() : Htail.SquaredInterpolation();
+    //     
+    //     
+    //     //_camera = new Vector3(Htail.val, Vtail.val, -10f);
+    //     Vector2 result = new Vector2(Htail.val, Vtail.val + VerticalConstantOffset);
+    //     result.x = Mathf.Clamp(result.x, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
+    //     result.y = Mathf.Clamp(result.y, topLeft.y - halfCameraSize.y, bottomRight.y + halfCameraSize.y);
+    //     transform.position = result;
+    //
+    // }
     void Update()
     {
-        
-        Hoffset.tgt = playerFacingDirection;
-        Voffset.tgt = moveInput.y;
-        Hoffset.Do();
-        Voffset.Do();
-        
-        Htail.tgt = player.x + Hoffset.val;
-        Vtail.tgt = player.y + Voffset.val;
+        Htail.tgt = player.x;
+        Vtail.tgt = player.y;
         Htail.Do();
         Vtail.Do();
+
+        Hoffset._tgt = playerFacingDirection * Hoffset.tgtMull + Htail.val;
+        Voffset._tgt = moveInput.y * Voffset.tgtMull + VerticalConstantOffset + Vtail.val;
+        Vector2 clamped = ClampToBoundsVector(Hoffset._tgt, Voffset._tgt);
+        Hoffset._tgt = clamped.x;
+        Voffset._tgt = clamped.y;
+        Hoffset.Do();
+        Voffset.Do();
+
+        // Vector2 somevec = new Vector2(Htail.val + Hoffset.val, Vtail.val + Voffset.val + VerticalConstantOffset);
+        // Vector2 clamped = ClampToBoundsVector(somevec.x, somevec.y);
+        
+        
         //float idc = Htail.tgt < Htail.val ? Htail.Tan() : Htail.SquaredInterpolation();
         
         
         //_camera = new Vector3(Htail.val, Vtail.val, -10f);
-        transform.position = new Vector2(Htail.val, Vtail.val);
+        // Vector2 result = new Vector2(Htail.val, Vtail.val + VerticalConstantOffset);
+        // result.x = Mathf.Clamp(result.x, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
+        // result.y = Mathf.Clamp(result.y, topLeft.y - halfCameraSize.y, bottomRight.y + halfCameraSize.y);
+        Vector2 result = new Vector2( Hoffset.val, Voffset.val);
+        transform.position = result;
 
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        Vector2 pos1 = new Vector2(Htail.val, Vtail.val + Mathf.Sin(Time.time));
+        Gizmos.DrawSphere(pos1, 0.2f);
+        
+        Gizmos.color = Color.limeGreen;
+        Vector2 pos2 = new Vector2(Hoffset.val, Voffset.val + Mathf.Sin(Time.time+2f));
+        Gizmos.DrawSphere(pos2, 0.2f);
+    }
+
+    private void ClampToBounds(ref float h, ref float v)
+    {
+        h = Mathf.Clamp(h, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
+        v = Mathf.Clamp(v, bottomRight.y + halfCameraSize.y, topLeft.y - halfCameraSize.y);
+    }
+    private Vector2 ClampToBoundsVector(float h, float v)
+    {
+        Vector2 result = new Vector2(h,v);
+        result.x = Mathf.Clamp(result.x, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
+        result.y = Mathf.Clamp(result.y, bottomRight.y + halfCameraSize.y, topLeft.y - halfCameraSize.y); //HÄR KANske
+        return result;
     }
 
     public void OnMoveInput(InputAction.CallbackContext inputContext)
@@ -152,7 +210,13 @@ public class CameraFollow : MonoBehaviour
 
     private void Start()
     {
+        Camera cam = GetComponent<Camera>();
         PlayerCore pc = PlayerTransform.GetComponent<PlayerCore>();
         pc.SpriteFlipXAction += (dir) => { playerFacingDirection = dir; };
+        cam.nearClipPlane = -10f;
+        topLeft = GameObject.Find("TopLeftBoundry").transform.position;
+        bottomRight = GameObject.Find("BottomRightBoundry").transform.position;
+        float size = cam.orthographicSize;
+        halfCameraSize = new Vector2(size * cam.aspect, size);
     }
 }
