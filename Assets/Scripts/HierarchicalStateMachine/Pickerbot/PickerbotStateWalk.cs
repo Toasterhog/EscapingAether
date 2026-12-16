@@ -13,7 +13,6 @@ namespace PickerbotStates
         [SerializeField] private Collider2D wallDetector;
         [SerializeField] private LayerMask wallDetectLayer;
         private float wallDetectorOffsetXAbsolute = 1f;
-        [SerializeField] private Sprite walkSprite;
 
         protected override void OnProcess()
         {
@@ -35,8 +34,9 @@ namespace PickerbotStates
             enterTime = Time.time;
             stateDuration = Random.Range(stateDurationRange.x, stateDurationRange.y);
             ctx.spriteRenderer.color = Color.blueViolet;
-            ctx.spriteRenderer.sprite = walkSprite;
-            SetDirectin(ctx.spriteRenderer.flipX ? -1 : 1);
+            SetDirectin(ctx.FaceDirection);
+            ctx.PickAnimator.Play("WalkFriendly");
+            ctx.TrackAnimator.speed = speed;
         }
 
         void start()
@@ -48,7 +48,7 @@ namespace PickerbotStates
         {
             direction = dir;
             ctx.FaceDirection =  dir;
-            wallDetector.offset = new Vector2(wallDetectorOffsetXAbsolute * dir, 0);
+            //wallDetector.offset = new Vector2(wallDetectorOffsetXAbsolute * dir, 0);
         }
     }
 }

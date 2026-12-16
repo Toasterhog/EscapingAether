@@ -78,6 +78,135 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.77, y: 1.6}
   m_EdgeRadius: 0
+--- !u!1 &2235536608010033821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8579728823098452278}
+  - component: {fileID: 4830052842822999957}
+  m_Layer: 0
+  m_Name: Sounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8579728823098452278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2235536608010033821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6867664713501620290}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &4830052842822999957
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2235536608010033821}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 1780719047324163604, guid: d4fcc1641c45a224ca1cc0ca52354690, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 4b4bc0df7c1ef924a810143d11c77b0c, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &3527531984279859359
 GameObject:
   m_ObjectHideFlags: 0
@@ -131,7 +260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickerbotStates.PickerbotStateWander
   idle: {fileID: 817431849078379187}
   walk: {fileID: 5111695341497618916}
-  visionRange: 6
+  visionRange: 5
 --- !u!114 &5111695341497618916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,7 +279,6 @@ MonoBehaviour:
   wallDetectLayer:
     serializedVersion: 2
     m_Bits: 9
-  walkSprite: {fileID: 21300000, guid: b76263adbe4d3ea46b4ff6828648c4bd, type: 3}
 --- !u!114 &817431849078379187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163,19 +291,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 174573694bc1470b943114022a85f803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickerbotStates.PickerbotStateIdle
-  idleSprites:
-  - {fileID: 21300000, guid: fc540fca24a64174388398d1f7e7f92c, type: 3}
-  - {fileID: 21300000, guid: a28c4a624df01c740aa2a2b8daff3c4d, type: 3}
-  - {fileID: 21300000, guid: 08ce40029ec392042847099d630cd5f2, type: 3}
-  - {fileID: 21300000, guid: b76263adbe4d3ea46b4ff6828648c4bd, type: 3}
-  - {fileID: 21300000, guid: f8f91adc899f32d45a6e48caf028ab9a, type: 3}
-  - {fileID: 21300000, guid: 1e768f2a7b193be488230c37630aea89, type: 3}
-  - {fileID: 21300000, guid: cb47031a9f15a594eba85496fe1b15cb, type: 3}
-  sinSpeed: 1.87
-  sineMul: 1
-  randMul: 0.9
-  stateDuration: 1.7
-  spriteDurationRandomRange: {x: 0.1, y: 0.7}
+  flipTimeRandomRange: {x: 0.3, y: 4}
+  stateDurationRange: {x: 0.4, y: 5}
 --- !u!114 &6179903689266116036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,8 +320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94828a8a915b40b7aa2707499cce3ea2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickerbotStates.PickerbotStateAttack
-  stateDuration: 0.6
-  SpriteAttack: {fileID: 21300000, guid: fc540fca24a64174388398d1f7e7f92c, type: 3}
+  stateDuration: 1
 --- !u!114 &7441762844449964505
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,8 +335,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickerbotStates.PickerbotStateFollow
   Speed: 5
   TryToAttackRange: 1.5
-  giveUpRange: 5
-  SpriteFollow: {fileID: 21300000, guid: b76263adbe4d3ea46b4ff6828648c4bd, type: 3}
+  giveUpRange: 6
 --- !u!114 &5418648492897767563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259,6 +374,7 @@ GameObject:
   - component: {fileID: 4477190059011224933}
   - component: {fileID: 6358372954061110457}
   - component: {fileID: 6028913242641066667}
+  - component: {fileID: 8770239226247063251}
   m_Layer: 0
   m_Name: SpriteLeg
   m_TagString: Untagged
@@ -363,6 +479,50 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8770239226247063251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4078679441182889978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41da916a11b0cbe47ba176bed8b23c6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorEventBabysitteridk
+  unityEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  unityEventList:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 789263541294854743}
+        m_TargetAssemblyTypeName: EnemyAttack, Assembly-CSharp
+        m_MethodName: Attack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4830052842822999957}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4459859791695081485
 GameObject:
   m_ObjectHideFlags: 0
@@ -696,6 +856,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4770058093962821067}
+  - {fileID: 8579728823098452278}
   - {fileID: 4179987566916191689}
   - {fileID: 1411265639474803900}
   - {fileID: 4251877581312747839}
@@ -826,12 +987,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickerbotStates.PickerBotCore
   Root: {fileID: 6179903689266116036}
   body: {fileID: 7205210244651080774}
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 7622739076516484701}
   animator: {fileID: 6028913242641066667}
   attackScript: {fileID: 789263541294854743}
   healthScript: {fileID: 7760200776885170534}
   Velocity: {x: 0, y: 0}
   Target: {fileID: 0}
+  PickAnimator: {fileID: 6028913242641066667}
+  TrackAnimator: {fileID: 8793576833797246949}
+  FriendlyHeadSprite: {fileID: -3772766623975977411, guid: 2c002acb18bc49843a1b03cbf3b55c7b, type: 3}
+  AggressiveHeadSprite: {fileID: 7089178683293078984, guid: 16ac3fc4a5adfd440a7a4e2d4e025091, type: 3}
+  HeadSpriteRenderer: {fileID: 9022550157177898718}
 --- !u!114 &7760200776885170534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -965,7 +1131,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.9169811, g: 0.108999595, b: 0.108999595, a: 0.40392157}
+  m_Color: {r: 0.9169811, g: 0.108999595, b: 0.108999595, a: 0.23921569}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

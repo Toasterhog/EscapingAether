@@ -17,6 +17,10 @@ namespace PickerbotStates
                 ChangeState(chaseState);
             }
         }
+        protected override void OnEnter()
+        {
+            ctx.SetHeadSpriteAgressive(false);
+        }
 
 
         public override State GetInitialState() => idle;

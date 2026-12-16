@@ -7,7 +7,11 @@ namespace PickerbotStates
     {
         public PickerbotStateAttack attack;
         public PickerbotStateFollow follow;
-        
+
+        protected override void OnEnter()
+        {
+            ctx.SetHeadSpriteAgressive(true);
+        }
         
         public override State GetInitialState() => follow;
         public override State[] GetCildStates()
