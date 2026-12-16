@@ -11,14 +11,13 @@ namespace PickerbotStates
         protected override void OnProcess()
         {
             if(enterTime + stateDuration < Time.time) ChangeState(chaseState);
+            ctx.ApplyWalkSpeed(0);
         }
         protected override void OnEnter()
         {
             ctx.spriteRenderer.color = Color.red;
             enterTime = Time.time;
             ctx.PickAnimator.Play("Peck");
-            ctx.Velocity = Vector2.zero;
-            ctx.TrackAnimator.speed = 0;
         }
         
     }

@@ -21,15 +21,14 @@ namespace PickerbotStates
                 ChangeState(wanderState);
             }
             float direction = Mathf.Sign(ctx.signedDistanceToTarget);
-            ctx.Velocity.x = direction * Speed;
             ctx.FaceDirection = direction;
+            ctx.ApplyWalkSpeed(direction * Speed, 25f);
         }
 
         protected override void OnEnter()
         {
             ctx.spriteRenderer.color = Color.orangeRed;
             ctx.PickAnimator.Play("WalkAggressive");
-            ctx.TrackAnimator.speed = Speed;
         }
     }
 }

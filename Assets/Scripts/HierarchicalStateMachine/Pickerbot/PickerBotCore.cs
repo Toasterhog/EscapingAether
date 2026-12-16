@@ -11,13 +11,15 @@ namespace PickerbotStates
     }
     public Transform Target;
     public float signedDistanceToTarget => Target.position.x - transform.position.x;
-
+    
+    public SpriteRenderer[] modulateSprites = new   SpriteRenderer[4];
+    
     public Animator PickAnimator;
     public Animator TrackAnimator;
     public Sprite FriendlyHeadSprite;
     public Sprite AggressiveHeadSprite;
     public SpriteRenderer HeadSpriteRenderer;
-
+    
     public void SetHeadSpriteAgressive(bool yes)
     {
         if (HeadSpriteRenderer is null || AggressiveHeadSprite is null || FriendlyHeadSprite is null) return;
@@ -31,10 +33,18 @@ namespace PickerbotStates
         base.Start();
     }
 
-    public void ApplyWalkSpeed(float walkSpeed)
+    public void ApplyWalkSpeed(float walkSpeed, float accel = 4f)
     {
-        ApplyMoeveX(walkSpeed, 70f);
-        TrackAnimator.speed = walkSpeed;
+        ApplyMoeveX(walkSpeed, accel);
+        TrackAnimator.speed = Mathf.Abs(Velocity.x);
+    }
+
+    public void Modulate(Color color)
+    {
+        foreach(SpriteRenderer sr in modulateSprites)
+        {
+            sr.color = color;
+        }
     }
     
 }
