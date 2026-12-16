@@ -191,6 +191,8 @@ MonoBehaviour:
   JumpForce: 11
   GravityScale: 2.5
   jumpSound: {fileID: 3255899154435702089}
+  IsDoubleJump: 0
+  DoubleJumpForce: {x: 2, y: 5}
 --- !u!114 &9035901967938390821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257,6 +259,7 @@ MonoBehaviour:
   moveAirFriction: 40
   AcceptEarlyJumpinputTime: 0.15
   LandingSound: {fileID: 2982146035031373983}
+  HaveNotUsedDoubleJump: 1
 --- !u!114 &1936693584917305472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1770,7 +1773,7 @@ AudioSource:
   m_GameObject: {fileID: 6337329770245820393}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 1780719047324163604, guid: d4fcc1641c45a224ca1cc0ca52354690, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 6418180475301049370, guid: c537918951730db4f9de4369d34366fe, type: 2}
   m_PlayOnAwake: 0
