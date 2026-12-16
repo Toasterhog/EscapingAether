@@ -211,6 +211,7 @@ public class CameraFollow : MonoBehaviour
     private void Start()
     {
         Camera cam = GetComponent<Camera>();
+        if(PlayerTransform is null) PlayerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         PlayerCore pc = PlayerTransform.GetComponent<PlayerCore>();
         pc.SpriteFlipXAction += (dir) => { playerFacingDirection = dir; };
         cam.nearClipPlane = -10f;
