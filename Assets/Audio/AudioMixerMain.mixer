@@ -1,5 +1,24 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!243 &-8161762170016527930
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 50601becf904b0349bf0906707c4c19b
+  m_Children: []
+  m_Volume: 929c1ae59303fb34b9a9f0bd24e4a93d
+  m_Pitch: ec3c9a21c7440b44fb2d5e209dfe7d18
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 608485646674140273}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!244 &-5117083051152097448
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -55,6 +74,7 @@ AudioMixerController:
     - 9750c97b5d5fc7b4d8abf4f169e773ff
     - 0be43310238611e4480cbdf4e9eb9d5a
     - 83c92b102489e92459a77156ed9d6a97
+    - 50601becf904b0349bf0906707c4c19b
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -70,6 +90,7 @@ AudioMixerGroupController:
   m_Children:
   - {fileID: 2647231127524826890}
   - {fileID: 1780719047324163604}
+  - {fileID: -8161762170016527930}
   m_Volume: 8f0850d7120271f4b8c4bfa5284ebbb3
   m_Pitch: f9b22f31e598de148a3b24c4e421e905
   m_Send: 00000000000000000000000000000000
@@ -103,10 +124,25 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 49fbd6d0174ad4a47a0707a6e5312754
   m_FloatValues:
-    c45b6c774e5c5dc44857060813b18c7a: 0
+    929c1ae59303fb34b9a9f0bd24e4a93d: -5
+    c45b6c774e5c5dc44857060813b18c7a: -8
     8f0850d7120271f4b8c4bfa5284ebbb3: -0.0760939
-    ad296b5e671d8a84d8465411c16fad73: 0.23288155
+    ad296b5e671d8a84d8465411c16fad73: -8
   m_TransitionOverrides: {}
+--- !u!244 &608485646674140273
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 2e21d5d11adea29458bd45c6adecd697
+  m_EffectName: Attenuation
+  m_MixLevel: b04460405da623c48a9e43081669d02b
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &1780719047324163604
 AudioMixerGroupController:
   m_ObjectHideFlags: 0

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class Pausing : MonoBehaviour
@@ -44,13 +45,11 @@ public class Pausing : MonoBehaviour
     void ActivateMenu()
     {
         Time.timeScale = 0;
-        AudioListener.pause = true;
         Pausecontainer.SetActive(true);
     }
     public void DeactivateMenu()
     {
         Time.timeScale = 1;
-        AudioListener.pause = false;
         Pausecontainer.SetActive(false);
         ispaused = false;  
     }
