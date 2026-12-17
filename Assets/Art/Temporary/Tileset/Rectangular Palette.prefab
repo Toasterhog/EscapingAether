@@ -138,30 +138,30 @@ Tilemap:
       m_TileIndex: 10
       m_TileSpriteIndex: 10
       m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
+      m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 1073741827
   - first: {x: 0, y: -4, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 11
       m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
+      m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 1073741827
   - first: {x: 1, y: -4, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 12
       m_TileSpriteIndex: 12
       m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
+      m_TileColorIndex: 3
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 1073741827
   - first: {x: 2, y: -4, z: 0}
     second:
       serializedVersion: 2
@@ -218,10 +218,10 @@ Tilemap:
       m_TileIndex: 9
       m_TileSpriteIndex: 9
       m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
+      m_TileColorIndex: 6
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 1073741827
   - first: {x: 2, y: -3, z: 0}
     second:
       serializedVersion: 2
@@ -363,23 +363,23 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: b92a4a4c39ff9ff429513e957915279d, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: f169b4f79740eca40b6d08c0756ade2f, type: 2}
+    m_Data: {fileID: 11400000, guid: 9e85e7af9dd3fb34ca55688ecb1f6517, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 859b99f4dbaa1c84d8fb223c54772226, type: 2}
+    m_Data: {fileID: 11400000, guid: 057d87de50856fc4d8d4c8d9a2aca4cb, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 137316e880362a94cabb02ca22d2afaf, type: 2}
+    m_Data: {fileID: 11400000, guid: c71ef6739dac9cf4ea93339b9762b359, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 8a8e197b35337a14f9e225fcc9ccfe07, type: 2}
+    m_Data: {fileID: 11400000, guid: a7c6fd8255c71494ea9bd3e859352db0, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: ccbaafdabfd25f348964191eea7f3af1, type: 2}
+    m_Data: {fileID: 11400000, guid: 60b5606f5d98fb747a507220266413cd, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 4d143743703b0e94d9fee7457c2ab9e5, type: 2}
+    m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: 644b61ca19781be40aae71e565d2a707, type: 2}
+    m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: a4c05f872c84e9f4295550a8f471a8b9, type: 2}
+    m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: bad62a71637be3045938114c115a242c, type: 2}
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: a3dacd5b407f30f44a8f7f89241e9541, type: 2}
   - m_RefCount: 1
@@ -426,23 +426,23 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: -1555997675, guid: 81ccbf7323b45d740ab62b8f19967549, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 20281545905992654, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: 1174638213288627343, guid: 16cfdf0a81c8ff94d93c46ef68f77755, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 8125853651410674893, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: 6955123156896868493, guid: 16cfdf0a81c8ff94d93c46ef68f77755, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -40219389, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: 5966002613704864940, guid: 16cfdf0a81c8ff94d93c46ef68f77755, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 988124372, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: -406030790, guid: 16cfdf0a81c8ff94d93c46ef68f77755, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -1471293163, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: -710456275, guid: 16cfdf0a81c8ff94d93c46ef68f77755, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -522528817, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: -681603275, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 2133411679, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: 0}
   - m_RefCount: 1
-    m_Data: {fileID: 105042070, guid: eb591a379c1eb4a6c9b428280f12f3fb, type: 3}
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: -1161783780673320980, guid: 75a88775ca75f4d0090154c882c6f3b2, type: 3}
   - m_RefCount: 1
@@ -499,20 +499,20 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 31
+  - m_RefCount: 27
     m_Data: {r: 1, g: 1, b: 1, a: 1}
+  - m_RefCount: 1
+    m_Data: {r: 0.7472028, g: 0.46591848, b: 0.49639612, a: 1}
+  - m_RefCount: 1
+    m_Data: {r: 0.7150702, g: 0.43653867, b: 0.51397, a: 1}
+  - m_RefCount: 1
+    m_Data: {r: 0.92037994, g: 0.50287914, b: 0.59632826, a: 1}
   - m_RefCount: 0
     m_Data: {r: 1.67e-43, g: 1.67e-43, b: 1.67e-43, a: 1.67e-43}
   - m_RefCount: 0
     m_Data: {r: 1.67e-43, g: 1.67e-43, b: 1.67e-43, a: 1.67e-43}
-  - m_RefCount: 0
-    m_Data: {r: 1.67e-43, g: 1.67e-43, b: 1.67e-43, a: 1.67e-43}
-  - m_RefCount: 0
-    m_Data: {r: 1.67e-43, g: 1.67e-43, b: 1.67e-43, a: 1.67e-43}
-  - m_RefCount: 0
-    m_Data: {r: 1.67e-43, g: 1.67e-43, b: 1.67e-43, a: 1.67e-43}
-  - m_RefCount: 0
-    m_Data: {r: 1.67e-43, g: 1.67e-43, b: 1.67e-43, a: 1.67e-43}
+  - m_RefCount: 1
+    m_Data: {r: 0.70977646, g: 0.49012753, b: 0.544245, a: 1}
   - m_RefCount: 0
     m_Data: {r: 1.67e-43, g: 1.67e-43, b: 1.67e-43, a: 1.67e-43}
   - m_RefCount: 0
@@ -644,7 +644,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &7107582056696121931
+--- !u!114 &861283113918505048
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

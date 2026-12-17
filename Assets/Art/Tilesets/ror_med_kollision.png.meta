@@ -1,13 +1,16 @@
 fileFormatVersion: 2
-guid: eb591a379c1eb4a6c9b428280f12f3fb
+guid: 16cfdf0a81c8ff94d93c46ef68f77755
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 20281545905992654
-    second: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_0"
+      213: 1174638213288627343
+    second: ror_med_kollision_0
   - first:
-      213: 8125853651410674893
-    second: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_1"
+      213: 6955123156896868493
+    second: ror_med_kollision_1
+  - first:
+      213: 5966002613704864940
+    second: ror_med_kollision_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -103,11 +106,11 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_0"
+      name: ror_med_kollision_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 512
+        y: 256
         width: 256
         height: 256
       alignment: 0
@@ -118,18 +121,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ec3f83365fd084000800000000000000
-      internalID: 20281545905992654
+      spriteID: f8c0ba24b372d4010800000000000000
+      internalID: 1174638213288627343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_1"
+      name: ror_med_kollision_1
       rect:
         serializedVersion: 2
         x: 256
-        y: 512
+        y: 256
         width: 256
         height: 256
       alignment: 0
@@ -140,80 +143,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dc4e425e7d4d4c070800000000000000
-      internalID: 8125853651410674893
+      spriteID: d886eef49af858060800000000000000
+      internalID: 6955123156896868493
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_2"
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 512
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9b8c55de107884e8198099b42c838622
-      internalID: -40219389
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_3"
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 256
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9bb9335f9171e4f558cb02d21e12c195
-      internalID: 988124372
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_4"
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 256
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2d6409eb3493842fc8fdf11909d0d040
-      internalID: -1471293163
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_5"
+      name: ror_med_kollision_2
       rect:
         serializedVersion: 2
         x: 512
@@ -226,16 +163,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: c08c52b1bc10144ff9f2b337b22041f8
-      internalID: -522528817
+      spriteID: ca43ee694cf7bc250800000000000000
+      internalID: 5966002613704864940
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_6"
+      name: ror_med_kollision_3
       rect:
         serializedVersion: 2
         x: 0
@@ -250,14 +187,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8801c0d8bab594bf6b07b2ac8a6c77f6
-      internalID: -681603275
+      spriteID: 4d112580fb501a144b1b4e055324836c
+      internalID: -406030790
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_7"
+      name: ror_med_kollision_4
       rect:
         serializedVersion: 2
         x: 256
@@ -272,30 +209,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 62df4f0f0def440af8183c4ea498b97d
-      internalID: 2133411679
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_8"
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 0
-        width: 256
-        height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7cce1125fc4fc4b38bba5af2a5febad3
-      internalID: 105042070
+      spriteID: 261eb19d84456844fbb81a87c97baeda
+      internalID: -710456275
       vertices: []
       indices: 
       edges: []
@@ -304,7 +219,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f69c3700ab0f24aeb9266f8e0ab1b4a9
+    spriteID: 08fa7ba08694a184e8953884c52c66fe
     internalID: 0
     vertices: []
     indices: 
@@ -314,17 +229,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":3.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":2.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_0": 20281545905992654
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_1": 8125853651410674893
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_2": -40219389
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_3": 988124372
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_4": -1471293163
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_5": -522528817
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_6": -681603275
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_7": 2133411679
-      "Framgrundsro\u0308r-Unity test_Sta\u0308dad_fixat glipor_8": 105042070
+      ror_med_kollision_0: 1174638213288627343
+      ror_med_kollision_1: 6955123156896868493
+      ror_med_kollision_2: 5966002613704864940
+      ror_med_kollision_3: -406030790
+      ror_med_kollision_4: -710456275
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
