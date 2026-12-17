@@ -63,7 +63,7 @@ MonoBehaviour:
   wallDetectCollider: {fileID: 1228150788162537612}
   wallDetectLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 9
   spinnyBlades: {fileID: 5108911028443283707}
   modulateSprites:
   - {fileID: 1918568809143408911}
