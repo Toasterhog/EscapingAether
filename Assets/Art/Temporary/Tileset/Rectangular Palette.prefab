@@ -628,13 +628,13 @@ Tilemap:
   - m_RefCount: 36
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.79110104, g: 0.44867596, b: 0.4766589, a: 1}
+    m_Data: {r: 0.9034945, g: 0.5302871, b: 0.6478741, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.91277206, g: 0.6237825, b: 0.6786084, a: 1}
+    m_Data: {r: 0.89669245, g: 0.5050542, b: 0.5409019, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.8919615, g: 0.44729018, b: 0.59328276, a: 1}
+    m_Data: {r: 0.72899693, g: 0.39153624, b: 0.473498, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.95956033, g: 0.5473339, b: 0.5841658, a: 1}
+    m_Data: {r: 0.868927, g: 0.5153084, b: 0.6252482, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -760,7 +760,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &3678548319279220302
+--- !u!114 &3719394287858072118
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
