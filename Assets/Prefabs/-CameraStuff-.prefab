@@ -169,13 +169,13 @@ MonoBehaviour:
     _tgt: 0
     tgtMull: 1
     spd: 0.2
-    interpolationMode: 5
+    interpolationMode: 3
   Vtail:
     val: 0
     _tgt: 0
     tgtMull: 1
     spd: 0.2
-    interpolationMode: 2
+    interpolationMode: 3
 --- !u!1 &4323927939511216040
 GameObject:
   m_ObjectHideFlags: 0
