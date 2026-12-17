@@ -24,7 +24,6 @@ namespace PlayerStates
         protected override void OnEnter()
         {
             ctx.body.gravityScale = GravityScale;
-            ctx.spriteRenderer.color = Color.darkSeaGreen;
             ctx.animator.Play("jump");
             jumpSound.Play();
             ctx.Velocity.y = JumpForce;

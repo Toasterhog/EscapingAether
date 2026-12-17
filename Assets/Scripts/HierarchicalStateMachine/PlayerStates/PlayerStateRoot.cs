@@ -14,7 +14,7 @@ namespace PlayerStates
         
         protected override void OnEnter()
         {
-            ctx.spriteRenderer.color = Color.gray;
+            ctx.spriteRenderer.color = Color.white;
         }
 
         public override State GetInitialState() => ctx.Grounded? grounded : airborne;

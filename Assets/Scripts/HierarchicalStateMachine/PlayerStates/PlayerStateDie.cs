@@ -19,7 +19,6 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
-            ctx.spriteRenderer.color = Color.black;
             ctx.animator.Play("idle");
             ctx.Velocity = Vector2.zero;
             ctx.body.gravityScale = 0f;

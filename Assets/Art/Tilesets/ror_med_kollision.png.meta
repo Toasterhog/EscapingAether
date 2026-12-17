@@ -118,8 +118,16 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 128, y: 58}
+        - {x: 61, y: 57}
+        - {x: 57, y: 128}
+        - {x: -59, y: 128}
+        - {x: -61, y: 59}
+        - {x: -128, y: 59}
+        - {x: -128, y: -57}
+        - {x: 128, y: -57}
+      tessellationDetail: 0
       bones: []
       spriteID: f8c0ba24b372d4010800000000000000
       internalID: 1174638213288627343
@@ -140,8 +148,20 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 61, y: -61}
+        - {x: 128, y: -60}
+        - {x: 127, y: 57}
+        - {x: 60, y: 55}
+        - {x: 56, y: 128}
+        - {x: -72, y: 128}
+        - {x: -71, y: 57}
+        - {x: -128, y: 58}
+        - {x: -128, y: -59}
+        - {x: -59, y: -56}
+        - {x: -58, y: -128}
+        - {x: 59, y: -127}
+      tessellationDetail: 0
       bones: []
       spriteID: d886eef49af858060800000000000000
       internalID: 6955123156896868493
@@ -162,8 +182,16 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 37, y: -22}
+        - {x: 57, y: 17}
+        - {x: 57, y: 128}
+        - {x: -59, y: 128}
+        - {x: -60, y: 61}
+        - {x: -128, y: 61}
+        - {x: -128, y: -58}
+        - {x: -12, y: -56}
+      tessellationDetail: 0
       bones: []
       spriteID: ca43ee694cf7bc250800000000000000
       internalID: 5966002613704864940
@@ -184,7 +212,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 128, y: 57}
+        - {x: -128, y: 57}
+        - {x: -128, y: -58}
+        - {x: 128, y: -58}
       tessellationDetail: 0
       bones: []
       spriteID: 4d112580fb501a144b1b4e055324836c
@@ -206,7 +238,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 127, y: 57}
+        - {x: -54, y: 52}
+        - {x: -54, y: -52}
+        - {x: 127, y: -58}
       tessellationDetail: 0
       bones: []
       spriteID: 261eb19d84456844fbb81a87c97baeda
