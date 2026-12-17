@@ -11,10 +11,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="eae64df8-fd0c-4881-b0d3-4c36d0bcebbc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_0.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_0.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_1.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_1.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_2.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_2.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_3.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_3.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_4.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_4.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_5.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_5.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_6.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_6.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_7.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_7.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_8.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Tilesets/svart_tileset_8.asset.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.EscapingAether/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/Mechanical Demo SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/Mechanical Demo SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/Steam Punk Flyer SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/Steam Punk Flyer SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CameraFollow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CameraFollow.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/Temporary/Tileset/Rectangular Palette.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/Temporary/Tileset/Rectangular Palette.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/EngineRoom.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/EngineRoom.unity" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
