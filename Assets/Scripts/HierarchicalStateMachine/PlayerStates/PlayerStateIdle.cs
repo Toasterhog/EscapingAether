@@ -15,7 +15,6 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
-            ctx.spriteRenderer.color = Color.dodgerBlue;
             ctx.animator.Play("idle");
             ctx.Velocity = Vector2.zero;
         }

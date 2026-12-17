@@ -41,10 +41,7 @@ namespace PlayerStates
             }
             
         }
-        protected override void OnEnter()
-        {
-            ctx.spriteRenderer.color = Color.gray;
-        }
+        
 
         public override State GetInitialState() => ctx.Velocity.x == 0 ? idle : walk;
         public override State[] GetCildStates()

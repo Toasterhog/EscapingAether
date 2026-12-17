@@ -29,18 +29,17 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
-            ctx.spriteRenderer.color = Color.orange;
             enterTime = Time.time;
             velocityForThisDash =  new Vector2(ctx.FaceDirection * Speed, 0);
             ctx.animator.Play("dash");
-            (ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 0.9f);
+            //(ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 0.9f);
             DashSound.Play();
         }
 
         protected override void OnExit()
         {
             ctx.Velocity = Vector2.zero;
-            (ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 1.8f);
+            //(ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 1.8f);
         }
 
         public bool AllowedToEnter()

@@ -35,7 +35,7 @@ namespace PlayerStates
         {
             ctx.body.gravityScale = GravityScale;
             ctx.Velocity.y = ClimbSpeed;
-            ctx.spriteRenderer.color = Color.pink;
+            ctx.animator.Play("Climb");
         }
 
     }

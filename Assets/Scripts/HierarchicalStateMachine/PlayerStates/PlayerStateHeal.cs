@@ -30,7 +30,6 @@ namespace PlayerStates
 
         protected override void OnEnter()
         {
-            ctx.spriteRenderer.color = Color.deepPink;
             ctx.animator.Play("jump");
             ctx.Velocity = Vector2.zero;
             _particleSystem.Play();

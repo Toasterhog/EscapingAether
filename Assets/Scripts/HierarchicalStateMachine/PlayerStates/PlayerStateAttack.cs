@@ -22,7 +22,6 @@ namespace PlayerStates
         {
             enterTime = Time.time;
             ctx.body.gravityScale = GravityScale;
-            ctx.spriteRenderer.color = Color.tomato;
             ctx.animator.Play("attack");
             PlayerAttack pa = ctx.attackScript;
             pa.HitPos.localPosition = new Vector3(1 * ctx.FaceDirection, 0, 0); 

@@ -17,7 +17,6 @@ namespace PlayerStates
         protected override void OnEnter()
         {
             ctx.body.gravityScale = GravityScale;
-            ctx.spriteRenderer.color = Color.limeGreen;
             ctx.animator.Play("fall");
         }
         

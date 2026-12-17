@@ -52,10 +52,7 @@ namespace PlayerStates
             ctx.ApplyMoeveX(ctx.Xinput * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveAirFriction);
             ctx.FaceTowardMoveInput();
         }
-        protected override void OnEnter()
-        {
-            ctx.spriteRenderer.color = Color.gray;
-        }
+        
         protected override void OnExit()
         {
             ctx.body.gravityScale = 1f;
