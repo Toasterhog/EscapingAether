@@ -7,25 +7,22 @@ public class HudIconRow : MonoBehaviour
 {
     public GameObject canvas;
     [FormerlySerializedAs("healthIcon")] public GameObject Icon;
-    [FormerlySerializedAs("healthIcons")] private GameObject[] IconArray = new  GameObject[0];
+    [FormerlySerializedAs("healthIcons")] private readonly List<GameObject> iconList = new();
 
     public void SetAmountDisplayed(int num)
     {
-        if(IconArray.Length < num)
+        Debug.Log("set icon num: "+num);
+        for (int i = iconList.Count; i < num; i = iconList.Count)
         {
-            Debug.Log("set disp health run more array capacity, num: " + num+ " arr len: "+IconArray.Length);
-            IconArray = new GameObject[num];
-            for (int i = 0; i < IconArray.Length; i++)
-            {
-                IconArray[i] = Instantiate(Icon);
-                IconArray[i].transform.SetParent(canvas.transform);
-                RectTransform rt = IconArray[i].GetComponent<RectTransform>();
-                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x +(30+10)*i, rt.anchoredPosition.y);
-            }
+            GameObject ic = Instantiate(Icon);
+            RectTransform rt = ic.GetComponent<RectTransform>();
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x +(30+10)*i, rt.anchoredPosition.y);
+            ic.transform.SetParent(canvas.transform);
+            iconList.Add(ic);
         }
-        for (int i = 0; i < IconArray.Length; i++)
+        for (int i = 0; i < iconList.Count; i++)
         {
-            IconArray[i].SetActive(i < num);
+            iconList[i].SetActive(i < num);
         }
     }
 
