@@ -5,9 +5,8 @@ public class EnemyAttack : MonoBehaviour
     public int Damage = 1;
     public Transform HitPos;
     public LayerMask HitLayers;
-    private PlayerHealth playerheathscript;
+    private Health playerheathscript;
     [SerializeField] private string TagToAtack;
-    private TagHandle tagHandle;
     public bool DoesContactDamage = true;
 
     public void Attack()
@@ -17,7 +16,7 @@ public class EnemyAttack : MonoBehaviour
         {
             if (hit.gameObject.CompareTag(TagToAtack))
             {
-                if(playerheathscript == null)  playerheathscript = hit.gameObject.GetComponent<PlayerHealth>();
+                if(playerheathscript == null)  playerheathscript = hit.gameObject.GetComponent<Health>();
                 playerheathscript.TakeDamage(Damage);
             }
         }
@@ -34,7 +33,7 @@ public class EnemyAttack : MonoBehaviour
         if (!DoesContactDamage) return;
         if (collision.gameObject.CompareTag(TagToAtack))
         {
-            playerheathscript = collision.gameObject.GetComponent<PlayerHealth>();
+            playerheathscript = collision.gameObject.GetComponent<Health>();
             if (playerheathscript == null)
             {
                 Debug.LogWarning("canf find component health on health-tagged obj");
@@ -54,15 +53,9 @@ public class EnemyAttack : MonoBehaviour
     //     }
     // }
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    // void Start()
+    // {
+    //     if(TagToAtack is null) Debug.LogWarning("tagToAttack not set in enemyattack");
+    // }
+    
 }

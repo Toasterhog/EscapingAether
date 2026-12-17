@@ -4,11 +4,7 @@ namespace PickerbotStates
 {
     public class PickerBotCore : EnemyCore<PickerbotStateRoot>
 {
-    public float FaceDirection
-    {
-        get => transform.localScale.x < 0 ? -1 : 1;
-        set => transform.localScale = new Vector3(value < 0 ? -1f : 1f, 1, 1);
-    }
+    
     public Transform Target;
     public float signedDistanceToTarget => Target.position.x - transform.position.x;
     
@@ -29,8 +25,9 @@ namespace PickerbotStates
     
     public override void Start()
     {
-        Target  = GameObject.FindGameObjectWithTag("Player").transform;
         base.Start();
+        Target  = GameObject.FindGameObjectWithTag("Player").transform;
+        healthScript.DieEvent.AddListener( () => {Root.ChangeState(Root.die);});
     }
 
     public void ApplyWalkSpeed(float walkSpeed, float accel = 4f)
@@ -39,7 +36,7 @@ namespace PickerbotStates
         TrackAnimator.speed = Mathf.Abs(Velocity.x);
     }
 
-    public void Modulate(Color color)
+    public override void Modulate(Color color)
     {
         foreach(SpriteRenderer sr in modulateSprites)
         {

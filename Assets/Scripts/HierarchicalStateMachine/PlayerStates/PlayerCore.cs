@@ -16,7 +16,7 @@ public class PlayerCore : MonoBehaviour
     public Animator animator;
     public AudioSource audioSource;
     public PlayerAttack attackScript;
-    public PlayerHealth playerHealthScript;
+    public Health playerHealthScript;
     public CogInventory cogInventory;
     
     [HideInInspector] public bool Grounded;
@@ -41,9 +41,9 @@ public class PlayerCore : MonoBehaviour
         Root.Enter();
         Root.ChangeState(Root);
         Debug.Log("playerHealthScript" + playerHealthScript);
-        playerHealthScript.DieAction += () => { Root.ChangeState(Root.die); };
-        //playerHealthScript.HurtAction += () => { Root.ChangeState(Root.hurt); };
-        playerHealthScript.HurtAction += () => { spriteRenderer.color = Color.red; Root.hurt.HurtSound.Play();};
+        playerHealthScript.DieEvent.AddListener(() => { Root.ChangeState(Root.die); });
+        playerHealthScript.HurtEvent.AddListener(() => { spriteRenderer.color = Color.red; Root.hurt.HurtSound.Play(); });
+        playerHealthScript.NotImmuneAnymoreEvent.AddListener(() => { spriteRenderer.color = Color.white; });
         
     }
     

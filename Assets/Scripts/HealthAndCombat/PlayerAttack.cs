@@ -15,9 +15,17 @@ public class PlayerAttack : MonoBehaviour
         Debug.Log("player attack run hits: "+ hits.Length);
         foreach (Collider2D hit in hits)
         {
+            if (!hit.CompareTag(TagToAtack)) return;
             IHealth healthScript = hit.gameObject.GetComponent<Health>();
-            Debug.Log("player attack run healthScript "+healthScript);
-            healthScript?.TakeDamage(Damage);
+            if (healthScript is not null)
+            {
+                healthScript.TakeDamage(Damage);
+            }
+            else
+            {
+                healthScript = hit.gameObject.GetComponentInParent<Health>();
+                healthScript?.TakeDamage(Damage);
+            }
         }
     }
 

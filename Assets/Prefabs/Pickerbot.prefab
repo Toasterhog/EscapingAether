@@ -833,11 +833,11 @@ GameObject:
   - component: {fileID: 5029617949919938483}
   - component: {fileID: 1144427745438577582}
   - component: {fileID: 3949639534064876751}
-  - component: {fileID: 7760200776885170534}
   - component: {fileID: 789263541294854743}
+  - component: {fileID: 3730613818996973714}
   m_Layer: 0
   m_Name: Pickerbot
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -990,46 +990,19 @@ MonoBehaviour:
   spriteRenderer: {fileID: 7622739076516484701}
   animator: {fileID: 6028913242641066667}
   attackScript: {fileID: 789263541294854743}
-  healthScript: {fileID: 7760200776885170534}
+  healthScript: {fileID: 3730613818996973714}
   Velocity: {x: 0, y: 0}
   Target: {fileID: 0}
+  modulateSprites:
+  - {fileID: 6358372954061110457}
+  - {fileID: 7622739076516484701}
+  - {fileID: 9022550157177898718}
+  - {fileID: 7475014847644506756}
   PickAnimator: {fileID: 6028913242641066667}
   TrackAnimator: {fileID: 8793576833797246949}
   FriendlyHeadSprite: {fileID: -3772766623975977411, guid: 2c002acb18bc49843a1b03cbf3b55c7b, type: 3}
   AggressiveHeadSprite: {fileID: 7089178683293078984, guid: 16ac3fc4a5adfd440a7a4e2d4e025091, type: 3}
   HeadSpriteRenderer: {fileID: 9022550157177898718}
---- !u!114 &7760200776885170534
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7563213355599807344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ec6513dcfc267f4e9cf60ee80226a7d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  MaxHealth: 3
-  ImmuneDuration: 0.25
-  DieEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7563213355599807344}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  HurtEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &789263541294854743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1049,6 +1022,35 @@ MonoBehaviour:
     m_Bits: 1
   TagToAtack: Player
   DoesContactDamage: 0
+--- !u!114 &3730613818996973714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7563213355599807344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c17d5f7c7d941188b088f664e804208, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  MaxHealth: 3
+  ImmuneDuration: 0.75
+  DieEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HurtEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HealEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HealthAmountEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  NotImmuneAnymoreEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &9219003004497510617
 GameObject:
   m_ObjectHideFlags: 0

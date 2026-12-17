@@ -1,9 +1,7 @@
 using EnemyStates;
 using UnityEngine;
 
-
-
-    public class EnemyCore<RootType> : MonoBehaviour where RootType : State
+public class EnemyCore<RootType> : MonoBehaviour where RootType : State
 {
     public RootType Root;
     
@@ -15,8 +13,18 @@ using UnityEngine;
     
     [HideInInspector] public Vector2 Velocity;
     
+    public float FaceDirection
+    {
+        get => transform.localScale.x < 0 ? -1 : 1;
+        set => transform.localScale = new Vector3(value < 0 ? -1f : 1f, 1, 1);
+    }
+    
     public virtual void Start()
     {
+        healthScript ??= GetComponent<Health>();
+        healthScript.HurtEvent.AddListener( () => Modulate(Color.red));
+        healthScript.NotImmuneAnymoreEvent.AddListener(() => Modulate(Color.white));
+        
         Root.Init(this);
         Root.Enter();
         Root.ChangeState(Root);
@@ -28,6 +36,11 @@ using UnityEngine;
         Root.Process();
         Root.Transition();
         body.linearVelocity = Velocity;
+    }
+
+    public virtual void Modulate(Color color)
+    {
+        spriteRenderer.color = color;
     }
    
 

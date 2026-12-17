@@ -9,14 +9,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5371077218401142438}
+  - component: {fileID: 129572787757564063}
   - component: {fileID: 1918568809143408911}
   - component: {fileID: 4583956062754558435}
   - component: {fileID: 666835070468266416}
   - component: {fileID: 9160238537468516003}
   - component: {fileID: 3634673744332078692}
   - component: {fileID: 7320839721368515385}
-  - component: {fileID: 1535610005762162793}
-  - component: {fileID: 129572787757564063}
+  - component: {fileID: 2844561790389245056}
   m_Layer: 0
   m_Name: Goomba
   m_TagString: Enemy
@@ -41,6 +41,33 @@ Transform:
   - {fileID: 3822431466327645810}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &129572787757564063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1975899452244511224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe0b890d4533479693fc7a1dcdd9e08d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStates.GoombaCore
+  Root: {fileID: 81069112225397081}
+  body: {fileID: 4583956062754558435}
+  spriteRenderer: {fileID: 1918568809143408911}
+  animator: {fileID: 0}
+  attackScript: {fileID: 7320839721368515385}
+  healthScript: {fileID: 2844561790389245056}
+  Velocity: {x: 0, y: 0}
+  wallDetectCollider: {fileID: 1228150788162537612}
+  wallDetectLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  spinnyBlades: {fileID: 5108911028443283707}
+  modulateSprites:
+  - {fileID: 1918568809143408911}
+  - {fileID: 6148389315626652168}
 --- !u!212 &1918568809143408911
 SpriteRenderer:
   serializedVersion: 2
@@ -241,7 +268,7 @@ MonoBehaviour:
     m_Bits: 1
   TagToAtack: Player
   DoesContactDamage: 1
---- !u!114 &1535610005762162793
+--- !u!114 &2844561790389245056
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -250,11 +277,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1975899452244511224}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ec6513dcfc267f4e9cf60ee80226a7d, type: 3}
+  m_Script: {fileID: 11500000, guid: 1c17d5f7c7d941188b088f664e804208, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  MaxHealth: 5
-  ImmuneDuration: 0.25
+  MaxHealth: 3
+  ImmuneDuration: 0.75
   DieEvent:
     m_PersistentCalls:
       m_Calls:
@@ -273,25 +300,15 @@ MonoBehaviour:
   HurtEvent:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &129572787757564063
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975899452244511224}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe0b890d4533479693fc7a1dcdd9e08d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyStates.GoombaCore
-  Root: {fileID: 81069112225397081}
-  body: {fileID: 4583956062754558435}
-  spriteRenderer: {fileID: 1918568809143408911}
-  animator: {fileID: 0}
-  attackScript: {fileID: 7320839721368515385}
-  healthScript: {fileID: 1535610005762162793}
-  Velocity: {x: 0, y: 0}
+  HealEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HealthAmountEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  NotImmuneAnymoreEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2990749274841013292
 GameObject:
   m_ObjectHideFlags: 0
@@ -338,11 +355,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad701b66001e4f2db7cf2dcad20f22fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStates.GoombaStateWalk
-  wallDetectCollider: {fileID: 1228150788162537612}
-  wallDetectLayer:
-    serializedVersion: 2
-    m_Bits: 9
-  spinnyBlades: {fileID: 5108911028443283707}
   moveSpeed: 5
   moveAcceleration: 2
   moveTurnAroundAccleration: 4
