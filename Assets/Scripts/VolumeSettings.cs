@@ -9,6 +9,12 @@ public class VolumeSettings : MonoBehaviour
     [SerializeField] private Slider MusicSlider;
     [SerializeField] private Slider SoundSlider;
 
+    private void Start()
+    {
+        SetMainVolume();
+        SetMusicVolume();
+        SetSoundVolume();
+    }
     public void SetMainVolume()
     {
         float volume = MainSlider.value;
