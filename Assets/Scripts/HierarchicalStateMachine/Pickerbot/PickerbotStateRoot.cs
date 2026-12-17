@@ -9,10 +9,7 @@ namespace PickerbotStates
         public PickerbotStateChase chase;
         public PickerbotStateDie die;
         
-        protected override void OnEnter()
-        {
-            ctx.spriteRenderer.color = Color.gray;
-        }
+       
     
         public override State GetInitialState() => wander;
         public override State[] GetCildStates()

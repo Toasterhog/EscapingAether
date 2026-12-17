@@ -27,7 +27,6 @@ namespace PickerbotStates
 
         protected override void OnEnter()
         {
-            ctx.spriteRenderer.color = Color.orangeRed;
             ctx.PickAnimator.Play("WalkAggressive");
         }
     }

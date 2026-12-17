@@ -33,7 +33,6 @@ namespace PickerbotStates
         {
             enterTime = Time.time;
             stateDuration = Random.Range(stateDurationRange.x, stateDurationRange.y);
-            ctx.spriteRenderer.color = Color.blueViolet;
             SetDirectin(ctx.FaceDirection);
             ctx.PickAnimator.Play("WalkFriendly");
         }

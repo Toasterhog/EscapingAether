@@ -68,7 +68,6 @@ namespace PickerbotStates
         {
             enterStateTime = Time.time;
             stateDuration = Random.Range(stateDurationRange.x, stateDurationRange.y);
-            ctx.spriteRenderer.color = new Color(0.4f, 0.5f, 1f);
             ctx.PickAnimator.Play("Idle");
         }
     }

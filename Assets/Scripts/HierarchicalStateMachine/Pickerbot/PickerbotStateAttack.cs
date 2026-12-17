@@ -15,7 +15,6 @@ namespace PickerbotStates
         }
         protected override void OnEnter()
         {
-            ctx.spriteRenderer.color = Color.red;
             enterTime = Time.time;
             ctx.PickAnimator.Play("Peck");
         }

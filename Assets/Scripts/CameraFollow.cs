@@ -126,58 +126,58 @@ public class CameraFollow : MonoBehaviour
     private Vector2 bottomRight;
     private Vector2 halfCameraSize;
     
-    // void Update()
-    // {
-    //     
-    //     Hoffset.tgt = playerFacingDirection;
-    //     Voffset.tgt = moveInput.y;
-    //     Hoffset.Do();
-    //     Voffset.Do();
-    //     
-    //     Htail.tgt = player.x + Hoffset.val;
-    //     Vtail.tgt = player.y + Voffset.val;
-    //     Htail.Do();
-    //     Vtail.Do();
-    //     //float idc = Htail.tgt < Htail.val ? Htail.Tan() : Htail.SquaredInterpolation();
-    //     
-    //     
-    //     //_camera = new Vector3(Htail.val, Vtail.val, -10f);
-    //     Vector2 result = new Vector2(Htail.val, Vtail.val + VerticalConstantOffset);
-    //     result.x = Mathf.Clamp(result.x, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
-    //     result.y = Mathf.Clamp(result.y, topLeft.y - halfCameraSize.y, bottomRight.y + halfCameraSize.y);
-    //     transform.position = result;
-    //
-    // }
     void Update()
     {
-        Htail.tgt = player.x;
-        Vtail.tgt = player.y;
-        Htail.Do();
-        Vtail.Do();
-
-        Hoffset._tgt = playerFacingDirection * Hoffset.tgtMull + Htail.val;
-        Voffset._tgt = moveInput.y * Voffset.tgtMull + VerticalConstantOffset + Vtail.val;
-        Vector2 clamped = ClampToBoundsVector(Hoffset._tgt, Voffset._tgt);
-        Hoffset._tgt = clamped.x;
-        Voffset._tgt = clamped.y;
+        
+        Hoffset.tgt = playerFacingDirection;
+        Voffset.tgt = moveInput.y;
         Hoffset.Do();
         Voffset.Do();
-
-        // Vector2 somevec = new Vector2(Htail.val + Hoffset.val, Vtail.val + Voffset.val + VerticalConstantOffset);
-        // Vector2 clamped = ClampToBoundsVector(somevec.x, somevec.y);
         
-        
+        Htail.tgt = player.x + Hoffset.val;
+        Vtail.tgt = player.y + Voffset.val;
+        Htail.Do();
+        Vtail.Do();
         //float idc = Htail.tgt < Htail.val ? Htail.Tan() : Htail.SquaredInterpolation();
         
         
         //_camera = new Vector3(Htail.val, Vtail.val, -10f);
-        // Vector2 result = new Vector2(Htail.val, Vtail.val + VerticalConstantOffset);
-        // result.x = Mathf.Clamp(result.x, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
-        // result.y = Mathf.Clamp(result.y, topLeft.y - halfCameraSize.y, bottomRight.y + halfCameraSize.y);
-        Vector2 result = new Vector2( Hoffset.val, Voffset.val);
+        Vector2 result = new Vector2(Htail.val, Vtail.val + VerticalConstantOffset);
+        result.x = Mathf.Clamp(result.x, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
+        result.y = Mathf.Clamp(result.y, topLeft.y - halfCameraSize.y, bottomRight.y + halfCameraSize.y);
         transform.position = result;
-
+    
     }
+    // void Update()
+    // {
+    //     Htail.tgt = player.x;
+    //     Vtail.tgt = player.y;
+    //     Htail.Do();
+    //     Vtail.Do();
+    //
+    //     Hoffset._tgt = playerFacingDirection * Hoffset.tgtMull + Htail.val;
+    //     Voffset._tgt = moveInput.y * Voffset.tgtMull + VerticalConstantOffset + Vtail.val;
+    //     Vector2 clamped = ClampToBoundsVector(Hoffset._tgt, Voffset._tgt);
+    //     Hoffset._tgt = clamped.x;
+    //     Voffset._tgt = clamped.y;
+    //     Hoffset.Do();
+    //     Voffset.Do();
+    //
+    //     // Vector2 somevec = new Vector2(Htail.val + Hoffset.val, Vtail.val + Voffset.val + VerticalConstantOffset);
+    //     // Vector2 clamped = ClampToBoundsVector(somevec.x, somevec.y);
+    //     
+    //     
+    //     //float idc = Htail.tgt < Htail.val ? Htail.Tan() : Htail.SquaredInterpolation();
+    //     
+    //     
+    //     //_camera = new Vector3(Htail.val, Vtail.val, -10f);
+    //     // Vector2 result = new Vector2(Htail.val, Vtail.val + VerticalConstantOffset);
+    //     // result.x = Mathf.Clamp(result.x, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
+    //     // result.y = Mathf.Clamp(result.y, topLeft.y - halfCameraSize.y, bottomRight.y + halfCameraSize.y);
+    //     Vector2 result = new Vector2( Hoffset.val, Voffset.val);
+    //     transform.position = result;
+    //
+    // }
 
     // private void OnDrawGizmos()
     // {
