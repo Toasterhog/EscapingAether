@@ -16,7 +16,7 @@ namespace PickerbotStates
 
         protected override void OnProcess()
         {
-            ctx.Velocity.x = direction * speed;
+            ctx.ApplyWalkSpeed( direction * speed);
             if (enterTime + stateDuration < Time.time)
             {
                 ChangeState(idleState);
@@ -36,7 +36,6 @@ namespace PickerbotStates
             ctx.spriteRenderer.color = Color.blueViolet;
             SetDirectin(ctx.FaceDirection);
             ctx.PickAnimator.Play("WalkFriendly");
-            ctx.TrackAnimator.speed = speed;
         }
 
         void start()

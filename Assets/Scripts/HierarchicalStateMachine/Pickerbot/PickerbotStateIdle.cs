@@ -60,6 +60,7 @@ namespace PickerbotStates
                 flipTime = Time.time + Random.Range(flipTimeRandomRange.x,flipTimeRandomRange.y);
                 ctx.FaceDirection = -ctx.FaceDirection;
             }
+            ctx.ApplyWalkSpeed(0);
         }
         
 
@@ -68,9 +69,7 @@ namespace PickerbotStates
             enterStateTime = Time.time;
             stateDuration = Random.Range(stateDurationRange.x, stateDurationRange.y);
             ctx.spriteRenderer.color = new Color(0.4f, 0.5f, 1f);
-            ctx.Velocity = Vector2.zero;
             ctx.PickAnimator.Play("Idle");
-            ctx.TrackAnimator.speed = 0;
         }
     }
 }

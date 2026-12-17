@@ -1,58 +1,64 @@
+using System;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class Health : MonoBehaviour, IHealth
 {
     public int MaxHealth = 3;
-    public float ImmuneDuration = 0.25f;
-    
     private int health;
-    private float immuneUntill = 0f;
+    public float ImmuneDuration = 0.75f;
+    
+    public UnityEvent DieEvent = new();
+    public UnityEvent HurtEvent = new();
+    public UnityEvent HealEvent = new();
+    public UnityEvent<int> HealthAmountEvent = new(); //for HUD
+    public UnityEvent NotImmuneAnymoreEvent = new();
 
-    public UnityEvent DieEvent;
-    public UnityEvent HurtEvent;
-
-    private bool CanTakeDamage()
-    {
-        return immuneUntill < Time.time;
-    }
-
-    private void SetImmune(float duration)
-    {
-        immuneUntill = Time.time + duration;
-    }
+    public bool Immune { get; set; }
+    private SimpleTimer timer;
 
     public void TakeDamage(int damage)
     {
-        if (CanTakeDamage())
+        if (!Immune && health > 0)
         {
             if(damage <= 0) Debug.LogWarning("taking negative or zero damage?!");
             health -= damage;
             if (health <= 0)
             {
                 health = 0;
-                DieEvent?.Invoke();
-                Debug.Log("enemy die");
+                DieEvent.Invoke();
+                HealthAmountEvent.Invoke(health);
             }
             else
             {
-                SetImmune(ImmuneDuration);
-                HurtEvent?.Invoke();
-                Debug.Log("enemy hurt");
+                Immune = true;
+                HurtEvent.Invoke();
+                HealthAmountEvent.Invoke(health);
+                timer.StartTimer(ImmuneDuration);
             }
         }
     }
-
-    public void Heal(int heal)
+    public void Heal(int heal = 1)
     {
         if (heal > 0)
         {
             health = Mathf.Min(MaxHealth, health + heal);
+            HealEvent?.Invoke();
+            HealthAmountEvent.Invoke(health);
         }
         else Debug.LogWarning("healing negative or zero amount?!");
+    }
+
+    public bool CanHeal(int amount = 1)
+    {
+        return health + amount <= MaxHealth;
     }
     void Start()
     {
         health = MaxHealth;
+        timer = gameObject.AddComponent<SimpleTimer>();
+        timer.TimeOutAction += () => { Immune = false; NotImmuneAnymoreEvent?.Invoke(); };
+        HealthAmountEvent.Invoke(health);
     }
 }

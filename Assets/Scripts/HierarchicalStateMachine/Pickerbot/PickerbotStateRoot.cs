@@ -7,7 +7,6 @@ namespace PickerbotStates
     {
         public PickerbotStateWander wander;
         public PickerbotStateChase chase;
-        //public PickerbotStateFall fall;
         public PickerbotStateDie die;
         
         protected override void OnEnter()
