@@ -86,8 +86,13 @@ public struct LerpTrio
     {
         const float callibrator = 4f;
         float s = spd * callibrator * Time.deltaTime;
+        if (s < 0.001f) return val;
         val = Mathf.Atan((val - tgt) * s) / (s * 1.1f) + tgt;
-        if (float.IsNaN(val)) val = 6767;
+        if (float.IsNaN(val))
+        {
+            val = 6767;
+            Debug.LogError("Tan interp camera is dividing by zero");
+        } 
         return val;
     }
     public float Instant()
@@ -126,7 +131,7 @@ public class CameraFollow : MonoBehaviour
     private Vector2 bottomRight;
     private Vector2 halfCameraSize;
     
-    void Update()
+    void FixedUpdate()
     {
         
         Hoffset.tgt = playerFacingDirection;
@@ -144,11 +149,11 @@ public class CameraFollow : MonoBehaviour
         //_camera = new Vector3(Htail.val, Vtail.val, -10f);
         Vector2 result = new Vector2(Htail.val, Vtail.val + VerticalConstantOffset);
         result.x = Mathf.Clamp(result.x, topLeft.x + halfCameraSize.x, bottomRight.x - halfCameraSize.x);
-        result.y = Mathf.Clamp(result.y, topLeft.y - halfCameraSize.y, bottomRight.y + halfCameraSize.y);
+        result.y = Mathf.Clamp(result.y, bottomRight.y + halfCameraSize.y, topLeft.y - halfCameraSize.y);
         transform.position = result;
     
     }
-    // void Update()
+    // void FixedUpdate()
     // {
     //     Htail.tgt = player.x;
     //     Vtail.tgt = player.y;

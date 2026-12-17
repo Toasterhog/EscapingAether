@@ -542,7 +542,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d0203faf59548aaa595c74d83916f21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurtleStates.TurtleStateHide
-  StateDuration: 3.35
+  StateDurationRange: {x: 1, y: 4}
 --- !u!114 &1294320220615130015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -555,7 +555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029230d1d90947428c948eb660165bbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurtleStates.TurtleStateWalk
-  StateDuration: 5.04
+  StateDurationRange: {x: 0.5, y: 10}
 --- !u!1 &8930359927543499376
 GameObject:
   m_ObjectHideFlags: 0

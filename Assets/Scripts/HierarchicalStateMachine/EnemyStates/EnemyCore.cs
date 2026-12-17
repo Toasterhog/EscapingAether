@@ -16,9 +16,14 @@ public class EnemyCore<RootType> : MonoBehaviour where RootType : State
     public float FaceDirection
     {
         get => transform.localScale.x < 0 ? -1 : 1;
-        set => transform.localScale = new Vector3(value < 0 ? -1f : 1f, 1, 1);
+        set
+        {
+            Vector3 t = transform.localScale;
+            t.x = Mathf.Abs(t.x) * Mathf.Sign(value);
+            transform.localScale = t;
+        }
     }
-    
+
     public virtual void Start()
     {
         healthScript ??= GetComponent<Health>();

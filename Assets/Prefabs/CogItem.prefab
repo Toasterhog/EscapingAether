@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6756218321789225701, guid: d252b2b047a507e41b7e5779cb7a7644, type: 3}
+  m_Sprite: {fileID: -6534937502568442560, guid: 4a899f9faa08e804eaf4fc58d591153d, type: 3}
   m_Color: {r: 0.6886792, g: 0.5196456, b: 0.38656995, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -145,7 +145,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3679888280763274842}
   m_Father: {fileID: 0}

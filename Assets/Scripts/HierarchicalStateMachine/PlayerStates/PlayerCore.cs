@@ -44,6 +44,7 @@ public class PlayerCore : MonoBehaviour
         playerHealthScript.DieEvent.AddListener(() => { Root.ChangeState(Root.die); });
         playerHealthScript.HurtEvent.AddListener(() => { spriteRenderer.color = Color.red; Root.hurt.HurtSound.Play(); });
         playerHealthScript.NotImmuneAnymoreEvent.AddListener(() => { spriteRenderer.color = Color.white; });
+        if(Root.die.RespawnPosition.magnitude > 0.1f) Root.die.RespawnPosition = transform.position;
         
     }
     

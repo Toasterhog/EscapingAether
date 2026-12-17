@@ -156,14 +156,14 @@ MonoBehaviour:
     val: 0
     _tgt: 0
     tgtMull: 1.5
-    spd: 0.14
-    interpolationMode: 3
+    spd: 0.4
+    interpolationMode: 2
   Voffset:
     val: 0
     _tgt: 0
     tgtMull: 1.5
     spd: 2.5
-    interpolationMode: 0
+    interpolationMode: 2
   Htail:
     val: 0
     _tgt: 0

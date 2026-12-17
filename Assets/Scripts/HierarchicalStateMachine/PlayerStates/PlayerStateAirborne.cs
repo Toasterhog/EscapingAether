@@ -43,7 +43,10 @@ namespace PlayerStates
             }
             else if (ctx.AttackInputStart)
             {
-                ChangeState(AttackState);
+                if(!ctx.cogInventory.ThrowCog(ctx.spriteRenderer.flipX))
+                {
+                    ChangeState(AttackState);
+                }
             }
             else if ( ctx.MoveInput.y > 0 &&  ClimbState.IntersectsLadder())
             {

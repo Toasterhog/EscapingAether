@@ -5,11 +5,12 @@ namespace TurtleStates
     public class TurtleStateWalk : TurtleState
     {
         private float timer;
-        public float StateDuration = 1f;
+        public Vector2 StateDurationRange = new Vector2(1f, 2f);
+        private float stateDuration = 1f;
         protected override void OnProcess()
         {
             timer += Time.deltaTime;
-            if (timer >= StateDuration)
+            if (timer >= stateDuration)
             {
                 ChangeState(HideState);
             }
@@ -22,6 +23,7 @@ namespace TurtleStates
             ctx.animator.SetTrigger("wake");
             ctx.FaceDirection = Random.Range(-1f, 1f);
             ctx.trackAnimator.speed = 1f;
+            stateDuration = Random.Range(StateDurationRange.x, StateDurationRange.y);
             
         }
     }

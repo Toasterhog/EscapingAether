@@ -7,7 +7,7 @@ namespace PlayerStates
         private float enterTime;
         public float cooldownDuration = 2f;
         public AudioSource DieSound;
-        public Vector2 RespawnPosition = new Vector2(0, 4f);
+        public Vector2 RespawnPosition = Vector2.zero;
         protected override void OnProcess()
         {
             if (ctx.RespawnInputStart || Time.time - enterTime > cooldownDuration)
