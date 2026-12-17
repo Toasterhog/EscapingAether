@@ -179,16 +179,16 @@ public class CameraFollow : MonoBehaviour
 
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.yellow;
-        Vector2 pos1 = new Vector2(Htail.val, Vtail.val + Mathf.Sin(Time.time));
-        Gizmos.DrawSphere(pos1, 0.2f);
-        
-        Gizmos.color = Color.limeGreen;
-        Vector2 pos2 = new Vector2(Hoffset.val, Voffset.val + Mathf.Sin(Time.time+2f));
-        Gizmos.DrawSphere(pos2, 0.2f);
-    }
+    // private void OnDrawGizmos()
+    // {
+    //     Gizmos.color = Color.yellow;
+    //     Vector2 pos1 = new Vector2(Htail.val, Vtail.val + Mathf.Sin(Time.time));
+    //     Gizmos.DrawSphere(pos1, 0.2f);
+    //     
+    //     Gizmos.color = Color.limeGreen;
+    //     Vector2 pos2 = new Vector2(Hoffset.val, Voffset.val + Mathf.Sin(Time.time+2f));
+    //     Gizmos.DrawSphere(pos2, 0.2f);
+    // }
 
     private void ClampToBounds(ref float h, ref float v)
     {
