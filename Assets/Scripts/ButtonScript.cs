@@ -6,7 +6,9 @@ using UnityEngine.InputSystem;
 public class ButtonScript : MonoBehaviour
     {
     [SerializeField] private GameObject settingscontainer;
+    [SerializeField] private GameObject menucontainer;
     [SerializeField] private bool settingsopen;
+    [SerializeField] private bool settingsmenuopen;
     public void Loadscene(string sceneName)
         {
             StartCoroutine(Delay(sceneName));
@@ -34,6 +36,21 @@ public class ButtonScript : MonoBehaviour
                 settingsopen = false;
             }
         }
+    public void SettingsMenuOpen()
+    {
+        if (settingsmenuopen == false)
+        {
+            settingscontainer.SetActive(true);
+            menucontainer.SetActive(false);
+            settingsmenuopen = true;
+        }
+        else
+        {
+            settingscontainer.SetActive(false);
+            menucontainer.SetActive(true);
+            settingsmenuopen = false;
+        }
+    }
     public void Quit()
         {
         StartCoroutine(Delay());

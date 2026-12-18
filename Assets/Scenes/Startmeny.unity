@@ -765,7 +765,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   settingscontainer: {fileID: 0}
+  menucontainer: {fileID: 0}
   settingsopen: 0
+  settingsmenuopen: 0
 --- !u!114 &292353500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1429,7 +1431,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
   settingscontainer: {fileID: 0}
+  menucontainer: {fileID: 0}
   settingsopen: 0
+  settingsmenuopen: 0
 --- !u!114 &526890819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1700,8 +1704,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f362ebb60c73b404090cfe70a3bcc997, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  settingscontainer: {fileID: 0}
+  settingscontainer: {fileID: 2133980662}
+  menucontainer: {fileID: 2108778017}
   settingsopen: 0
+  settingsmenuopen: 0
 --- !u!4 &557191797
 Transform:
   m_ObjectHideFlags: 0
@@ -2890,6 +2896,7 @@ GameObject:
   - component: {fileID: 1027073715}
   - component: {fileID: 1027073714}
   - component: {fileID: 1027073713}
+  - component: {fileID: 1027073716}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -2960,7 +2967,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1027073714}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 557191796}
+        m_TargetAssemblyTypeName: ButtonScript, Assembly-CSharp
+        m_MethodName: SettingsMenuOpen
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 360311629}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: PlayOneShot
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 4ff03e81581f03d438c350115bd16496, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1027073714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2999,6 +3030,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1027073711}
   m_CullTransparentMesh: 1
+--- !u!114 &1027073716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1027073711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 360311629}
+          m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+          m_MethodName: PlayOneShot
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8300000, guid: d9f5768fdd2b29b47b6b429bd04719be, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1037793816
 GameObject:
   m_ObjectHideFlags: 0
@@ -4000,7 +4060,6 @@ GameObject:
   - component: {fileID: 1226476229}
   - component: {fileID: 1226476228}
   - component: {fileID: 1226476227}
-  - component: {fileID: 1226476226}
   - component: {fileID: 1226476225}
   m_Layer: 5
   m_Name: SettingsButton
@@ -4058,20 +4117,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &1226476226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1226476223}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f362ebb60c73b404090cfe70a3bcc997, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonScript
-  settingscontainer: {fileID: 0}
-  settingsopen: 0
 --- !u!114 &1226476227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4116,9 +4161,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1226476226}
+      - m_Target: {fileID: 557191796}
         m_TargetAssemblyTypeName: ButtonScript, Assembly-CSharp
-        m_MethodName: 
+        m_MethodName: SettingsMenuOpen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
