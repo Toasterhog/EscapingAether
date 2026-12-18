@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 684b2118e82ec4015814908312a30cf2
+guid: 7e5462d27082b4c5bb3b1630d963e7c8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 587677487020582105
-    second: Walking animation backup Escaping Aether0008_0
+      213: -6761383197252866770
+    second: Walking animation backup Escaping Aether0003_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Walking animation backup Escaping Aether0008_0
+      name: Walking animation backup Escaping Aether0003_0
       rect:
         serializedVersion: 2
-        x: 202
-        y: 30
-        width: 101
-        height: 467
+        x: 197
+        y: 46
+        width: 158
+        height: 408
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d42b509f89d72800800000000000000
-      internalID: 587677487020582105
+      spriteID: e2da2713ecdba22a0800000000000000
+      internalID: -6761383197252866770
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Walking animation backup Escaping Aether0008_0: 587677487020582105
+      Walking animation backup Escaping Aether0003_0: -6761383197252866770
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
