@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class AnimatorEventBabysitteridk : MonoBehaviour
+public class AnimatorEventForwarder : MonoBehaviour
 {
     public UnityEvent unityEvent;
     public void InvokeEvent()
