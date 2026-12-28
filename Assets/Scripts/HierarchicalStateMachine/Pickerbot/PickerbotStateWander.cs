@@ -1,6 +1,3 @@
-using EnemyStates;
-using UnityEngine;
-
 namespace PickerbotStates
 {
     public class PickerbotStateWander :  PickerbotState
@@ -11,8 +8,7 @@ namespace PickerbotStates
 
         protected override void OnProcess()
         {
-            float value = ctx.signedDistanceToTarget * ctx.FaceDirection;
-            if (value > 0 && value < visionRange)
+            if (ctx.PlayerIsInVisionRange)
             {
                 ChangeState(chaseState);
             }
@@ -21,7 +17,6 @@ namespace PickerbotStates
         {
             ctx.SetHeadSpriteAgressive(false);
         }
-
 
         public override State GetInitialState() => idle;
         public override State[] GetCildStates()

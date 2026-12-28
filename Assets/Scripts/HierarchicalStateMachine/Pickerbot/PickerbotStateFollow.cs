@@ -1,4 +1,3 @@
-using EnemyStates;
 using UnityEngine;
 
 namespace PickerbotStates
@@ -7,22 +6,21 @@ namespace PickerbotStates
     {
         public float Speed = 5f;
         public float TryToAttackRange = 1.5f;
-        public float giveUpRange = 4f;
+    
         protected override void OnProcess()
         {
-            float absDiff = Mathf.Abs(ctx.signedDistanceToTarget);
-            if(absDiff < TryToAttackRange)
-            {
-                ChangeState(attackState);
-                return;
-            }
-            if (absDiff > giveUpRange)
+            float sdtt = ctx.signedDistanceToTarget;
+            float direction = Mathf.Sign(sdtt);
+            ctx.FaceDirection = direction;
+            ctx.ApplyWalkSpeed(direction * Speed, 25f);
+            if (!ctx.PlayerIsInVisionRange)
             {
                 ChangeState(wanderState);
             }
-            float direction = Mathf.Sign(ctx.signedDistanceToTarget);
-            ctx.FaceDirection = direction;
-            ctx.ApplyWalkSpeed(direction * Speed, 25f);
+            else if(sdtt * direction < TryToAttackRange)
+            {
+                ChangeState(attackState);
+            }
         }
 
         protected override void OnEnter()

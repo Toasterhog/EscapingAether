@@ -23,7 +23,7 @@ namespace EnemyStates
             }
             ctx.ApplyMoeveX(direction * moveSpeed, moveAcceleration, moveTurnAroundAccleration, moveFriction);
             //ctx.animator.speed = Mathf.Max(0,ctx.Velocity.x * animSpeedMultiplier/ moveSpeed * direction);
-            float bladeRotationDelta = ctx.Velocity.x * animSpeedMultiplier;
+            float bladeRotationDelta = ctx.Velocity.x * animSpeedMultiplier * Time.deltaTime * 60f;
             ctx.spinnyBlades.transform.Rotate(Vector3.forward, -bladeRotationDelta);
             float volumeAndPitch = VelocityToVolume(ctx.Velocity.x);
             BladeSpinnAudioSource.volume = volumeAndPitch;
