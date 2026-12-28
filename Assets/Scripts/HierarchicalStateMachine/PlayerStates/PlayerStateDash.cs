@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 namespace PlayerStates
@@ -16,6 +17,10 @@ namespace PlayerStates
         
         private float enterTime;
         private Vector2 velocityForThisDash;
+
+        private TimerTick timer;
+        private bool cooldownFinished = true;
+        public UnityEvent<float> DashCooldownProgress;
         
         protected override void OnProcess()
         {
@@ -34,22 +39,34 @@ namespace PlayerStates
             ctx.animator.Play("dash");
             //(ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 0.9f);
             DashSound.Play();
+            DashCooldownProgress.Invoke(1f);
         }
 
         protected override void OnExit()
         {
             ctx.Velocity = Vector2.zero;
+            cooldownFinished = false;
+            timer.StartTimer(cooldown);
             //(ctx.bodyCheckCollider as CapsuleCollider2D).size = new Vector2(0.5f, 1.8f);
         }
 
         public bool AllowedToEnter()
         {
-            return enterTime + Duration + cooldown <= Time.time;
+            return cooldownFinished;
+            //return enterTime + Duration + cooldown <= Time.time;
         }
 
         public void ResetCooldown()
         {
             enterTime = 0f;
+        }
+
+        void Start()
+        {
+            
+            timer = gameObject.AddComponent<TimerTick>();
+            timer.TimeOutAction += () => { cooldownFinished = true; };
+            timer.TickAction += (val) => { DashCooldownProgress.Invoke(val); };
         }
     }
 }

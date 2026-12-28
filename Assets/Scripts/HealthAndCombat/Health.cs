@@ -16,7 +16,7 @@ public class Health : MonoBehaviour, IHealth
     public UnityEvent NotImmuneAnymoreEvent = new();
 
     public bool Immune { get; set; }
-    private SimpleTimer timer;
+    private Timer timer;
 
     public void TakeDamage(int damage)
     {
@@ -57,7 +57,7 @@ public class Health : MonoBehaviour, IHealth
     void Start()
     {
         health = MaxHealth;
-        timer = gameObject.AddComponent<SimpleTimer>();
+        timer = gameObject.AddComponent<Timer>();
         timer.TimeOutAction += () => { Immune = false; NotImmuneAnymoreEvent?.Invoke(); };
         HealthAmountEvent.Invoke(health);
     }
