@@ -1,20 +1,35 @@
+using System.Collections;
 using UnityEngine;
 
 public class SteamAnimationScript : MonoBehaviour
 {
-    public ParticleSystem partical;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private Animator animator;
+
+    [SerializeField] [Range(2f,30f)]private float IntervalTime;
+    [SerializeField] private float StartOffsetTime;
+    
+    //public ParticleSystem partical;
     void Start()
     {
-        
+        animator = GetComponent<Animator>();
+        StartCoroutine(PlayAnimCoroutine());
     }
 
-    public void Steam(int EM)
+    private IEnumerator PlayAnimCoroutine()
     {
-        partical.Emit(EM);
+        yield return new WaitForSeconds(StartOffsetTime);
+        while (true)
+        {
+            animator.SetTrigger("replay");
+            yield return new WaitForSeconds(IntervalTime);
+        }
     }
 
-    // Update is called once per frame
+    // public void Steam(int EM)
+    // {
+    //     partical.Emit(EM);
+    // }
+
     void Update()
     {
         

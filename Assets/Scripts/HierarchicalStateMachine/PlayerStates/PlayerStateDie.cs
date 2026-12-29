@@ -21,7 +21,6 @@ namespace PlayerStates
         {
             ctx.animator.Play("idle");
             ctx.Velocity = Vector2.zero;
-            ctx.body.gravityScale = 0f;
             enterTime = Time.time;
             DieSound.Play();
         }

@@ -7,7 +7,8 @@ public class EnemyAttack : MonoBehaviour
     public LayerMask HitLayers;
     private Health playerheathscript;
     [SerializeField] private string TagToAtack;
-    public bool DoesContactDamage = true;
+    public bool DoesContactDamage;
+    public bool DoesTriggerDamage;
 
     public void Attack()
     {
@@ -30,32 +31,21 @@ public class EnemyAttack : MonoBehaviour
     
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!DoesContactDamage) return;
-        if (collision.gameObject.CompareTag(TagToAtack))
+        if (DoesContactDamage && collision.gameObject.CompareTag(TagToAtack))
         {
             playerheathscript = collision.gameObject.GetComponent<Health>();
-            if (playerheathscript == null)
-            {
-                Debug.LogWarning("canf find component health on health-tagged obj");
-                return;
-            }
             playerheathscript.TakeDamage(Damage);
         }
     }
-    // void OnTriggerEnter2D(Collider2D other)
-    // {
-    //     Debug.Log("on Trigg enter");
-    //     if (other.gameObject.CompareTag(TagToAtack))
-    //     {
-    //         Debug.Log("on Coll enter comparetag true");
-    //         if(playerheathscript == null)  playerheathscript = other.gameObject.GetComponent<Health>();
-    //         playerheathscript.TakeDamage(Damage);
-    //     }
-    // }
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (DoesTriggerDamage && other.gameObject.CompareTag(TagToAtack))
+        {
+            if(playerheathscript == null)  playerheathscript = other.gameObject.GetComponent<Health>();
+            playerheathscript.TakeDamage(Damage);
+        }
+    }
     
-    // void Start()
-    // {
-    //     if(TagToAtack is null) Debug.LogWarning("tagToAttack not set in enemyattack");
-    // }
+   
     
 }
