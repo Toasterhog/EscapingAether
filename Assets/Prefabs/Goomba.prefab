@@ -268,6 +268,7 @@ MonoBehaviour:
     m_Bits: 1
   TagToAtack: Player
   DoesContactDamage: 1
+  DoesTriggerDamage: 0
 --- !u!114 &2844561790389245056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -464,7 +465,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.79
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0

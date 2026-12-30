@@ -40,6 +40,11 @@ public class EnemyCore<RootType> : MonoBehaviour where RootType : State
         Velocity = body.linearVelocity;
         Root.Process();
         Root.Transition();
+        
+    }
+
+    public virtual void FixedUpdate()
+    {
         body.linearVelocity = Velocity;
     }
 

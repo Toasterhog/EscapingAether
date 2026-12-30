@@ -11,7 +11,6 @@ public class HudIconRow : MonoBehaviour
 
     public void SetAmountDisplayed(int num)
     {
-        Debug.Log("set icon num: "+num);
         for (int i = iconList.Count; i < num; i = iconList.Count)
         {
             GameObject ic = Instantiate(Icon);

@@ -6,6 +6,8 @@ namespace PlayerStates
     {
         [Tooltip("Tid tills switcha tilbaka till annat state.")]
         [SerializeField] private float duration = 1f;
+
+        [SerializeField] private AudioSource AttackSound;
         private float enterTime;
         
         protected override void OnProcess()
@@ -23,6 +25,7 @@ namespace PlayerStates
             PlayerAttack pa = ctx.attackScript;
             pa.HitPos.localPosition = new Vector3(1 * ctx.FaceDirection, 0, 0); 
             pa.Attack();
+            AttackSound.Play();
         }
     }
 }

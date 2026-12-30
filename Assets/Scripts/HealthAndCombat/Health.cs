@@ -20,6 +20,7 @@ public class Health : MonoBehaviour, IHealth
 
     public void TakeDamage(int damage)
     {
+        print("TakeDamage run"+ Time.time); //////// printing
         if (!Immune && health > 0)
         {
             if(damage <= 0) Debug.LogWarning("taking negative or zero damage?!");
@@ -38,6 +39,7 @@ public class Health : MonoBehaviour, IHealth
                 timer.StartTimer(ImmuneDuration);
             }
         }
+        else print("IMMUNE cante take damage"+Time.time); //////// printing
     }
     public void Heal(int heal = 1)
     {

@@ -4872,4 +4872,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 325179c564bd1f34fbe6f238dddfa43f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteamAnimationScript
-  partical: {fileID: 5206234955944477759}
+  IntervalTime: 2
+  StartOffsetTime: 0
